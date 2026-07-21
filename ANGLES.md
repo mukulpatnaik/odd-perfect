@@ -4,7 +4,7 @@ This file is a planning document, not a statement of results. Claims without a
 derivation, a script in `checks/`, or a primary-source citation are marked
 **UNVERIFIED** and must be checked before use.
 
-## 1. Forced-prime reduction
+## 1. Euler exponent-one quotient search
 
 Suppose `N = m^2 k`, where `k` is prime and `k` does not divide `m`. By
 multiplicativity,
@@ -24,10 +24,22 @@ concrete search question: for which odd `m` is the quotient an integer, prime,
 and coprime to `m`? Additional congruence filters should be added only after
 their exact statements have been sourced.
 
-The classical Descartes near-miss is reported to use
-`m = 3003 = 3 * 7 * 11 * 13` and to force `k = 22021 = 19^2 * 61`.
-This example is **UNVERIFIED** in this repo until it has a primary-source
-citation and a regression test.
+Scope (**DERIVED**): the substitution `N = m^2 k` fixes the Euler exponent to
+1. A search over this equation is complete only for that branch and says
+nothing about Euler exponents `5, 9, 13, ...`. The general Euler form gives
+
+```text
+sigma(m^2) sigma(p^alpha) = 2 m^2 p^alpha,
+```
+
+and treating `alpha > 1` explicitly is the harder, unfixed version of this
+angle. Every result statement from this section must name its branch.
+
+The classical Descartes near-miss uses `m = 3003 = 3 * 7 * 11 * 13` and
+forces `k = 22021 = 19^2 * 61`; the arithmetic is **CHECKED** (regression
+tests in `checks/verify_candidate.py`, both the spoof form and the honest
+composite form). The historical attribution remains **UNVERIFIED** pending a
+primary-source citation.
 
 Possible work:
 
@@ -90,7 +102,8 @@ factorization fails.
 
 1. Build the candidate checker and reproduce a known near-miss.
 2. Source and encode the constraint web.
-3. Explore the forced-prime quotient.
+3. Explore the exponent-one quotient (and state the `alpha > 1`
+   generalization explicitly before any completeness claim).
 4. Build factor-chain tooling.
 5. Investigate adjacent divisor-sum structures when they provide a testable
    technique for the integer problem.

@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""Candidate checker for the odd-perfect project.
+
+Verifies the claim: "this factored integer is an odd perfect number".
+
+Candidate format (canonical): a JSON list of [base, exponent] pairs with
+strictly increasing integer bases and positive integer exponents, e.g.
+
+    [[3, 2], [7, 2], [11, 2], [13, 2], [22021, 1]]
+
+The represented integer is N = product(base ** exponent).
+
+Checks, each mapped to a numbered claim:
+
+  C1 (canonical form): the input is a non-empty list of [int, int] pairs,
+     bases strictly increasing, exponents >= 1, no booleans, no other types.
+  C2 (odd, positive): every base is an odd integer >= 3, so N is odd and > 1.
+  C3 (primality gate): every base passes sympy.isprime. NOTE on trust level:
+     sympy.isprime is deterministic for inputs below 2**64 and BPSW-based
+     (no known counterexample, but not proof-grade) above. Bases >= 2**64
+     are therefore reported as PROVISIONAL; the acceptance ladder requires
+     independent proof-grade certificates for them before any claim advances.
+  C4 (exact divisor sum): sigma(N) is computed exactly from the factorization
+     as product over components of (p**(a+1) - 1) // (p - 1). The self-tests
+     cross-check this against an independent implementation (sympy).
+  C5 (perfection): sigma(N) == 2 * N.
+
+Verdict codes: MALFORMED (C1), NOT_ODD (C2), NOT_PRIME (C3),
+INCONSISTENT_N (optional expected-N mismatch), NOT_PERFECT (C5), OK.
+
+Usage:
+  python3 verify_candidate.py candidate.json      # file with JSON candidate
+  echo '[[3,2],[7,2]]' | python3 verify_candidate.py -
+  python3 verify_candidate.py --selftest
+
+Exit status 0 iff the candidate verifies (or all self-tests pass).
+"""
+
+import json
+import sys
+
+import sympy
+
+PROOF_GRADE_LIMIT = 2**64  # sympy.isprime is deterministic below this bound
+
+
+def sigma_from_factorization(pairs):
+    """Exact sigma(N) from [[p, a], ...] via the geometric-sum formula (C4)."""
+    total = 1
+    for p, a in pairs:
+        total *= (p ** (a + 1) - 1) // (p - 1)
+    return total
+
+
+def n_from_factorization(pairs):
+    total = 1
+    for p, a in pairs:
+        total *= p ** a
+    return total
+
+
+def _is_plain_int(x):
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+def verify(candidate, expected_n=None):
+    """Return (ok, code, detail). See module docstring for codes C1-C5."""
+    # C1: canonical form.
+    if not isinstance(candidate, (list, tuple)) or len(candidate) == 0:
+        return False, "MALFORMED", "candidate must be a non-empty list of pairs"
+    pairs = []
+    for i, item in enumerate(candidate):
+        if not isinstance(item, (list, tuple)) or len(item) != 2:
+            return False, "MALFORMED", f"entry {i} is not a [base, exponent] pair"
+        p, a = item
+        if not _is_plain_int(p) or not _is_plain_int(a):
+            return False, "MALFORMED", f"entry {i} has non-integer (or boolean) parts"
+        if a < 1:
+            return False, "MALFORMED", f"entry {i} has exponent {a} < 1"
+        pairs.append((p, a))
+    bases = [p for p, _ in pairs]
+    if any(b2 <= b1 for b1, b2 in zip(bases, bases[1:])):
+        return False, "MALFORMED", "bases must be strictly increasing (no duplicates)"
+
+    # C2: odd and positive.
+    for p, _ in pairs:
+        if p < 3 or p % 2 == 0:
+            return False, "NOT_ODD", f"base {p} is not an odd integer >= 3"
+
+    # C3: primality gate.
+    provisional = []
+    for p, _ in pairs:
+        if not sympy.isprime(p):
+            return False, "NOT_PRIME", f"base {p} fails the primality gate"
+        if p >= PROOF_GRADE_LIMIT:
+            provisional.append(p)
+
+    n = n_from_factorization(pairs)
+    if expected_n is not None and n != expected_n:
+        return False, "INCONSISTENT_N", f"factorization represents {n}, not {expected_n}"
+
+    # C4 + C5: exact perfection test.
+    s = sigma_from_factorization(pairs)
+    if s != 2 * n:
+        return False, "NOT_PERFECT", f"sigma(N) = {s} != {2 * n} = 2N"
+
+    detail = "sigma(N) == 2N with all bases prime"
+    if provisional:
+        detail += (
+            f"; PROVISIONAL primality (>= 2**64, BPSW only) for {provisional}: "
+            "proof-grade certificates required before this claim advances"
+        )
+    return True, "OK", detail
+
+
+# --------------------------------------------------------------------------
+# Self-tests. Each test states the claim it exercises.
+# --------------------------------------------------------------------------
+
+DESCARTES_SPOOF = [[3, 2], [7, 2], [11, 2], [13, 2], [22021, 1]]
+DESCARTES_HONEST = [[3, 2], [7, 2], [11, 2], [13, 2], [19, 2], [61, 1]]
+
+
+def selftest():
+    failures = []
+
+    def expect(name, candidate, code, expected_n=None):
+        ok, got, detail = verify(candidate, expected_n=expected_n)
+        if got != code:
+            failures.append(f"{name}: expected {code}, got {got} ({detail})")
+
+    # C1 negative tests: malformed encodings.
+    expect("not-a-list", 12, "MALFORMED")
+    expect("empty", [], "MALFORMED")
+    expect("bad-arity", [[3, 2, 1]], "MALFORMED")
+    expect("string-base", [["3", 2]], "MALFORMED")
+    expect("float-exponent", [[3, 2.0]], "MALFORMED")
+    expect("bool-base", [[True, 2]], "MALFORMED")
+    expect("bool-exponent", [[3, True]], "MALFORMED")
+    expect("zero-exponent", [[3, 0]], "MALFORMED")
+    expect("negative-exponent", [[3, -2]], "MALFORMED")
+    expect("duplicate-base", [[3, 2], [3, 1]], "MALFORMED")
+    expect("unsorted-bases", [[7, 2], [3, 2]], "MALFORMED")
+
+    # C2 negative tests: non-odd or out-of-range bases.
+    expect("even-base", [[2, 4], [31, 1]], "NOT_ODD")  # 496: even perfect control
+    expect("base-one", [[1, 2], [3, 2]], "NOT_ODD")
+    expect("negative-base", [[-3, 2], [7, 2]], "NOT_ODD")
+
+    # C3 negative tests: composite bases, including pseudoprime-flavored ones.
+    expect("descartes-spoof-form", DESCARTES_SPOOF, "NOT_PRIME")  # 22021 = 19^2 * 61
+    expect("carmichael-base", [[3, 2], [561, 1]], "NOT_PRIME")  # 561 = 3*11*17
+    expect("semiprime-base", [[3, 2], [(10**9 + 7) * (10**9 + 9), 1]], "NOT_PRIME")
+
+    # Expected-N consistency.
+    expect("inconsistent-n", [[3, 1], [5, 1]], "INCONSISTENT_N", expected_n=16)
+
+    # C5 negative test: Descartes honest form passes C1-C4, fails perfection,
+    # with the exact regression values from round R1.
+    ok, code, detail = verify(DESCARTES_HONEST)
+    if code != "NOT_PERFECT":
+        failures.append(f"descartes-honest-form: expected NOT_PERFECT, got {code}")
+    d_n = n_from_factorization(DESCARTES_HONEST)
+    d_s = sigma_from_factorization(DESCARTES_HONEST)
+    if d_n != 198585576189 or d_s != 426027470778 or 2 * d_n != 397171152378:
+        failures.append("descartes-honest-form: regression numbers changed")
+
+    # C4 positive control: exact sigma logic agrees with sympy on the even
+    # perfect number 496 (the perfection identity itself, on a legal-even input
+    # to the internal function only).
+    if sigma_from_factorization([(2, 4), (31, 1)]) != 992:
+        failures.append("sigma-496: expected 992")
+
+    # C4 cross-check: independent implementation agreement on deterministic
+    # pseudo-random odd factored integers; each must reach and fail exactly
+    # the perfection check (proving gates C1-C3 pass well-formed input).
+    odd_primes = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]
+    state = 1234567891
+    for trial in range(50):
+        pairs, used = [], set()
+        state = (state * 48271) % (2**31 - 1)
+        for j in range((state % 4) + 1):
+            state = (state * 48271) % (2**31 - 1)
+            p = odd_primes[state % len(odd_primes)]
+            if p in used:
+                continue
+            used.add(p)
+            state = (state * 48271) % (2**31 - 1)
+            pairs.append([p, (state % 3) + 1])
+        pairs.sort()
+        if not pairs:
+            continue
+        n = n_from_factorization(pairs)
+        if sigma_from_factorization(pairs) != sympy.divisor_sigma(n):
+            failures.append(f"sigma-crosscheck: mismatch at {pairs}")
+        ok, code, _ = verify(pairs)
+        if sympy.divisor_sigma(n) != 2 * n and code != "NOT_PERFECT":
+            failures.append(f"gate-flow: {pairs} stopped at {code}, not NOT_PERFECT")
+
+    if failures:
+        print("SELFTEST FAIL")
+        for f in failures:
+            print(" -", f)
+        return 1
+    print("SELFTEST OK: all negative, control, and cross-check tests passed")
+    return 0
+
+
+def main(argv):
+    if len(argv) == 2 and argv[1] == "--selftest":
+        return selftest()
+    if len(argv) != 2:
+        print(__doc__)
+        return 2
+    raw = sys.stdin.read() if argv[1] == "-" else open(argv[1]).read()
+    candidate = json.loads(raw)
+    ok, code, detail = verify(candidate)
+    print(f"{code}: {detail}")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

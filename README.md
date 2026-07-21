@@ -3,8 +3,8 @@
 An integer `n` is perfect when the sum-of-divisors function satisfies
 `sigma(n) = 2n`. This project studies whether an odd perfect number exists.
 
-The project is dormant: no research rounds have been run and no new
-mathematical results are claimed here.
+One documentation and verification round has been run (see `ROUNDS.md`);
+no new mathematical results are claimed here.
 
 ## Goal and deliverable
 
@@ -23,6 +23,15 @@ A candidate witness must be accompanied by a checker that:
 
 Research artifacts should likewise pair each claimed object, bound, or filter
 with a script that checks the precise claim.
+
+An obstruction-type result must declare its class:
+
+- **REPRODUCTION** — an existing theorem or computation reproduced
+  independently;
+- **CONDITIONAL** — a precisely quantified family excluded under explicit,
+  stated assumptions; or
+- **NEW** — a previously unknown restriction, compared against the published
+  baseline.
 
 ## Context: the Jacobian counterexample (July 2026)
 
@@ -50,6 +59,11 @@ rather than what anyone knows?" Weigh directions by
 P(an alien-but-elementary idea exists) x P(a model finds it) x verifiability.
 Unfashionable proposals are cheap: every claim ships with a checker, so the
 verifier, not taste, decides.
+
+This section is motivation, not a premise; nothing in it may be cited in a
+proof. Primary records: the announcement
+(`x.com/__alpoge__/status/2079028340955197566`) and the formalization pull
+request (`github.com/google-deepmind/formal-conjectures/pull/4474`).
 
 ## Repository map
 

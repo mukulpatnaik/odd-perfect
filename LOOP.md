@@ -64,6 +64,10 @@ that stance is this project's main asset.
   work: new construction principles, imports from distant fields, attacks in
   the direction opposite to consensus belief. Tag them WILD. No plausibility
   argument is required to table one.
+- Activating a WILD item — spending a round on it — requires a short
+  pre-registration in ROUNDS.md: the precise object or lemma sought, the
+  cheapest falsifier, a time or compute budget, and a stopping condition.
+  Tabling stays free; activation is accountable.
 - Wildness is cheap because verification is mechanical: a WILD proposal
   enters as an object the checker adjudicates. Taste does not gatekeep; the
   checker does.
