@@ -51,6 +51,30 @@ A proposed odd perfect number advances only after:
 4. an adversarial review of the representation and checker; and
 5. independent expert review and formalization if the claim survives.
 
+## Wild proposals
+
+The verification standard above exists to make wildness cheap, not to forbid
+it. The Jacobian counterexample did not come from grinding known families
+harder; it was an alien-but-elementary reframing (mark a root of a cubic,
+then forget the mark) that 85 years of experts never tried, because the
+field's sunk costs pointed the other way. Models do not inherit sunk costs;
+that stance is this project's main asset.
+
+- Every round should table unfashionable proposals alongside the rigorous
+  work: new construction principles, imports from distant fields, attacks in
+  the direction opposite to consensus belief. Tag them WILD. No plausibility
+  argument is required to table one.
+- Wildness is cheap because verification is mechanical: a WILD proposal
+  enters as an object the checker adjudicates. Taste does not gatekeep; the
+  checker does.
+- Standards are asymmetric: zero rigor to propose, the full acceptance ladder
+  to believe. The only forbidden object is the unverifiable one presented as
+  a result.
+- Log failed proposals with the reason they fail; a recorded failure narrows
+  the space, an unrecorded one is wasted.
+- Aim for at least one WILD item per three rigorous items in a round; if a
+  round contains none, say why.
+
 ## Round record
 
 Each entry in `ROUNDS.md` should state the objective, inputs, artifacts,
