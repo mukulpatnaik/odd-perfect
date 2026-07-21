@@ -93,9 +93,13 @@ consistent with Dittmer's fewer-than-seven-factor theorem.  The `r = 6` tree
 no integer solutions `3 <= x < y <= z`: the discriminant
 `w^2(x+2)^2 + 6xw - 3` of the forced quadratic in `y+z+1` lies strictly
 between consecutive squares.  No skeleton can split one squared base into two
-abundance-preservingly.  With the R4 raise obstruction this closes every
-local move on a single squared base adjoining at most two bases.  Re-run
-`python3 checks/verify_exchange_obstruction.py`.
+abundance-preservingly.  Scope (R6-sharpened): with R4 this closes, within
+the exponent-2 class, every single-base move adjoining at most two squared
+bases; general exponent-lowering, simultaneous multi-base changes, and the
+global 1->3 and 2->2 surfaces remain open.  R6 correction: fixing the
+minimum base bounds the whole 2->2 tuple, so the committed reversed
+enumeration proves 2->2 empty for min base `x1 <= 300` with `x2` unbounded.
+Re-run `python3 checks/verify_exchange_obstruction.py`.
 
 **R5 two-slot repair census (CHECKED, complete).** For every odd core
 `m <= 10^6`, the only solutions of

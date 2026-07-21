@@ -474,9 +474,14 @@ recorded as exact residual Diophantine statements rather than claimed.
   surface is empty on the box `x1 <= 150, x2 <= 2000`.  A first version of
   the 2->2 scan had an always-true break that silently reduced coverage to
   `x2 = x1+1`, and its printed claim overstated the box; both were fixed and
-  the claim now names the exact box.  **DERIVED scope warning:** no finite
+  the claim now names the exact box.  ~~**DERIVED scope warning:** no finite
   `x2` bound exists for fixed `x1`, so a full 2->2 result needs its own
-  theorem, not a bigger scan.
+  theorem, not a bigger scan.~~  **R6 correction: this scope warning was
+  FALSE.**  Fixing the minimum `x1` bounds `y` via `A(y)^2 > A(x1)` and then
+  `z` via `A(z) > A(x1)/A(y)`, and `x2` is determined by injectivity of `A`;
+  the enumeration-order artifact was mistaken for a mathematical fact.  R6
+  implements the reversed complete enumeration and upgrades the result to
+  `x1 <= 300` with `x2` unbounded.
 
 **Checked claims (Activation 2: two-slot repair).**
 
@@ -545,3 +550,60 @@ final level is `((u-v)x^2 - vx - v) | v(x^2+x+1)` — seek congruence or
 quadratic-reciprocity obstructions that kill whole prefix families.
 (3) Three-slot repair for tiny cores.  (4) Upstream the R4 vacuity referee
 report; it is unaffected by R5.
+
+## R6 (part 1) — 2026-07-21 — adversarial review adopted
+
+**Objective.** Verify and adopt an external adversarial review (Codex) of
+R5, per its strict direction item 1.
+
+**Inputs.** The review text; commit `33495e1`.
+
+**Verification of the review's claims.**
+
+- **CONFIRMED:** the 1->2 theorem is untouched.
+- **CONFIRMED (correction accepted):** R5's claim that no finite `x2` bound
+  exists for fixed `x1` in the 2->2 surface was false.  The reversed
+  derivation (bound `y` by `A(y)^2 > A(x1)`, then `z` by
+  `A(z) > A(x1)/A(y)`, then `x2` determined by injectivity of `A`) was
+  re-derived independently here before adoption.
+- **CONFIRMED by committed re-run:** the reviewer's in-session enumeration
+  numbers (5,356,475 admissible `(y,z)` pairs, max `z = 22502`, zero
+  collisions for `x1 <= 150`) match this repository's independent
+  implementation exactly, and are now CHECKED (they were UNVERIFIED as
+  review text).
+- **CONFIRMED:** the previous "2->2 regression" exercised only `solve_last`,
+  not the scanning loops, and would not have caught a recurrence of the
+  always-true-break coverage bug.
+- **CONFIRMED (scope):** "every small move is closed" was too broad;
+  exponent-lowering, simultaneous multi-base changes, base replacements, and
+  global 1->3 / 2->2 remain open.
+
+**Artifacts.**
+
+- `checks/verify_exchange_obstruction.py`: `scan_2to2_complete` (reversed
+  complete enumeration, `x2` unbounded), pinned coverage counts
+  (`x1 <= 150`: 5,356,475 pairs, max z 22502; `x1 <= 300`: 49,056,911
+  pairs, max z 90002), a box-vs-complete agreement cross-check, and a
+  control-abundance 2->2 scan whose known collision `(2,9,3,4)`
+  exercises the full loop path — all three would fail under the old bug.
+- Corrections applied to `ROUNDS.md` (R5 entry annotated), `HANDOFF_R5.md`,
+  and `ANGLES.md`.
+
+**Checked claims.**
+
+- **CHECKED:** the nontrivial 2->2 surface `A(x1)A(x2) = A(y)A(z)` is empty
+  for minimum base `x1 <= 300` with `x2` unbounded.
+- **UNVERIFIED:** global 2->2 emptiness (needs a theorem; time-boxed per the
+  review, not attempted in this cleanup).
+
+**Adopted direction for the remainder of R6** (from the review, agreed
+here): stop extending the spoof/local-move program absent a precise
+transfer lemma of the form "every actual OPN satisfying hypotheses H
+induces object X, and checked obstruction Y excludes X"; prioritize
+(a) packaging the R2-R4 certificate-vacuity audit as a referee-grade
+report and (b) a proof-carrying factor-chain/branch-ledger format for an
+actual OPN small-prime branch, targeting a checked branch closure or a new
+explicit restriction; WILD items must use positivity, primality, or
+coprimality essentially.
+
+**Next action.** Execute (a) and (b) above as R6 part 2.

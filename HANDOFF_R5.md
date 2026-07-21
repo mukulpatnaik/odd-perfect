@@ -23,7 +23,7 @@ Current state after R5 (see ROUNDS.md R1-R5 for full detail):
      M_max/witness irreparability bounds pinned. Referee report material is
      complete and unaffected by R5.
 
-2. Local-move program: every small move is now closed
+2. Local-move program (scope stated precisely; R6-corrected)
    - R4 (checks/verify_growth_obstruction.py): raising or keeping any
      positive base's exponent while adjoining positive bases is
      sign-obstructed; the unique one-adjoin solution is BYU (6.1)'s negative
@@ -31,9 +31,15 @@ Current state after R5 (see ROUNDS.md R1-R5 for full detail):
    - R5 (checks/verify_exchange_obstruction.py): THEOREM - the 1->2
      abundance exchange A(x)=A(y)A(z) is EMPTY over integers >= 3
      (discriminant w^2(x+2)^2+6xw-3 squeezed between consecutive squares).
-     Bounded: 1->3 empty for x<=300; nontrivial 2->2 empty on the box
-     x1<=150, x2<=2000. No finite x2 bound exists for fixed x1, so 2->2
-     needs a theorem, not a scan.
+   - R6 correction and upgrade: the R5 note that no finite x2 bound exists
+     for fixed x1 was FALSE (y, z are bounded by A(y)^2 > A(x1) and
+     A(z) > A(x1)/A(y); x2 is then determined). The committed reversed
+     enumeration proves the nontrivial 2->2 surface empty for min base
+     x1 <= 300 with x2 UNBOUNDED; 1->3 empty for x <= 300.
+   - Still open: global 2->2 and 1->3 theorems, exponent-lowering moves,
+     simultaneous multi-base changes, base replacements. "Every small move
+     is closed" is NOT a correct summary; only raise/keep moves and the
+     1->2 split are closed globally.
 
 3. Slot censuses: Descartes-only everywhere reachable
    - One-slot (R3): m <= 10^9, only (1,1) and (3003, 22021).
@@ -48,29 +54,30 @@ Current state after R5 (see ROUNDS.md R1-R5 for full detail):
      wall-truncated with 1,496 residual final-level equations recorded in
      results/oneslot_spoofs_r6_budgeted.json.
 
-Recommended R6, in priority order:
+R6 direction (adversarial review adopted in R6 part 1; see ROUNDS.md):
 
-A. 2->2 exchange emptiness theorem (pre-registered as WILD in R5 tabling)
-   Route: fix x1; A(x1)A(x2) = A(y)A(z) clears to a quadratic in
-   (y+z+1) analogous to R5's S4 after the substitution x1x2 | (yz)*g
-   bookkeeping; seek the same between-consecutive-squares squeeze with
-   x1-dependent constants. Success closes ALL local moves touching at most
-   two squared bases, making "no local rewriting of positive skeletons"
-   a clean theorem worth writing up with R4+R5.
+The R5 recommendations (2->2 theorem, S_6 residuals, three-slot repair)
+are DEPRIORITIZED per the adopted review: do not extend the
+spoof/local-move program further unless a precise transfer lemma is
+supplied ("every actual OPN satisfying explicit hypotheses H induces
+object X, and checked obstruction Y excludes X"). Any WILD item must use
+positivity, primality, or coprimality essentially; another formal
+abundance identity is not enough.
 
-B. S_6 residual family obstruction
-   Each residual node is ((u-v)x^2 - vx - v) | v(x^2+x+1) for an exact
-   c = u/v; derive congruence/reciprocity obstructions per prefix family
-   (start with the recorded 1,496 in
-   results/oneslot_spoofs_r6_budgeted.json). Killing them all completes
-   S_6 = {nothing beyond r<=5} - publishable with Dittmer/BYU context.
+R6 part 2 priorities:
 
-C. Three-slot repair for tiny cores (tabled WILD; pre-register first)
-   m in {1,3,...,105}, skeleton m^2 s1^2 s2^2 k: the first stratum the
-   two-slot negative does not touch. Needs a 2-D window argument; the
-   hybrid split in scan_twoslot_repair.py is the building block.
+A. Package the R2-R4 certificate-vacuity audit on arXiv:2607.04365 as a
+   concise referee-grade report: exact release and commit, the unmet
+   tail_count_certificate hypothesis, the mutation acceptances, the
+   support-floor contradiction with per-kernel M_max and witness bounds,
+   and the repair requirements (recursive factor-chain records).
 
-D. Upstream the R4 referee report on arXiv:2607.04365.
+B. Construct a proof-carrying factor-chain/branch-ledger certificate
+   format for an actual OPN small-prime branch, with a checker that
+   recomputes every forced cofactor and every terminal inequality from
+   the ledger. Target either a complete checked branch closure or a new
+   explicit restriction on genuine OPN factorizations, compared honestly
+   against Ochem-Rao's published branch counts.
 
 Required verification before finishing:
   python3 checks/verify_candidate.py --selftest
