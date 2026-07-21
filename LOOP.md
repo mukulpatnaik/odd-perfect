@@ -56,7 +56,7 @@ A proposed odd perfect number advances only after:
 The verification standard above exists to make wildness cheap, not to forbid
 it. The Jacobian counterexample did not come from grinding known families
 harder; it was an alien-but-elementary reframing (mark a root of a cubic,
-then forget the mark) that 85 years of experts never tried, because the
+then forget the mark) that 87 years of experts never tried, because the
 field's sunk costs pointed the other way. Models do not inherit sunk costs;
 that stance is this project's main asset.
 
