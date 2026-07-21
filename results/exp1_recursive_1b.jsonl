@@ -1,0 +1,3 @@
+{"implementation":"recursive-prime-power-enumeration","limit":1000000000,"odd_processed":500000000,"positive_denominator":492047117,"sum_sigma_mod_2^64":2753734259454277504,"weighted_sigma_mod_2^64":4252797158643245320,"integral_count":2}
+{"m":1,"sigma_m2":1,"denominator":1,"k":1,"gcd_m_k":1}
+{"m":3003,"sigma_m2":18035199,"denominator":819,"k":22021,"gcd_m_k":1}
