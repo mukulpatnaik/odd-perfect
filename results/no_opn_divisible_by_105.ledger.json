@@ -1,0 +1,24 @@
+{
+  "claim": "no odd perfect number is divisible by 105",
+  "theorem_class": "REPRODUCTION",
+  "format": "divisibility-branch ledger v1 (checks/verify_branch_ledger.py)",
+  "primes": [3, 5, 7],
+  "root": {
+    "type": "euler_split",
+    "justification": "Euler form (L3): exactly one exponent is odd and its prime is 1 mod 4; among {3,5,7} only 5 qualifies, else the Euler prime lies outside",
+    "cases": {
+      "euler=5": {
+        "type": "excess_leaf",
+        "minimal_exponents": {"3": 2, "5": 1, "7": 2},
+        "lower_bound": "4446/2205",
+        "justification": "sigma(N)/N >= A_2(3)*A_1(5)*A_2(7) = (13/9)(6/5)(57/49) > 2 contradicts sigma(N)/N = 2"
+      },
+      "euler_outside": {
+        "type": "excess_leaf",
+        "minimal_exponents": {"3": 2, "5": 2, "7": 2},
+        "lower_bound": "22971/11025",
+        "justification": "sigma(N)/N >= A_2(3)*A_2(5)*A_2(7) = (13/9)(31/25)(57/49) > 2 contradicts sigma(N)/N = 2"
+      }
+    }
+  }
+}

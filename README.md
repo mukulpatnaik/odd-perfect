@@ -77,6 +77,8 @@ formalization
 ## Repository map
 
 - `LOOP.md` defines the local research and verification protocol.
+- `REPORT_2607_04365.md` is the referee-grade audit report on the
+  arXiv:2607.04365 certificate release.
 - `ANGLES.md` records possible research directions. It is a planning document,
   not a list of established results.
 - `CONSTRAINTS.md` records primary-source theorem scopes and adjacent baselines.

@@ -607,3 +607,71 @@ explicit restriction; WILD items must use positivity, primality, or
 coprimality essentially.
 
 **Next action.** Execute (a) and (b) above as R6 part 2.
+
+## R6 (part 2) — 2026-07-21 — referee report and proof-carrying branch ledgers
+
+**Objective.** Execute the adopted review's frontier priorities: (a) the
+referee-grade report on arXiv:2607.04365; (b) a proof-carrying
+branch-ledger format demonstrated on an actual OPN branch.
+
+**Artifacts.**
+
+- `REPORT_2607_04365.md`: findings F1 (manifest), F2 (M read not verified;
+  mutation acceptances), F3 (q=11/13/17 vacuity against the paper's own
+  floor), F4 (no `(B,M)` record can repair; exact M_max and witness
+  bounds), F5 (repair requirement), with scope statement and one-command
+  reproduction per finding.
+- `checks/verify_branch_ledger.py` and
+  `results/no_opn_divisible_by_105.ledger.json`: divisibility-branch ledger
+  format v1.  Ledgers are pure data; the checker recomputes every
+  justification (Euler split coverage per L3, exact excess bounds per
+  L1+L2) and rejects asserted-count leaves of the
+  `tail_count_certificate(B,M)` kind by design.
+
+**Checked claims.**
+
+- **CHECKED (REPRODUCTION):** no odd perfect number is divisible by
+  `105 = 3*5*7`.  Proof tree: Euler split (only 5 can be the Euler prime
+  among {3,5,7}); case Euler=5 has exact abundance floor
+  `(13/9)(6/5)(57/49) = 494/245 > 2`; case Euler-outside has floor
+  `(13/9)(31/25)(57/49) = 7657/3675 > 2`; both contradict
+  `sigma(N)/N = 2`.  Foundations: multiplicativity (DERIVED), component
+  monotonicity `A_{e+1}(p) - A_e(p) = p^e/p^{2e+1} > 0` (DERIVED, grid
+  verified), Euler form (SOURCED via BYU 2022 Prop 4.1; mod-4 case table
+  re-verified computationally).  Historical priority of the 105 theorem is
+  **UNVERIFIED** here (it is classical; we claim only the checked
+  reproduction).
+- **CHECKED:** `{3,5,7}` is the ONLY odd prime triple with entries `<= 300`
+  whose divisibility branch the pure excess schema closes.  Honest reading:
+  minimal-abundance splits close almost nothing; every deeper branch needs
+  forced-cofactor chains — quantifying exactly why the release's missing
+  machinery is essential and why its `(B,M)` shortcut was fatal.
+- **CHECKED:** the ledger checker rejects five tamper classes, including a
+  literal `tail_count_certificate` leaf inserted into a valid ledger.
+
+**Unresolved claims.** The format has no forced-cofactor or pure-row node
+types yet; those are required for any branch beyond pure-excess reach and
+carry genuine Diophantine obligations (the release's "pure rows" show the
+shape).  Extending the format to a first forced-chain closure (e.g. a
+support-restricted branch where cyclotomic order arguments bound the
+escape primes) is the natural R7 target.
+
+**Failed approaches.** None new this part; the review-driven corrections
+are recorded in part 1.
+
+**WILD proposals tabled (not activated; positivity/primality-essential per
+the adopted direction).**
+
+- **WILD:** ledger-size lower bounds: formalize "any sound closure of the
+  q=17 branch in this format needs at least K forced-cofactor nodes" and
+  extract K from the support floor plus envelope divergence — turning the
+  R4 vacuity finding into a theorem about all certificates of this shape.
+- **WILD:** a forced-chain ledger for the branch "support of N contained in
+  {3,5,13} union {primes > X}" where order/valuation arguments (ord_5(3)=4
+  never divides an odd number, so 5 never divides sigma(3^{2a})) do real
+  primality-essential work.
+
+**Next action.** (1) Extend the ledger format with forced_cofactor and
+pure_row obligation nodes and close one branch that needs them.  (2) Send
+`REPORT_2607_04365.md` upstream if the owner chooses.  (3) Keep the spoof
+program frozen absent a transfer lemma.
