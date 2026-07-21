@@ -113,11 +113,111 @@ def solve_last_base(c: Fraction) -> int | None:
 
 
 def enumerate_oneslot(
-    r: int, target: Fraction = TARGET
+    r: int,
+    target: Fraction = TARGET,
+    node_cap: int = 0,
+    wall_seconds: float = 0.0,
 ) -> tuple[set[tuple[tuple[int, ...], int]], dict]:
+    """node_cap > 0 enables the hybrid final-level solver with a per-node
+    candidate budget; nodes over budget are recorded in stats['residuals']
+    instead of being searched, and the completeness claim excludes them.
+    wall_seconds > 0 aborts the whole search after that wall time; the
+    truncation is recorded in stats['truncated'] and no claim is valid."""
+    import time as _time
+
+    deadline = _time.monotonic() + wall_seconds if wall_seconds > 0 else None
     hits: set[tuple[tuple[int, ...], int]] = set()
     rejections: list[dict] = []
-    stats = {"nodes": 0, "alpha_edges": 0, "beta_k_values": 0, "quadratic_solves": 0}
+    stats = {
+        "nodes": 0,
+        "alpha_edges": 0,
+        "beta_k_values": 0,
+        "quadratic_solves": 0,
+        "residuals": [],
+        "truncated": False,
+    }
+
+    class _Expired(Exception):
+        pass
+
+    def check_deadline() -> None:
+        if deadline is not None and _time.monotonic() > deadline:
+            raise _Expired
+
+    def solve_base_slot(prefix: tuple[int, ...], c: Fraction) -> None:
+        """Final level, k free: A(x)*(1+1/k) = c with x odd > prefix[-1],
+        coprime to prefix; k odd >= 3 coprime.  Hybrid split as in
+        checks/scan_twoslot_repair.py: direct x-scan up to X0, then the
+        finite k-window (k == 1 mod 4 forced) for x > X0."""
+        check_deadline()
+        stats["nodes"] += 1
+        u, v = c.numerator, c.denominator
+        if c <= 1:
+            return
+        x_low = prefix[-1] + 2 if prefix else 3
+        # Least admissible-by-inequality x: denominator d(x) > 0.
+        x = x_low
+        while (u - v) * x * x - v * x - v <= 0:
+            x += 2
+        x_min = x
+
+        def k_of(x_val: int) -> int:
+            den = (u - v) * x_val * x_val - v * x_val - v
+            return (v * (x_val * x_val + x_val + 1)) // den
+
+        k_lo = v // (u - v) + 1
+        half = node_cap // 2
+        x0 = x_min
+        while k_of(x0) - k_lo + 1 > half:
+            x0 = x0 * 2 + 1
+        if (x0 - x_min) // 2 + 1 > half:
+            stats["residuals"].append(
+                {"prefix": list(prefix), "c": f"{u}/{v}", "x_min": x_min}
+            )
+            return
+        # Region 1: direct odd-x scan in [x_min, x0].
+        for x_val in range(x_min, x0 + 1, 2):
+            den = (u - v) * x_val * x_val - v * x_val - v
+            num = v * (x_val * x_val + x_val + 1)
+            if den > 0 and num % den == 0:
+                k_val = num // den
+                if k_val >= 3 and admissible(x_val, prefix, k_val):
+                    finish_pair(prefix, x_val, k_val)
+        # Region 2: k-window for x > x0; k == 1 (mod 4) is forced.
+        k_hi = k_of(x0)
+        k = k_lo + ((1 - k_lo) % 4)
+        while k <= k_hi:
+            stats["quadratic_solves"] += 1
+            a2 = k * (u - v) - v
+            if a2 > 0:
+                b = v * (k + 1)
+                disc = b * b + 4 * a2 * b
+                root = isqrt(disc)
+                if root * root == disc and (b + root) % (2 * a2) == 0:
+                    x_val = (b + root) // (2 * a2)
+                    if (
+                        x_val > x0
+                        and x_val % 2 == 1
+                        and abundance(x_val) * Fraction(k + 1, k) == c
+                        and admissible(x_val, prefix, k)
+                    ):
+                        finish_pair(prefix, x_val, k)
+            k += 4
+
+    def finish_pair(prefix: tuple[int, ...], x_val: int, k_val: int) -> None:
+        full = prefix + (x_val,)
+        reason = None
+        if k_val < 3:
+            reason = "k below 3 (trivial slot)"
+        elif k_val % 2 == 0:
+            reason = "k even"
+        elif any(gcd(k_val, p) != 1 for p in full):
+            reason = "k shares a factor with a base"
+        if reason:
+            rejections.append({"bases": list(full), "k": k_val, "reason": reason})
+            return
+        assert verify_member(full, k_val, target), (full, k_val)
+        hits.add((full, k_val))
 
     def admissible(x: int, prefix: tuple[int, ...], k: int | None) -> bool:
         if any(gcd(x, p) != 1 for p in prefix):
@@ -144,6 +244,7 @@ def enumerate_oneslot(
 
     def bases_only(prefix: tuple[int, ...], c: Fraction, t: int, k: int) -> None:
         """k already fixed; place t more bases with residual product c."""
+        check_deadline()
         stats["nodes"] += 1
         if c <= 1:
             return
@@ -172,12 +273,16 @@ def enumerate_oneslot(
 
     def search(prefix: tuple[int, ...], q: Fraction, t: int) -> None:
         """k not yet fixed; t bases remaining."""
+        check_deadline()
         stats["nodes"] += 1
         c = target / q
         if c <= 1:
             return
         if t == 0:
             consider_slot(prefix, c)
+            return
+        if t == 1 and node_cap > 0:
+            solve_base_slot(prefix, c)
             return
         # (alpha) the next base carries the maximal residual factor.
         x = prefix[-1] + 2 if prefix else 3
@@ -195,7 +300,10 @@ def enumerate_oneslot(
                 bases_only(prefix, c / slot_factor, t, k)
             k += 2
 
-    search((), Fraction(1), r)
+    try:
+        search((), Fraction(1), r)
+    except _Expired:
+        stats["truncated"] = True
     stats["rejections"] = rejections
     return hits, stats
 
@@ -247,8 +355,16 @@ def selftest() -> None:
     assert not verify_member((3, 7, 11, 15), 22021)
     assert not verify_member((3, 7, 11), 22021)
     assert not verify_member((3, 7, 11, 13, 22021), 1)
+    # The hybrid final-level solver must agree with the baseline path.
+    for r in (1, 2, 3, 4):
+        base_hits, _ = enumerate_oneslot(r)
+        hybrid_hits, hstats = enumerate_oneslot(r, node_cap=200_000)
+        assert hybrid_hits == base_hits, (r, hybrid_hits, base_hits)
+        assert hstats["residuals"] == [] and not hstats["truncated"], hstats
+    planted_h, _ = enumerate_oneslot(1, target=abundance(3) * Fraction(6, 5), node_cap=200_000)
+    assert planted_h == {((3,), 5)}, planted_h
     print("SELFTEST OK: S_1 hand proof, S_2 cross-check, planted target,")
-    print("             Descartes recovery, and negative tests passed")
+    print("             Descartes recovery, hybrid agreement, negative tests")
 
 
 def main(argv: list[str]) -> int:
@@ -258,13 +374,21 @@ def main(argv: list[str]) -> int:
     if len(argv) < 2:
         print(__doc__)
         return 2
-    r_max = int(argv[1])
-    out_path = argv[2] if len(argv) > 2 else None
+    args = [a for a in argv[1:] if not a.startswith("--")]
+    node_cap = 0
+    wall = 0.0
+    for i, a in enumerate(argv):
+        if a == "--cap":
+            node_cap = int(argv[i + 1])
+        if a == "--wall":
+            wall = float(argv[i + 1])
+    r_max = int(args[0])
+    out_path = args[1] if len(args) > 1 else None
     selftest()
     report = {}
     for r in range(1, r_max + 1):
         start = time.time()
-        hits, stats = enumerate_oneslot(r)
+        hits, stats = enumerate_oneslot(r, node_cap=node_cap, wall_seconds=wall)
         elapsed = round(time.time() - start, 2)
         for bases, k in hits:
             assert verify_member(bases, k), (bases, k)
@@ -275,11 +399,15 @@ def main(argv: list[str]) -> int:
             "beta_k_values": stats["beta_k_values"],
             "quadratic_solves": stats["quadratic_solves"],
             "integral_slot_rejections": stats["rejections"],
+            "residual_nodes": stats["residuals"],
+            "truncated": stats["truncated"],
             "seconds": elapsed,
         }
         print(
             f"r={r}: {len(hits)} member(s), {stats['nodes']} nodes, "
-            f"{len(stats['rejections'])} integral-slot rejections, {elapsed}s"
+            f"{len(stats['rejections'])} integral-slot rejections, "
+            f"{len(stats['residuals'])} residual nodes, "
+            f"truncated={stats['truncated']}, {elapsed}s"
         )
         for bases, k in sorted(hits):
             print(f"  S_{r} member: bases={bases} k={k}")

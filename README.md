@@ -3,10 +3,11 @@
 An integer `n` is perfect when the sum-of-divisors function satisfies
 `sigma(n) = 2n`. This project studies whether an odd perfect number exists.
 
-Four documentation, audit, and bounded-computation rounds have been run (see
-`ROUNDS.md`). No new results about odd perfect numbers themselves are claimed;
-R4 records checker-verified findings about a third-party certificate release
-and about growth moves on spoof factorizations.
+Five documentation, audit, and bounded-computation rounds have been run (see
+`ROUNDS.md`). No new results about odd perfect numbers themselves are claimed.
+R4-R5 record checker-verified findings about a third-party certificate
+release, obstruction theorems for local moves on spoof factorizations, and
+complete Descartes-only slot censuses.
 
 ## Goal and deliverable
 
@@ -82,8 +83,8 @@ formalization
 - `ROUNDS.md` records completed research rounds and their artifacts.
 - `checks/` contains the candidate checker and reproducible audit scripts.
 - `results/` contains the two independently generated R3 census outputs.
-- `HANDOFF_R4.md` is the ready-to-paste continuation prompt
-  (`HANDOFF_R3.md` is the previous round's).
+- `HANDOFF_R5.md` is the ready-to-paste continuation prompt
+  (`HANDOFF_R3.md` and `HANDOFF_R4.md` are earlier rounds').
 
 ## Activation checklist
 

@@ -87,7 +87,23 @@ completely enumerates the positive pairwise-coprime one-slot class `S_r`
 `r <= 5` the only member is Descartes `(3,7,11,13; 22021)` at `r = 4`,
 consistent with Dittmer's fewer-than-seven-factor theorem.  The `r = 6` tree
 (seven factors, beyond Dittmer's completed range) is much larger; see
-`ROUNDS.md` R4 for its status.
+`ROUNDS.md` R4 and R5 for its status.
+
+**R5 exchange emptiness (DERIVED + CHECKED theorem).** `A(x) = A(y)A(z)` has
+no integer solutions `3 <= x < y <= z`: the discriminant
+`w^2(x+2)^2 + 6xw - 3` of the forced quadratic in `y+z+1` lies strictly
+between consecutive squares.  No skeleton can split one squared base into two
+abundance-preservingly.  With the R4 raise obstruction this closes every
+local move on a single squared base adjoining at most two bases.  Re-run
+`python3 checks/verify_exchange_obstruction.py`.
+
+**R5 two-slot repair census (CHECKED, complete).** For every odd core
+`m <= 10^6`, the only solutions of
+`sigma(m^2)(s^2+s+1)(k+1) = 2 m^2 s^2 k` are Descartes's own four
+re-slottings (`m*s = 3003, k = 22021`); the Descartes core `m = 3003` admits
+none.  The conditional-existence route needs three or more undetermined
+slots, or a different core shape.  Re-run
+`python3 checks/scan_twoslot_repair.py --selftest`.
 
 ## 2. Closure under the divisor-sum map
 

@@ -387,3 +387,161 @@ remove the blowup) or record a proof that a specific sub-tree is empty.
 it is the only unobstructed local move class left for positive growth.
 (3) Offer the vacuity finding upstream: the audit scripts pin everything
 needed for a referee report on arXiv:2607.04365.
+
+## R5 pre-registrations — 2026-07-21
+
+Activation records required by `LOOP.md` before work begins.
+
+**Activation 1 (was R4 WILD: exchange-move surface).**
+- Object sought: integer solutions of `A(x) = A(y)A(z)` with
+  `A(t) = (t^2+t+1)/t^2` and `3 <= x < y <= z` (the 1->2 abundance-preserving
+  base split), or a proof of emptiness; secondarily, bounded scans of the
+  1->3 surface `A(x) = A(y)A(z)A(u)` and the nontrivial 2->2 surface
+  `A(x1)A(x2) = A(y)A(z)`.
+- Cheapest falsifier: exact scan (for each admissible prefix the last
+  variable satisfies an explicitly solvable quadratic); any claimed emptiness
+  proof must be verified step-by-step by a committed checker plus an
+  independent brute-force scan.
+- Budget: one session-day; scans capped at stated bounds.
+- Stopping condition: either a verified solution, or a checker-verified proof
+  for 1->2 plus bounded-emptiness records for 1->3 and 2->2, or recorded
+  failure.
+
+**Activation 2 (new WILD: two-slot repair / conditional-existence program).**
+- Object sought: the complete solution set of
+  `sigma(m^2) * (s^2+s+1) * (k+1) = 2 m^2 s^2 k` for fixed honest odd cores
+  `m` (all odd `m <= 10^4`, plus `m = 3003`), with `s` odd `>= 3` and `k` odd
+  `>= 3` quasi-prime slots; the long-range goal is a parametric family
+  reducing OPN existence to a named prime-value conjecture.
+- Method note making the search complete: for fixed `m`, `k(s)` decreases to
+  `k_inf = sigma(m^2)/(2m^2 - sigma(m^2))`, so integral `k` forces `k` into
+  the finite window `(k_inf, k(s_min)]` and each candidate `k` yields `s` from
+  one quadratic; abundant cores (`sigma(m^2) > 2m^2`) admit no solution.
+- Cheapest falsifier: the planted control `m = 231, s = 13, k = 22021`
+  (Descartes with the base 13 moved into the unknown slot) must be recovered;
+  every reported hit must re-verify exactly.
+- Budget: one session-day; per-core window capped at `2 * 10^6` candidates
+  with any capped core recorded explicitly.
+- Stopping condition: complete solution lists for the stated core ranges (with
+  any caps disclosed), classification of every hit (`s` prime, `k` prime,
+  congruences, coprimality), and OPN-candidate handoff to
+  `checks/verify_candidate.py` for any fully prime hit; or recorded failure.
+
+**Activation 3 (workhorse, not WILD): `S_6` retry** with the same t-window
+quadratic solver replacing the beta k-loop at final-base nodes; per-node cap
+`2 * 10^6` candidates; wall budget 45 minutes; nodes exceeding the cap are
+recorded as exact residual Diophantine statements rather than claimed.
+(Executed with per-node cap 200,000 hybrid candidates; see the R5 record.)
+
+## R5 — 2026-07-21 — exchange emptiness theorem and two-slot repair census
+
+**Objective.** Execute the three pre-registered activations above.
+
+**Inputs.** The R4 obstruction framework and enumerator; no external data.
+
+**Artifacts.**
+
+- `checks/verify_exchange_obstruction.py`: the 1->2 exchange emptiness
+  theorem with every derivation step (S1--S5) verified exactly, an exact
+  scanner, an independent brute force, a control surface with known
+  solutions, and bounded 1->3 / 2->2 scans.
+- `checks/scan_twoslot_repair.py`: complete two-slot repair solver with the
+  hybrid direct-scan/k-window split, planted Descartes control, abundant-core
+  refusal, tamper rejections, and OPN-candidate classification.
+- `results/twoslot_repair_1e4.json`, `results/twoslot_repair_1e5.json`,
+  `results/twoslot_repair_1e6.json`: complete censuses.
+- `checks/enumerate_oneslot_spoofs.py`: hybrid final-level solver
+  (`--cap`, `--wall`), residual-node reporting, hybrid-vs-baseline
+  agreement self-tests.
+- `results/oneslot_spoofs_r6_budgeted.json`: the budgeted `S_6` attempt.
+
+**Checked claims (Activation 1: exchange surfaces).**
+
+- **DERIVED and CHECKED (theorem):** `A(x) = A(y)A(z)` with
+  `A(t) = (t^2+t+1)/t^2` has no integer solutions `3 <= x < y <= z`.
+  Derivation: in any solution `x | yz` (write `yz = xw`), the Eisenstein
+  norm-product identity turns the surface into a quadratic in `s = y+z+1`
+  whose discriminant `w^2(x+2)^2 + 6xw - 3` lies strictly between
+  consecutive squares for every `x >= 3, w >= x+3`.  Every step is verified
+  exactly; the scan machinery is validated on a control surface
+  (`(1+1/x) = (1+1/y)(1+1/z)`) with known solutions `(2,3,8), (2,4,5)`.
+  Consequence: no spoof skeleton of any kind can split one squared base into
+  two while preserving its abundance factor.  Combined with R4, every local
+  move on a single squared base adjoining at most two squared bases is now
+  obstructed or empty.
+- **CHECKED (bounded):** the 1->3 surface is empty for `x <= 300` (later
+  variables unbounded: the last is solved exactly); the nontrivial 2->2
+  surface is empty on the box `x1 <= 150, x2 <= 2000`.  A first version of
+  the 2->2 scan had an always-true break that silently reduced coverage to
+  `x2 = x1+1`, and its printed claim overstated the box; both were fixed and
+  the claim now names the exact box.  **DERIVED scope warning:** no finite
+  `x2` bound exists for fixed `x1`, so a full 2->2 result needs its own
+  theorem, not a bigger scan.
+
+**Checked claims (Activation 2: two-slot repair).**
+
+- **CHECKED (complete for every stated core; zero capped cores):** for every
+  odd `m <= 10^6`, the only solutions of
+  `sigma(m^2)(s^2+s+1)(k+1) = 2 m^2 s^2 k` with odd `s, k >= 3` are the four
+  re-slotted views of Descartes's number: `(m,s) in {(231,13), (273,11),
+  (429,7), (1001,3)}`, all with `k = 22021` and `m*s = 3003`.  In
+  particular there are 7,988 abundant cores (refused with proof: the `s^2`
+  coefficient is negative) and **no OPN candidate and no genuinely new
+  spoof**.
+- **CHECKED:** the Descartes core `m = 3003` itself admits **no** two-slot
+  repair at all: complete solve of its window `[22022, 44039]` plus direct
+  scan `s <= 44047` returns nothing.  Descartes cannot be extended by
+  inserting one more squared slot.
+- Method note: the naive k-window for `m = 3003` is `~10^13` because `k(s)`
+  blows up near the denominator root; the hybrid split (direct s-scan up to
+  `S0`, k-window beyond) reduces it to `~33,000` candidates.  The same
+  structure was then reused in the `S_6` solver.
+
+**Adversarial reading of the two-slot result.** The conditional-existence
+program (reduce OPN existence to a prime-value conjecture) FAILED at its
+first gate: there is no parametric family because there are no solutions
+beyond Descartes's own re-slottings through `10^6`.  The wild bet bought a
+strong negative: one-slot (R3, to `10^9`) and now two-slot (R5, to `10^6`)
+integrality is Descartes-only.  Any surviving construction route must use
+at least three undetermined slots or leave the square-core shape entirely.
+
+**Checked claims (Activation 3: budgeted `S_6`).**
+
+- **CHECKED (partial; no completeness claim):** the hybrid `S_6` run
+  (per-node cap 200,000; 45-minute wall) searched 509,657,988 nodes, found
+  **zero members**, was wall-truncated, and recorded 1,496 residual
+  final-level nodes exactly (prefix and exact residual fraction), e.g.
+  prefixes `(3,5,11,67,1399)` through `(3,5,11,71,641)`.  The blowup is not
+  engineering: each near-miss five-base prefix leaves a two-unknown
+  divisibility problem `d(x) | v*(x^2+x+1)` with window `~1/(c-1)` up to
+  `10^8`, and there are thousands of such prefixes.  `S_6` completion
+  requires a theorem about the near-miss family, not more compute.
+- The r<=5 rerun inside the same budget reconfirmed R4's results with the
+  hybrid path (hybrid-vs-baseline agreement is also a self-test).
+
+**Unresolved claims.** `S_6` beyond the recorded search (zero hits so far;
+1,496 residual equations plus the unsearched remainder of the wall-truncated
+tree).  1->3 and 2->2 beyond their scanned bounds.  Two-slot beyond `10^6`.
+
+**Failed approaches.** Recorded inline: the 2->2 scan break bug (fixed, with
+the fix regression-tested by the trivial-identity control) and the
+under-estimated naive k-window (fixed by the hybrid).
+
+**WILD proposals tabled (not activated).**
+
+- **WILD:** prove 2->2 emptiness via the same Eisenstein-discriminant
+  route: `A(x1)A(x2) = A(y)A(z)` clears to a biquadratic in which the
+  known-solution control surfaces suggest a two-squares squeeze may again
+  apply after fixing `x1`.
+- **WILD:** three-slot repair `m^2 s1^2 s2^2 k` for tiny cores
+  (`m in {1, 3, ..., 105}`): the first stratum the two-slot negative does
+  not touch; needs a genuinely two-dimensional window argument.
+
+**Next action.** (1) Attempt the 2->2 emptiness theorem via the
+Eisenstein-discriminant route (tabled WILD; a success would, with R4+R5,
+close every one- and two-base local move).  (2) Attack the `S_6` residual
+family as mathematics: for a near-miss prefix with residual `c = u/v`, the
+final level is `((u-v)x^2 - vx - v) | v(x^2+x+1)` — seek congruence or
+quadratic-reciprocity obstructions that kill whole prefix families.
+(3) Three-slot repair for tiny cores.  (4) Upstream the R4 vacuity referee
+report; it is unaffected by R5.

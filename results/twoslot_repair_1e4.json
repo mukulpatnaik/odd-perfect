@@ -1,0 +1,54 @@
+{
+ "m_max": 10001,
+ "hits": [
+  {
+   "m": 231,
+   "s": 13,
+   "k": 22021,
+   "s_prime": true,
+   "k_prime": false,
+   "k_mod_4": 1,
+   "gcd_s_m": 1,
+   "gcd_k_m": 1,
+   "gcd_k_s": 1,
+   "opn_candidate": false
+  },
+  {
+   "m": 273,
+   "s": 11,
+   "k": 22021,
+   "s_prime": true,
+   "k_prime": false,
+   "k_mod_4": 1,
+   "gcd_s_m": 1,
+   "gcd_k_m": 1,
+   "gcd_k_s": 1,
+   "opn_candidate": false
+  },
+  {
+   "m": 429,
+   "s": 7,
+   "k": 22021,
+   "s_prime": true,
+   "k_prime": false,
+   "k_mod_4": 1,
+   "gcd_s_m": 1,
+   "gcd_k_m": 1,
+   "gcd_k_s": 1,
+   "opn_candidate": false
+  },
+  {
+   "m": 1001,
+   "s": 3,
+   "k": 22021,
+   "s_prime": true,
+   "k_prime": false,
+   "k_mod_4": 1,
+   "gcd_s_m": 1,
+   "gcd_k_m": 1,
+   "gcd_k_s": 1,
+   "opn_candidate": false
+  }
+ ],
+ "capped": []
+}
