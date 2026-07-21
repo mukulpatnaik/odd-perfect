@@ -1,3 +1,6 @@
-# Rounds — odd-perfect
+# Research rounds
 
-(No rounds yet. Scaffolded 2026-07-21; activate per LOOP.md.)
+No rounds have been run.
+
+For each completed round, record the date, objective, inputs, artifacts,
+verified claims, unresolved claims, failed approaches, and next action.
