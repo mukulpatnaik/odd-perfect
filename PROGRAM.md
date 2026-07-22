@@ -183,7 +183,12 @@ priority here.
 
 ## Current state
 
-- No odd perfect number or new universal restriction has been found.
+- No odd perfect number has been found.  A first modest universal restriction
+  is now recorded in `reports/PURE_ROW_RIGIDITY.md`: some component of every
+  hypothetical OPN has a divisor sum with at least two distinct odd prime
+  factors.  The stronger local form forces a pure uniquely-fed non-Euler edge
+  to be `3^4 -> 11^2 -> {7,19}`, with an additional supplier required at both
+  7 and 19.  It is a checked classical corollary, with no novelty claim.
 - The candidate checker is mature enough for proposed factorizations and has
   adversarial self-tests.
 - The audit of arXiv:2607.04365 found a serious gap in the frozen certificate
@@ -207,6 +212,12 @@ priority here.
   supports respectively. Independent re-enumeration verified the artifact,
   but adversarial review found the class strategically vacuous and the
   proposed 13-kernel realization reduction invalid. F5 is stopped.
+- A post-F5 adversarial proposal supplied the pure-row idea.  Its stated
+  Euler/Zsigmondy proof had a gap, but a repaired non-Euler proof gives the
+  universal restriction above.  The exact controls are in
+  `checks/pure_row_rigidity.py`.  This does not reopen topology enumeration:
+  multiple incoming rows remove the square condition and return to the open
+  Nagell--Ljunggren/factor-chain regime.
 
 See `HISTORY.md` for exact scopes, commands, sources, and lessons.
 
@@ -504,7 +515,9 @@ currently open. The next session is a representation-proposal and
 literature-audit session. A proposal earns code only by stating an exact
 transfer from every OPN in a nonempty class and a structural invariant not
 already absorbed by factor chains, cross-block index results, or the stopped
-certificate machinery.
+certificate machinery.  The pure-row rigidity theorem is landed and stopped:
+do not turn it into a census unless a capacity bound for multiply supplied
+targets is found.
 
 ### Success criteria
 
@@ -575,9 +588,14 @@ closed 3--4-slot census is exact but STOPPED after independent review:
 the realization class is already empty by classical omega bounds, minimal
 graph kernels do not reduce supergraph realization, and DHP Theorem 2 is
 redundant at these sizes. Do not build the proposed 13-kernel solver or a
-naive environment-slot enumerator. The only reusable residue is the
-sink-SCC lemma (an OPN sigma graph is strongly connected), with no novelty
-claim. Reopen F5 only for a quantitative cut/expansion invariant that
+naive environment-slot enumerator. A post-F5 pure-row audit did yield a
+modest universal restriction: a pure uniquely-fed non-Euler edge is forced
+to be 3^4 -> 11^2 -> {7,19}, with refill required at 7 and 19; hence no OPN
+has every row pure. See reports/PURE_ROW_RIGIDITY.md and
+checks/pure_row_rigidity.py. The result is a checked classical corollary with
+no novelty claim and does not justify a larger pure-row census. The other
+reusable residue is the sink-SCC lemma (an OPN sigma graph is strongly
+connected). Reopen F5 only for a quantitative cut/expansion invariant that
 transfers to every actual OPN, survives arbitrary external inflow, and beats
 factor-chain and Chen--Chen index machinery; hand-falsify it before code.
 The barrier is PARKED with its resume list in reports/EXTENSION_LEMMA.md;

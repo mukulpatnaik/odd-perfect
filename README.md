@@ -19,10 +19,14 @@ A candidate witness must be accompanied by a checker that:
    `sigma(n) = product((p^(a + 1) - 1) / (p - 1))`
    and verifies `sigma(n) = 2n` exactly.
 
-No odd perfect number or new restriction on all odd perfect numbers has been
-found here. The completed work consists of reproducible audits, bounded
-censuses, and structural results about nearby spoof factorizations. Those
-experiments were useful, but they now serve mainly as negative guidance.
+No odd perfect number has been found here.  The repository now contains one
+modest universal restriction: a hypothetical OPN cannot have every
+prime-power divisor sum supported on a single odd prime.  This is a short
+corollary of Ljunggren's square-repunit theorem; a targeted search did not
+find the graph formulation in print, but no literature-novelty claim is made.
+The remaining completed work consists of reproducible audits, bounded
+censuses, and structural results about nearby spoof factorizations.  Most of
+those experiments now serve mainly as negative guidance.
 
 ## Strategy
 

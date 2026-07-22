@@ -961,6 +961,76 @@ environment.  Thus quadratic residuosity alone survives neither the cheapest
 environmental completion test nor the requirement to beat classical
 order-based factor chains.  No code was written.
 
+### Round 7 pure-row rigidity (2026-07-22)
+
+An external Claude proposal correctly noticed that Ljunggren's complete
+square-repunit theorem applies to a special class of non-Euler sigma rows,
+but its proposed proof of the all-pure exclusion had a gap at the Euler row:
+the Euler equation is a twice-square repunit, not the square equation solved
+by Ljunggren, and the suggested Zsigmondy sentence did not establish two
+distinct odd factors.
+
+The argument was repaired without using the Euler row.  In the full weighted
+sigma graph, suppose non-Euler components `p^(2a)` and `q^(2b)` satisfy:
+
+```text
+the p row is pure with target q, and q has indegree one.
+```
+
+Purity and exact incoming balance then give
+
+```text
+sigma(p^(2a)) = q^(2b),
+```
+
+a square repunit.  Ljunggren's 1943 classification leaves only
+
+```text
+sigma(3^4) = 11^2.
+```
+
+The other Ljunggren solution has repunit length 4 and is incompatible with a
+non-Euler source exponent.  The forced target immediately branches:
+
+```text
+sigma(11^2) = 7 * 19.
+```
+
+Both edge valuations are one.  Since 7 and 19 are non-Euler targets with
+positive even exponents, each must receive at least one additional sigma
+edge.  Thus a pure uniquely-fed non-Euler row forces the exact
+`3^4 -> 11^2 -> {7,19}` fork-and-refill motif.
+
+As a corollary, no OPN has all rows pure.  Under that hypothesis every vertex
+has outdegree one; exact balance gives indegree one; and the sink-SCC lemma
+makes the graph one directed cycle.  Nielsen's `omega(N)>=10` ensures an edge
+with non-Euler source and target.  The forced target would be `11^2`, whose
+row has two odd targets, a contradiction.  Equivalently, every OPN has some
+component whose divisor sum has at least two distinct odd prime divisors.
+
+The primary-source gate checked Ljunggren's original four-page scan, DHP
+1975, Broughan--Delbourgo--Zhou 2013, Nielsen 2015, and all three Rodgers
+2026 sigma-graph preprints.  BDZ use the same Ljunggren theorem at a square
+Euler index, not at a uniquely-fed non-Euler row; the targeted search found
+no statement of this graph corollary.  Because the deduction is short and
+classical/folklore-adjacent, no literature novelty claim is made.  The result
+does not open a census: with several suppliers, a target's even exponent does
+not force an individual row valuation to be even, so the general open
+Nagell--Ljunggren problem returns.
+
+The referee-grade statement and audit are in
+`reports/PURE_ROW_RIGIDITY.md`.  Exact regression controls are in
+`checks/pure_row_rigidity.py`; their bounded repunit scan is explicitly a
+control, not a proof of Ljunggren's theorem.
+
+Reproduction:
+
+```bash
+python3 checks/verify_candidate.py --selftest
+python3 checks/pure_row_rigidity.py --selftest
+python3 checks/pure_row_rigidity.py --scan-limit 1000000000000
+```
+
 - Raw quotient scanning: complete to a large bound but structurally sterile.
 - One- and two-slot repair around Descartes: negative in the tested ranges and
   increasingly remote from actual OPN constraints.
