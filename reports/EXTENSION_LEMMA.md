@@ -1,5 +1,28 @@
 # The budgeted finite extension lemma
 
+**STATUS: PARKED (owner decision, 2026-07-22), after the fifth
+adversarial review.** Fifth-review verdicts: items 1–2 of the
+revision-2 attack surface are repairable (the Irving/Richert
+adaptation needs an honestly stated fixed-progression corollary of
+Irving's full argument, not Lemmas 2.2/3.1 alone, plus the explicit
+condition `log x >= 1/eta`; D2's thresholds survive with slack);
+items 3–4 are FALSE as written. Item 3: the grid clause does not
+cover D1-installed owed primes — a cyclotomic value can drop many
+prime factors into one dyadic window, and installing them makes
+protected clusters the grid argument cannot bound. Item 4: bootstrap
+cannot shrink a large gap (with `g = 1/2`, `Pool = 10^-6`, discharge
+rounds reduce the gap by less than `10^-6` total — a coarse-tuning
+phase for large gaps is genuinely missing); the two-generation
+weight bound is `3P/4 < 3g/32`, not `3g/64` (so `g_dd > 29g/32`);
+and Lemma T only lands weight in `(u, 2u]`, which no single `u`
+forces inside `(g_dd/3, g_dd/2)` — a selection/refinement argument
+is missing. RESUME CHECKLIST: (a) dyadic-density control for
+D1-installed owed primes; (b) a coarse-tuning phase for initially
+large gaps; (c) corrected U constants; (d) tuner subinterval
+selection; (e) the stated Proposition S corollary. Until then,
+nothing here is a theorem and the conditional corollaries of
+BARRIER_L.md remain conditional.
+
 Companion to `reports/BARRIER_L.md` (skeleton v2). This document
 carries the mathematical weight of the barrier construction: the
 discharge and tuning lemmas with full proofs, the allowance

@@ -716,6 +716,35 @@ explicit constants (Pool'' < g/32 + u^2 against g'/8 > 61g/1024).
 The revision log and remaining attack surface are in the document's
 Section 4 for the fifth review.
 
+## Round 7 barrier: fifth review; direction parked (2026-07-22)
+
+The fifth review audited revision 2's four-item attack surface:
+items 1–2 repairable (Proposition S needs a properly stated
+fixed-progression corollary of Irving's full sieve argument rather
+than his Lemmas 2.2/3.1 alone — the mechanism is available and the
+admissibility analysis was confirmed complete in substance; D2's
+thresholds hold with slack once `log x >= 1/eta` is added), items
+3–4 false as written (the grid clause does not control D1-installed
+owed primes, which can cluster arbitrarily in one dyadic window; the
+bootstrap cannot shrink an initially large gap, the two-generation
+constant is 3g/32 not 3g/64, and Lemma T's factor-two weight window
+needs a selection argument to land in the required subinterval).
+No counterexample to the intended extension theorem was found in any
+of the five reviews; what remains are four named constructive
+obligations, recorded with the resume checklist in
+EXTENSION_LEMMA.md's status header.
+
+Owner decision: the barrier is PARKED here to prevent
+meta-displacement. Net assets after the arc: the limit-model
+concept and seed-state reduction (novel in combination per the
+literature searches; Pollack's supernatural framework is the prior
+art to cite); four exactly-verified seed states; the executable
+cascade prototype; five rounds of adversarial review converging from
+"architecture dead" to "four named constructive gaps"; and the
+scope lemmas that redirected the program away from certificate
+ladders. The live direction moves to F5 sigma-closure templates per
+the standing timebox.
+
 ## Failed or deprioritized directions
 
 - Raw quotient scanning: complete to a large bound but structurally sterile.

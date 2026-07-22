@@ -357,11 +357,21 @@ citations in HISTORY.md.
    reports/EXTENSION_LEMMA.md: Lemmas D1/D2/T/B/U + conditional
    theorem, complete proofs except the single quoted Proposition S
    (fixed-modulus polynomial roughness at prime arguments; citation
-   to be pinned). NEXT: (a) fourth adversarial review focused on
-   EXTENSION_LEMMA.md and the Proposition S citation; (b) formalize
-   L's Q rows and the reduction; (c) if both pass, draft the
-   standalone paper; then rebalance effort to the starved
-   construction side (F5). Original verdict basis: The local absorption arithmetic is classical (Voight
+   to be pinned). Fourth review: four structural defects, all
+   repaired same day (revision 2). Fifth review: items 1–2 of the
+   attack surface repairable, items 3–4 false as written (D1-installed
+   owed primes escape the grid clause; no coarse-tuning phase for
+   large gaps; a constant error; tuner subinterval selection missing).
+   **PARKED by owner decision 2026-07-22** — resume checklist in
+   EXTENSION_LEMMA.md's status header; five reviews found no
+   counterexample to the intended theorem, only remaining
+   constructive obligations. THE LIVE DIRECTION IS NOW F5
+   (sigma-closure templates, item 2 of this portfolio): next session
+   starts there — enumerate directed closure topologies at cycle
+   length 3–4 with Euler parity and valuation balance imposed at
+   topology level, positioned after DHP 1975 (both theorems), Yamada
+   2020, Bennett–Levin 2015; the complete-support engine is the
+   falsifier. Original verdict basis: The local absorption arithmetic is classical (Voight
    Prop. 3.1 uses residual Fermat demand in `v_q(w+1)` to LOWER-BOUND
    the special prime; Pomerance ancestry), and the spoof literature
    (BYU, Sec. 7) gives a coarser semantic barrier (theorems ignoring
