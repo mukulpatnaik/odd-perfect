@@ -374,6 +374,27 @@ A larger empty numerical box is not a success by itself.
 Finalize the certificate-release report after hostile review and offer it
 upstream. Do not expand the audit into the main discovery program.
 
+## Literature-first gate (standing, adopted 2026-07-22)
+
+No new direction gets code before it gets a literature review. The
+sequence for opening any attack is:
+
+1. run an external literature review (Codex, which is strong at web
+   search) scoped to the precise question: current state of the art,
+   the exact statements of the nearest results, and the open edge;
+2. verify every load-bearing claim against primary sources directly
+   (this repo has twice caught errors at this step: a wrong DOI, a
+   misattributed lemma);
+3. write the SOTA-edge statement into the direction's plan: what is
+   known, what is open, and exactly where the proposed work passes the
+   edge; then
+4. build the minimal artifact that tests something beyond that edge.
+
+Building our own machinery instead of adopting external artifacts
+remains deliberate where verification trust matters (the 2607.04365
+audit showed released artifacts can fail to verify their claims), but
+own-builds must be justified by a novel target, not by momentum.
+
 ## Session protocol
 
 At the start:
