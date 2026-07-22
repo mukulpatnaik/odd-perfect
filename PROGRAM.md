@@ -233,10 +233,20 @@ priority here.
   Wieferich split; Hare and Ochem--Rao already turn feed multiplicities into
   stronger global `Omega` budgets.  See `reports/EXCESS_LEDGER_GATE.md`; no
   checker or search was opened.
+- Round 8 tested three fresh multi-row mechanisms before opening any search:
+  the sparse sigma variety, a squareclass/Hilbert code, and a largest-prime
+  root-capacity bound.  All transfer exactly, but none passed the strategic
+  gate.  The squareclass code is valuation balance modulo two after
+  Ljunggren's local exception is removed; the root-capacity bound is already
+  weaker than Nielsen's order/supplier machinery; and the toric formulation's
+  accessible fixed-system finiteness is subsumed by classical fixed-`omega`
+  finiteness.  The exact motif saturates the order-3 capacity at 19 and shows
+  how external rows cancel the squareclass defect.  No code was opened.  See
+  `reports/REPRESENTATION_R8.md`.
 
 See `HISTORY.md` for exact scopes, commands, sources, and lessons.
 
-## Live round: representation tournament (round 7, started 2026-07-21)
+## Round 7 record: representation tournament (started 2026-07-21)
 
 The tournament portfolio exists: `reports/TOURNAMENT_R7.md` fixes the
 bottleneck (the valuation-balance system, which is exactly equivalent to
@@ -549,14 +559,18 @@ the falsifier back end. No further omega runs without a novel row.
 3. F2/F4/F6/F8 stay at their cheapest-falsifier stage; do not deepen
    them before F3 reports.
 
-**Portfolio status after the F5, smooth-`Phi_3`, and excess-ledger reviews:**
-no computational direction is currently open. The next session is a representation-proposal and
-literature-audit session. A proposal earns code only by stating an exact
+**Portfolio status after the round-8 representation gates:** no computational
+direction is currently open.  A further proposal earns code only by stating an exact
 transfer from every OPN in a nonempty class and a structural invariant not
 already absorbed by factor chains, cross-block index results, or the stopped
 certificate machinery.  The pure-row rigidity theorem is landed and stopped:
 do not turn it into a census unless a capacity bound for multiply supplied
-targets is found.
+targets is found.  Do not reopen the sparse-polynomial direction for a
+fixed-matrix solver or a mixed-volume census; it needs a uniform obstruction
+for an infinite OPN-induced family.  A genuinely new round should look beyond
+row-counting and graph topology -- for example, for a common-field reciprocity
+or ramification constraint coupling several cyclotomic rows -- and must pass a
+primary-source gate before formal development.
 
 ### Success criteria
 
@@ -649,8 +663,17 @@ underlying valuation/feed-capacity mechanism. See
 reports/EXCESS_LEDGER_GATE.md. Do not add a ledger validator unless a theorem
 forces distinct support or another cost per excess unit beyond those methods.
 The barrier is PARKED with its resume list in reports/EXTENSION_LEMMA.md;
-the omega ladder is stopped; spoofs/local moves are frozen. The next session
-is representation proposal and literature review, not computation. Run any
-future heavy compute on dragon via uv, pair finite objects with exact
-checkers, use primary sources, and update PROGRAM.md/HISTORY.md.
+the omega ladder is stopped; spoofs/local moves are frozen. Round 8 tested
+three new mechanisms and stopped all three: the squareclass/Hilbert code is
+balance modulo two and external rows move its defect outward; the
+largest-prime root-capacity lemma is weaker than Nielsen's supplier machinery
+(the motif saturates it at 19); and the sparse sigma variety is genuinely
+global but its fixed-matrix finiteness target is subsumed by classical
+fixed-omega finiteness. See reports/REPRESENTATION_R8.md. Do not build a
+fixed-matrix solver or mixed-volume census. No computational direction is
+open. A new proposal must produce a uniform obstruction for an infinite
+OPN-induced family and pass the literature gate; a common-field reciprocity
+or ramification mechanism is one untested speculative shape. Run any future
+heavy compute on dragon via uv, pair finite objects with exact checkers, use
+primary sources, and update PROGRAM.md/HISTORY.md.
 ```

@@ -1120,6 +1120,55 @@ anti-concentration or support-cost theorem per excess unit.  Full sources,
 the exact identity, the corrected valuation split, and the motif check are in
 `reports/EXCESS_LEDGER_GATE.md`.
 
+### Round 8: three representation proposals, no survivor (2026-07-22)
+
+The next representation round was completed without opening code.  Three
+mechanisms were given exact OPN transfers and attacked by hand against the
+`7 -> 3 -> 11 -> 7` motif and arbitrary external suppliers.
+
+1. The **sparse sigma variety** writes every complete row as
+   `1+x_i+...+x_i^e_i = 2^delta_i product_j x_j^w_ij`.  This is a genuine
+   global algebraic representation, unlike another graph count.  Its
+   Laplacian linearization has only the abundance compatibility
+   `product h_i=2`; a local resultant is destroyed by environmental rows;
+   and sparse-polynomial finiteness for one fixed exponent/valuation matrix
+   is strategically subsumed by Dickson--Heath-Brown fixed-`omega`
+   finiteness.  DHP and Yamada are the nearest sigma-system literature.  No
+   uniform toric face or resultant obstruction for an infinite matrix family
+   was found, so the direction is stopped before a solver or mixed-volume
+   census.
+2. The **squareclass/Hilbert code** has the exact global relation that the
+   odd row squareclasses sum to the Euler-prime class.  Ljunggren adds that a
+   non-Euler row has nontrivial squareclass except for
+   `sigma(3^4)=11^2`.  After that local input, however, the code is merely
+   valuation balance modulo two.  The three motif rows have squareclass core
+   21, and external rows can cancel the odd parities at 3 and 7.  Quadratic
+   reciprocity supplies no environment-stable cross-row term.
+3. At the **largest support prime** `Q`, distinct suppliers are distinct
+   residues below `Q`, so suppliers with orders in `D` number at most
+   `sum_(d in D) phi(d)`.  This finite-field root-capacity bound is correct
+   and survives arbitrary additional suppliers.  It is also classical
+   order-counting weaker than Nielsen's residual supplier-capacity machinery.
+   The motif is sharp: 7 and 11 are precisely the two roots of `Phi_3`
+   modulo 19, both of order 3.
+
+The toric formulation ranked first only as the least-absorbed representation;
+it did not remain live after the primary-source gate.  The gate read
+Heath-Brown 1994, DHP 1975, Yamada 2020, Nielsen 2007, Ljunggren 1943, and
+Broughan--Delbourgo--Zhou 2013.  Targeted searches found no exact prior toric
+OPN formulation, which supports at most a new-formulation description, not a
+novel theorem or useful open edge.  Full statements, transfer audits,
+falsifiers, sources, and reopen criteria are in
+`reports/REPRESENTATION_R8.md`.
+
+Exact local control (not a search): the three motif rows have valuation totals
+`{3:1,19:2,11:2,7:1}` and squareclass core 21;
+`ord_19(7)=ord_19(11)=3`; the roots of `Phi_3` modulo 19 are exactly 7 and 11.
+No checker needed extension because no candidate object or new candidate
+failure mode entered the verification pipeline.
+
+### Other earlier directions
+
 - Raw quotient scanning: complete to a large bound but structurally sterile.
 - One- and two-slot repair around Descartes: negative in the tested ranges and
   increasingly remote from actual OPN constraints.
