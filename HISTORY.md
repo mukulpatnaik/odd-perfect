@@ -558,6 +558,31 @@ python3 checks/barrier_witness.py --selftest
 python3 checks/barrier_witness.py --witness-35
 ```
 
+A second adversarial review (Codex, 2026-07-22) audited the barrier
+construction. Adopted findings: the four seeds are independently
+correct (exact abundances and certified log inequalities reproduced);
+E and V2 rules are sound over limit models, but the Q family is not
+yet formally enumerated and L is not yet a formal language; C1 is
+plausible after two corrections (the non-primitive factor
+`l = e_w + 1` in Phi-values; avoidance must protect ALL open slots,
+not just finalized ones); C2 has four listed gaps (protected
+avoidance, a scheduling invariant, quantitative control of cyclotomic
+factor mass, two-sided charging — `c = 4` is underived); and C3 is
+the decisive hole: density of bare root increments (essentially
+Laatsch's greedy argument) does not give density or closure for
+completed balanced cascade weights, so "closed under the greedy
+limit" is the missing theorem. The conditional corollaries are NOT
+theorems. Literature: Pollack already defines abundancy and
+perfection on supernatural numbers (with an erratum showing
+discontinuity of h there) — the broad infinite-object idea is prior
+art; the exact-balance combination was not found in print. Coverage:
+no published support-class exclusion outside L was found (Zelinsky
+2023 Lemma 15 is a modern in-L 105 proof; Kanold/McDaniel/FNO use
+extra structure); exponent-laden exclusions like 825 are outside
+C(S). The checker's float comparison was replaced by an exact
+rational certificate via `log x > 2(x-1)/(x+1)`; the {3,5,17} prose
+now lists all three deficits.
+
 ## Failed or deprioritized directions
 
 - Raw quotient scanning: complete to a large bound but structurally sterile.

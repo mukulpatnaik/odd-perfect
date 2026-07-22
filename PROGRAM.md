@@ -327,11 +327,19 @@ citations in HISTORY.md.
    Lemmas C1–C3 (steered extension, weight control, exact hit), none
    of 15, 165, 195, 255 dividing N can be refuted in L. This also
    explains the omega-5 stuck inventory: its dominant family core
-   {3,5,17} is unclosable as a divisibility class. REMAINING WORK,
-   in order: (a) referee-grade proofs of C1–C3 (C2's bookkeeping is
-   the risk); (b) targeted literature check on limit-model prior art
-   (supernatural numbers, formal perfect objects) and on the coverage
-   claim for L; (c) adversarial review of the whole report.
+   {3,5,17} is unclosable as a divisibility class. SECOND REVIEW
+   (2026-07-22) adopted: seeds independently verified and the checker
+   made exactly rational; coverage audit clean (no outside-L
+   support-class exclusion found); Pollack's supernatural perfection
+   is prior art for the broad infinite-object idea; and the barrier
+   is NOT established — C3 (density/closure of completed balanced
+   cascade weights, not of bare root increments) is the central hole,
+   C2 needs two-sided charged bookkeeping with protected-slot
+   avoidance and a derived constant, and L needs formal enumeration
+   of its Q rows before soundness is checkable. NEXT MATHEMATICAL
+   TASK, in order: (a) attempt C3 as a standalone theorem — this is
+   where the direction lives or dies; (b) C2 with two-sided charging;
+   (c) formalize L and restate the reduction; then re-review.
    Original verdict basis: The local absorption arithmetic is classical (Voight
    Prop. 3.1 uses residual Fermat demand in `v_q(w+1)` to LOWER-BOUND
    the special prime; Pomerance ancestry), and the spoof literature

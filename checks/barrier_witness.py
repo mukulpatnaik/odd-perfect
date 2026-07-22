@@ -80,34 +80,47 @@ def verify_seed(S, slots, feeder_scales, verbose=True):
         if q != 2 and q not in slotset:
             owed[q] = k
 
-    # headroom, exact then floated only for reporting
+    # abundance and headroom, exact rationals throughout
     prod = Fraction(1)
     for p, e in slots:
         prod *= Fraction(sigma_pe(p, e), p ** e)
     if prod >= 2:
         return fail(f"no headroom: seed abundance {prod} >= 2")
-    import math
-    headroom = math.log(2) - math.log(prod)
 
     # cascade budget: owed primes cost c/w; each deficit unit costs
-    # c/X_p at its promised feeder scale
-    budget = sum(C_BUDGET / w for w in owed)
+    # c/X_p at its promised feeder scale (exact rational sum)
+    budget = sum(Fraction(C_BUDGET, w) for w in owed)
     for p, d in deficits.items():
         X = feeder_scales.get(p)
         if X is None:
             return fail(f"deficit at {p} has no promised feeder scale")
         if X <= max(slotset | set(owed)):
             return fail(f"feeder scale {X} for {p} not beyond the state")
-        budget += d * C_BUDGET / X
-    if budget >= headroom:
-        return fail(f"budget {budget:.5f} >= headroom {headroom:.5f}")
+        budget += d * Fraction(C_BUDGET, X)
+
+    # certified comparison, no floats: headroom = log(2/prod) and for
+    # r > 1, log r > 2(r-1)/(r+1); so headroom > budget is certified
+    # by the exact rational inequality 2(r-1)/(r+1) >= budget.
+    # (Adversarial review 2026-07-22: the earlier version compared
+    # binary floats despite claiming exactness.)
+    r = Fraction(2) / prod
+    headroom_lb = 2 * (r - 1) / (r + 1)
+    if headroom_lb <= budget:
+        return fail(f"exact certificate fails: headroom lower bound "
+                    f"{float(headroom_lb):.6f} <= budget "
+                    f"{float(budget):.6f} (log-bound too coarse or "
+                    f"seed genuinely short)")
+    import math
+    headroom = math.log(2) - math.log(prod)
 
     lines.append(f"seed OK: slots {slots}")
     lines.append(f"  finalized: "
                  f"{sorted(p for p in slotset if p not in deficits)}")
     lines.append(f"  deficits: {deficits}  owed: {owed}")
-    lines.append(f"  abundance {float(prod):.6f}, headroom "
-                 f"{headroom:.5f}, cascade budget {budget:.5f} (c={C_BUDGET})")
+    lines.append(f"  abundance {prod} ~ {float(prod):.6f}")
+    lines.append(f"  headroom {headroom:.5f} (certified lower bound "
+                 f"{float(headroom_lb):.5f}) > budget {float(budget):.5f} "
+                 f"(c={C_BUDGET}, exact rational comparison)")
     if verbose:
         for ln in lines:
             print(ln)

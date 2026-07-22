@@ -1,20 +1,28 @@
 # The certificate barrier: limit models and seed states
 
-Status: the definitions are precise; the reduction theorem is stated
-with a complete proof-obligation list; Lemmas C1–C3 are proved in
-sketch here and NOT yet at referee grade. The finite objects (seed
-states) are verified exactly by `checks/barrier_witness.py`. Nothing
-in this file should be cited as a theorem until the lemmas pass
-adversarial review and the limit-object concept passes a targeted
-literature search (supernatural/formal perfect objects).
+Status after adversarial review (Codex, 2026-07-22): the four seed
+states are independently verified (exact arithmetic, certified log
+inequality); the reduction idea is semantically valid; the coverage
+audit found no published support-class exclusion using a rule outside
+L; but **the barrier is NOT established** — C2 has unresolved
+bookkeeping and quantitative gaps, and C3 (exact hit) is the decisive
+hole: density of unbalanced root increments does not give density or
+closure for completed balanced cascade weights. The conditional
+corollaries below are NOT theorems. Prior art: Pollack already defines
+abundancy and perfection (`h = 2`) on supernatural numbers; the
+narrower object here (exact valuation balance + Euler slot + summable
+support + abundance exactly 2) was not found in the search, but no
+novelty claim is justified yet.
 
 ## 1. The hypothesis class
 
-Fix a finite set `S` of odd primes. `C(S)` is the divisibility-only
-class: all odd perfect `N` with `S ⊆ supp(N)`. No bound on `omega(N)`,
-no constraint on other primes. (Bounded-omega classes are explicitly
-OUT of scope: the barrier below does not apply to them, because limit
-models violate any support-size bound.)
+Fix a finite set `S` of odd primes. `C(S)` is the SUPPORT class: all
+odd perfect `N` with `S ⊆ supp(N)`. No bound on `omega(N)`, no
+constraint on other primes, and — review caveat — no exponent content:
+"825 | N"-type exclusions in the literature involve `5^2` and are NOT
+instances of `C(S)`; the phrase "divisibility-only" is avoided below
+because it misleadingly suggests they are. Bounded-omega classes are
+explicitly OUT of scope: limit models violate any support-size bound.
 
 ## 2. The certificate language L
 
@@ -37,15 +45,37 @@ Leaves close by one of:
   primes and zero at 2 for even exponents).
 
 This language is intended to subsume the abundance/cyclotomic/
-valuation/Fermat reasoning applied to divisibility-only hypotheses in
+valuation/Fermat reasoning applied to support-class hypotheses in
 Pomerance 1974, Voight, Nielsen, and Ochem–Rao (their bounded-omega
 and size-bound arguments use hypotheses outside `C(S)` and are not
 claimed to be subsumed).
 
+Review obligations on this section (2026-07-22): L is not yet a
+formal language. The (Q) rule family must be explicitly enumerated
+(each row type with its worst-case semantics) before "every Q rule is
+sound over limit models" is checkable; unbounded valuation branchings
+need explicit exhaustive tail cases; and the reduction must be
+restated over the formalized syntax. The coverage audit (Zelinsky
+2023 Lemma 15 for 105; Kanold, McDaniel, Fletcher–Nielsen–Ochem all
+using extra structure outside `C(S)`) found no scope breach, which is
+evidence for, not proof of, the coverage claim.
+
 ## 3. Limit models
 
-A **limit model** is an infinite formal product `Prod p_i^{e_i}` over
-distinct odd primes with:
+Prior art (review finding): Pollack, "Finiteness theorems for perfect
+numbers and their kin", defines abundancy `h` on supernatural
+(Steinitz) numbers as a possibly-infinite product and calls a
+supernatural number perfect when `h = 2`; his erratum shows `h` is
+discontinuous on that space (prime mass escaping in the tail). The
+broad concept of infinite perfect-like objects is therefore NOT new.
+Laatsch (1986) proved finite abundancy indices are dense in
+`(1, inf)` by greedy products — close to the unbalanced part of C3.
+The BYU spoof paper's closing discussion is prior LIMITATION
+literature (multiplicative-sigma-identity arguments cannot alone prove
+nonexistence). What was not found in print is the combination below.
+
+A **limit model** is a formal product `Prod p_i^{e_i}` (finite or
+infinite) over distinct odd primes with:
 
 1. exactly one slot with odd exponent (the Euler slot), `p ≡ e ≡ 1
    (mod 4)`, and total 2-adic inflow `sum v_2(sigma(p_i^{e_i})) = 1`;
@@ -87,36 +117,49 @@ with ledger `in(q) = sum_A v_q(sigma(p^e))` satisfying:
   where `X_p` is the promised minimum scale of future feeders of `p`
   and `c` is the cascade constant of Lemma C2.
 
-**Lemma C1 (steered extension).** Let `F` be any finite set of
-finalized primes and `w` an owed or deficit-bearing prime. Then (a)
-for any bound `X` there are infinitely many primes `r > X` and even
-exponents `e_r` with `v_w(sigma(r^{e_r})) = 1` and
-`sigma(r^{e_r})` coprime to every prime of `F` (feeders exist at all
-scales: take `d` odd dividing `w - 1` if one exists — order-`d`
-channel — else the unit channel `r ≡ 1 (mod w)`, `e_r = w - 1`; avoid
-`F` by CRT on `r`); and (b) for any owed `w` there are infinitely
-many even `e_w` with `sigma(w^{e_w})` coprime to `F` (take
-`e_w + 1` a prime exceeding every relevant order; then all factors of
-`Phi_{e_w+1}(w)` are `≡ 1 mod (e_w+1)`, hence fresh).
-Sketch tools: Dirichlet on the steering congruences; the order
-conditions are nonempty exactly as claimed. TO BE REFEREED.
+**Lemma C1 (steered extension) — plausible, corrected per review.**
+Let `P` be any finite PROTECTED set of primes (review correction: not
+merely the finalized ones — every existing slot whose books must not
+be disturbed, finalized or not, is protected) and `w` a target. Then
+(a) for any bound `X` there are infinitely many primes `r > X` and
+even `e_r` with `v_w(sigma(r^{e_r})) = 1` and `sigma(r^{e_r})`
+coprime to every prime of `P` (order-`d` channel for odd
+`d | w - 1`, else the unit channel `r ≡ 1 (mod w)`, `e_r = w - 1`;
+avoidance by CRT and Dirichlet); (b) for any owed `w` there are
+infinitely many even `e_w` with `sigma(w^{e_w})` coprime to `P`
+(take `e_w + 1` a prime exceeding every relevant order; factors of
+`Phi_{e_w+1}(w)` are then `≡ 1 (mod e_w+1)` OR equal `e_w + 1`
+itself — review correction: the non-primitive factor `l = e_w + 1`
+is possible and must be handled, e.g. by also requiring
+`e_w + 1 > max P` and absorbing `l` as a fresh owed prime).
+TO BE REFEREED.
 
-**Lemma C2 (weight control).** A cascade launched from an owed prime
-`w` (choosing exponents and feeders by C1, all at doubly-exponentially
-growing scales) can be completed to balance every prime it touches,
-with total added `sum log h < c/w` for an absolute constant `c`
-(`c = 4` is claimed with slack; the checker uses it as a budget
-constant, not a theorem). TO BE PROVED: the bookkeeping that every
-touched prime is eventually finalized while scales grow fast enough.
+**Lemma C2 (weight control) — NOT proved; review gap list.** Claim: a
+cascade launched from an owed prime `w` can be completed to balance
+every prime it touches with total added `sum log h < c/w`. The review
+identified four gaps that the eventual proof must close: (1)
+avoidance must cover unfinished slots, not just finalized ones —
+overfeeding an open slot is irreversible; (2) "every touched prime is
+eventually finalized" needs a global scheduling invariant, not FIFO
+language; (3) there is no quantitative control yet on the number and
+reciprocal mass of prime factors created by cyclotomic sigma-values,
+so growing scales alone do not give `sum log h < c/w`; (4) each move
+must be charged on both sides (absorbing new owed primes AND filling
+the introduced feeder's own exponent deficit); the constant `c = 4`
+has no derivation and is only a checker budget.
 
-**Lemma C3 (exact hit).** The set of achievable total cascade weights
-from scale `X` upward is dense in `(0, eta_X)` and closed under the
-greedy limit, so the remaining headroom can be consumed EXACTLY in
-the limit (condition 4 with equality). Sketch: available increments
-`log h(r^{e})` for admissible `r` are positive, arbitrarily small,
-and their sum over admissible `r` diverges; a greedy Cantor-product
-argument then hits any target in the interval. TO BE PROVED with the
-balance constraint interleaved.
+**Lemma C3 (exact hit) — THE CENTRAL HOLE (review verdict).** What is
+needed: the set of total weights of COMPLETED, DISJOINT,
+valuation-balanced cascades launched from scales `>= X` is dense in
+`(0, eta_X)` and supports a greedy limit hitting any target exactly.
+What the earlier sketch gave: density of the BARE root increments
+`log h(r^e)` (essentially Laatsch's greedy argument). These are not
+the same statement: completed cascades are infinite objects with
+positive choice-dependent tails (overshoot risk), they cannot be
+completed sequentially, and the diagonal interleaving must preserve
+avoidance and finish every obligation. "Closed under the greedy
+limit" is the missing theorem, not a consequence of density. Until
+C3 is proved, no corollary below is a theorem.
 
 **Main construction (conditional on C1–C3).** From any seed state,
 iterate: feed every deficit at its promised scale, absorb every owed
@@ -159,10 +202,17 @@ Two further seeds ride on cyclotomic coincidences:
   produces NO 13; `sigma(11^4) = 16105 = 5 * 3221` feeds the Euler
   prime exactly once. Owed: 3221 only.
 - `{3,5,17}`: slots `5^1, 3^6, 17^2`. Here `sigma(3^6) = 1093`
-  (prime) dodges both 13 and 11, and `sigma(17^2) = 307` (prime);
-  17's deficit is fed later through its unit channel
-  (`r ≡ 1 mod 17`, `e_r = 16`). Owed: 1093, 307. Headroom `0.0454`
-  against budget `0.0167`.
+  (prime) dodges both 13 and 11, and `sigma(17^2) = 307` (prime).
+  Deficits (review correction — all three, not just 17's): 5 at the
+  prime 3, 1 at the Euler prime 5, and 2 at 17 (fed later through its
+  unit channel `r ≡ 1 mod 17`, `e_r = 16`). Owed: 1093, 307.
+  Headroom `0.0454` against budget `0.0167`.
+
+All four seeds were verified independently in the 2026-07-22 review
+(exact abundances `5630642/2950753`, `6442/3267`, `671102/351135`;
+same deficits, owed sets, and certified inequalities), and the
+checker now performs the headroom-vs-budget comparison in exact
+rational arithmetic via `log x > 2(x-1)/(x+1)` rather than floats.
 
 Modulo Lemmas C1–C3: **none of the classes `15 | N`, `165 | N`,
 `195 | N`, `255 | N` is closable in L** — the standard
@@ -175,15 +225,25 @@ omega closure of those branches remains possible and out of the
 barrier's scope.) Consistency check: no seed can exist for `{3,5,7}`,
 matching the classical 105 exclusion.
 
-## 6. Honesty ledger
+## 6. Honesty ledger (updated after the 2026-07-22 review)
 
-- The reduction theorem is trivial once limit models exist; ALL
-  mathematical risk is in C1–C3, especially C2's bookkeeping and
-  C3's interleaving with balance.
-- The concept of a limit model needs a literature check (supernatural
-  numbers, formal/profinite perfect objects) before any novelty claim.
-- L's coverage claim ("subsumes the divisibility-only fragment of the
-  standard machinery") must be audited against the actual papers —
-  a rule outside L used on divisibility-only classes would breach the
-  barrier's scope.
+- The barrier is NOT established. The risk ordering is: C3 (central
+  hole — completed-cascade weight density/closure), then C2 (charged
+  bookkeeping with protected-slot avoidance and a real derivation of
+  the constant), then formalizing L and enumerating the Q rows, then
+  the reduction restated over the formal syntax.
+- Prior art to cite in any writeup: Pollack (supernatural abundancy
+  and perfection, plus the discontinuity erratum), Laatsch (dense
+  abundancy via greedy products), Erdos 1935 (distribution
+  background), the BYU spoof paper (coarser semantic barrier),
+  Zelinsky 2023 (modern in-L support-class proofs). "Infinitary
+  perfect numbers" (Cohen) is unrelated despite the name.
+- The coverage audit found no published support-class exclusion using
+  a rule outside L — supporting evidence, not proof, of the scope
+  claim. Exponent-laden exclusions (825-type) are outside `C(S)` and
+  make no counterexample.
 - Bounded-omega and size-bound arguments are NOT covered, by design.
+- The novelty claim, if the lemmas are ever proved, is limited to:
+  the exact-balance limit-model object, the seed-state reduction, and
+  the formal barrier statement — not the infinite-object idea itself
+  (Pollack) and not the informal sentiment (BYU).
