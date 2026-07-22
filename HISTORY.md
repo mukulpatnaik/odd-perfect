@@ -682,6 +682,40 @@ Richert/Halberstam-Richert/Greaves in the referee pass). The
 document's Section 4 lists its own attack surface for the fourth
 review; the allowance constant matches the seed checker's C_BUDGET=4.
 
+## Round 7 barrier: fourth review adopted, extension lemma revised (2026-07-22)
+
+The fourth review (Codex) audited EXTENSION_LEMMA.md line by line.
+Verdicts: D1 sound modulo minor conventions; D2's congruence
+mathematics correct (mod-p^2 Hensel lift, proper-subgroup avoidance)
+but its parameter order circular (l entered the sieve modulus while
+needing to be chosen after r); Proposition S not a verbatim
+literature theorem ("positive proportion" overstated; the supported
+form is sieve-order existence for irreducible cyclotomics at prime
+arguments — Richert Thm 7, Irving arXiv:1410.3333, Franze–Kao for
+reducible products); T's window (1/(2u), 1/u] false at the lower
+endpoint (r = 101 counterexample); U's Pool < g/4 induction
+numerically refuted (seeds satisfy only Pool < g; 0.65g for {3,5});
+F3's lower bound false at E = 1 and its product form wrong; B
+referee-ready conditionally. No counterexample to the intended
+theorem; all defects structural and repairable.
+
+All repairs applied same day: F3 restricted to E >= 2 with a proof;
+D2 reordered (l chosen last, after the sieve produces r; the
+l-conditions become conditions on l given r — only the prime
+divisors of r^d - 1 are excluded — and the sieve modulus M_0 never
+involves l), deficit algebra corrected; Proposition S replaced by
+the supported specialization (d prime makes the small block a single
+irreducible Phi_d in both channels); T's window shifted to
+[1/(2u)+1, 1/u], which restores 1/(r-1) <= 2u, and the u_0(P)
+growth problem addressed by a grid-placement clause (non-tuner slots
+on a doubly-exponential global grid; O(log log Y) protected primes
+per dyadic window); U rewritten with a bootstrap (discharge-only
+rounds from Pool < g to Pool < g/8, finite by strictness of the
+checker inequality) and a two-discharges-per-tune steady state with
+explicit constants (Pool'' < g/32 + u^2 against g'/8 > 61g/1024).
+The revision log and remaining attack surface are in the document's
+Section 4 for the fifth review.
+
 ## Failed or deprioritized directions
 
 - Raw quotient scanning: complete to a large bound but structurally sterile.

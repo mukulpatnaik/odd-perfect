@@ -23,9 +23,16 @@ case means `q = n`, which occurs iff `x = 1 (mod n)`, and then
 If `ord_q(x) = d > 1`, `d | m`, `q` odd, then
 `v_q(sigma(x^{m-1})) = v_q(x^d - 1) + v_q(m/d)`.
 
-(F3) For `r >= 3` and any `E >= 1`:
+(F3) For odd `r >= 3` and any `E >= 2`:
 `1/r < log h(r^E) < log(r/(r-1)) <= 1/(r-1)`.
-(The product form `h(r^E) = (r - r^{1-E})/(r-1)` gives both sides.)
+(Fourth-review correction: the lower bound FAILS at `E = 1` — e.g.
+`log(4/3) < 1/3` — and the product form is
+`h(r^E) = (r - r^{-E})/(r-1)`. Upper bound: immediate from the
+product form. Lower bound for `E >= 2`:
+`h >= 1 + 1/r + 1/r^2` and `log(1+x) >= x - x^2/2` give
+`log h >= 1/r + 1/(2r^2) - 1/r^3 - 1/(2r^4) > 1/r` for `r >= 3`.
+Every exponent introduced by D1, D2, T below is even and `>= 2`, so
+the bound applies wherever used; the Euler slot is never touched.)
 
 (F4) (Bertrand/PNT, elementary form suffices.) For `x >= 5`,
 `pi(2x) - pi(x) >= x/(3 log(2x))`. In particular `(x, 2x]` contains
@@ -94,14 +101,26 @@ modulus, `b` a fixed admissible residue class mod `M`. There exist
 `eta = eta(g) > 0` and `x_0(F, M)` such that for all `x > x_0` some
 prime `r` in `(x, 2x]`, `r = b (mod M)`, has
 `P^-( F(r) / T(r) ) > x^{eta}`, where `T(r)` collects the finitely
-many fixed intended prime divisors. [Standard weighted-sieve /
-fundamental-lemma statement for polynomial values at prime
-arguments, with Bombieri–Vinogradov supplying the level of
-distribution; to be pinned to Richert 1969 / Halberstam–Richert
-Ch. 10 / Greaves, *Sieves in Number Theory*, in the referee pass.
-Only positive-proportion roughness at some fixed small exponent is
-needed; no uniformity in `M`, since `M` is fixed per instance and
-`x` is free.]
+many fixed intended prime divisors.
+
+[Fourth-review revision. As stated above this is NOT a verbatim
+literature theorem; the supported specialization, which is all D2
+needs, is: `F` a single IRREDUCIBLE cyclotomic `Phi_d` with `d`
+prime (the least odd divisor `> 1` of `p - 1` is automatically
+prime, as is the unit-channel index `p`); the lower bound is of
+sieve order `x/(log x)^{kappa+1}`, NOT a positive proportion of
+primes — existence is all that is used; the AP restriction at fixed
+modulus is a routine Bombieri–Vinogradov adaptation but is not part
+of the quoted theorems; and local admissibility of
+`Phi_d(b + Mt)/p^{v}` on the chosen progression must be checked
+when fixing `b` (finitely many extra congruences; possible since
+`Phi_d` has at most `d < q - 1` roots mod `q` for `q > d + 1`,
+small `q` checked individually). Primary sources: Richert,
+"Selberg's sieve with weights", Theorem 7 (irreducible polynomials
+at prime arguments); Irving, arXiv:1410.3333, Lemmas 2.2 and 3.1
+(explicit `x^eta`-roughness of polynomial values at prime arguments
+before the almost-prime weighting); Franze–Kao, arXiv:1812.11280
+(reducible products, not needed under the specialization).]
 
 **Lemma D2 (feeding).** Let `A` be a seed, `u` a deficit unit at slot
 prime `p` with promised scale `X`, and `delta > 0`. There is a
@@ -118,43 +137,58 @@ protected prime divides `sigma(r^e)`), such that:
 *Proof.* Two channels.
 
 *(a) Order channel:* suppose some odd `d > 1` divides `p - 1`; fix
-the least such `d`. Choose a prime `l` with `l > max(P(A), X, d, p)`
-and `log(2l)` larger than any prescribed threshold (as in D1), and
-set `e + 1 = d l`. The sigma-value factors into the blocks
-`Phi_{d'}(r)` for `d' | dl`, `d' > 1`, i.e. `d' | d` (small blocks)
-or `l | d'` (large blocks).
+the least such `d` (necessarily PRIME — fourth-review point). The
+parameter order (fourth-review repair of the quantifier cycle) is:
+first the steering modulus and the sieve produce `r`; the exponent
+prime `l` is chosen LAST, as a function of `r`.
 
-Steering congruences on `r`: (i) mod `p^2`: pick `g` of order `d`
-in `(Z/p)^*` (exists, `d | p - 1`); among its `p` lifts mod `p^2`
-exactly one satisfies `g'^d = 1 (mod p^2)`; choose a lift `g~` that
-does not, and impose `r = g~ (mod p^2)`. Then `ord_p(r) = d`, and by
-(F2) `v_p(sigma(r^e)) = v_p(r^d - 1) + v_p(dl/d) = 1 + 0 = 1`
-(`p != l`), landing in the block `Phi_d(r)` alone. (ii) mod each
-protected odd `f != p`: `f | sigma(r^e)` requires `ord_f(r) | dl`;
-orders divisible by `l` need `l | f - 1`, impossible for
-`f < l`; so the bad residues mod `f` form the subgroup of order
-`gcd(d, f-1)`, which is proper — it equals the full group only if
-`f - 1 | d`, forcing `f - 1` odd, `f = 2`, excluded. Choose a good
-residue mod `f`. (iii) mod `l`: exclude the `<= d` residues with
-`ord_l(r) | d` (so `l` itself never divides any block). All
-conditions combine by CRT into one class `b (mod M)`, `M` fixed.
+Step 1 (steering congruences on `r`; no `l` anywhere): (i) mod
+`p^2`: pick `g` of order `d` in `(Z/p)^*`; since `p` does not
+divide `d`, the derivative of `x^d - 1` at `g` is a unit, so by
+Hensel exactly one of the `p` lifts of `g` mod `p^2` satisfies
+`x^d = 1 (mod p^2)`; impose `r = g~ (mod p^2)` for a lift `g~` that
+does not. Then `ord_p(r) = d` and `v_p(r^d - 1) = 1`. (ii) mod each
+protected odd `f != p`: exclude the residues whose order divides
+`d` — a subgroup of `(Z/f)^*` of size `gcd(d, f-1)`, proper because
+`f - 1 | d` would force the even number `f - 1` to divide the odd
+`d`. (iii) finitely many admissibility congruences for Proposition
+S (see its bracket). CRT combines these into `b (mod M_0)`; `M_0`
+does not involve `l`.
 
-Existence and cost: by Proposition S applied to
-`F = prod_{d' | d, d' > 1} Phi_{d'}` (degree `d - 1`, fixed) with
-`T = p`, choose `x > max(X, x_0)` with `x^{eta} > max(16 d X / 1,
-4(d-1)log x / delta_1)` for the desired thresholds and take the
-resulting prime `r` in `(x, 2x]`. Then: weight `< 1/(r-1) < 2/X` by
-(F3). Small-block spawn: all prime factors of `F(r)/p` exceed
-`x^{eta}`, and there are at most `(d-1) log r / (eta log x) <=
-2(d-1)/eta` of them, so their allowance sum is `< 8(d-1)/(eta
-x^{eta})`, which is `< min(1/(2X), delta/2)` for `x` large. Large
-blocks: every prime factor is `= 1 (mod l)`, hence `> 2l`, with
-count `< (e+1) log r / log(2l)`; as in D1 their allowance sum is
-`< 2 d log r / log(2l) < min(1/(2X), delta/2)` by the choice of
-`l`. Deficit units: `e < dl` units at promise `16 r e` cost
-`< 4 dl/(16 r) < 1/(2X)` for `r > 8 d l X`— absorbed into the
-choice of `x`. Total: item 2 holds with room. Cleanness was built
-into (ii)–(iii). `e` is even (`d, l` odd). QED.
+Step 2 (sieve): apply Proposition S to the irreducible `Phi_d`,
+class `b (mod M_0)`, with `x > max(X, x_0(Phi_d, M_0))` large
+enough that `x^{eta} > max(32 d X, 8 d / delta) * (2d log x)`.
+Obtain a prime `r` in `(x, 2x]` with `P^-(Phi_d(r)/p) > x^{eta}`.
+
+Step 3 (exponent): choose a prime `l` with
+`l > max(P(A), r, d, p)`, `l` NOT dividing `r^d - 1` (this excludes
+only the finitely many prime divisors of `r^d - 1`; Bertrand past
+any threshold), and `log(2l) > (2 d log r) * max(4X, 2/delta)`.
+Set `e + 1 = d l`. Since `d` and `l` are prime, the sigma-value is
+exactly `Phi_d(r) * Phi_l(r) * Phi_{dl}(r)`.
+
+Location of `p` (uses the full Nagell statement (F1): in the
+exceptional case the index is `ord * q^a`): `p | Phi_d(r)` with
+`v_p(sigma(r^e)) = v_p(r^d - 1) + v_p(l) = 1` by (F2); `p` divides
+neither large block (that would need `ord_p(r) * p^a in {l, dl}`
+with `ord_p(r) = d`, impossible as `l` is a prime different from
+`p` and `d`). No protected `f` divides any block: for `f < l` the
+order condition `ord_f(r) | dl` reduces to `ord_f(r) | d` (orders
+divisible by `l` need `l | f - 1`), excluded by (ii). `l` itself
+divides no block: `l | Phi_{d'l}(r)` would need `ord_l(r) | d`,
+i.e. `l | r^d - 1`, excluded in Step 3.
+
+Cost: weight `< 1/(r-1) < 2/X` by (F3), `r > X`. Small-block spawn:
+prime factors of `Phi_d(r)/p` exceed `x^{eta}`, count at most
+`2d log x / (eta log x)`-scaled, allowance sum
+`< 8d log x / x^{eta} < min(1/(4X), delta/2)` by Step 2's
+threshold. Large-block spawn: every factor `= 1 (mod l)`, hence
+`>= 2l + 1`; count `< (e+1) log r / log(2l)`; allowance sum
+`< 2 d log r / log(2l) < min(1/(4X), delta/2)` by Step 3's
+threshold. Deficit units: `e` units at promise `X_r = 16 r e` cost
+exactly `e * 4/(16 r e) = 1/(4r) < 1/(4X)` (fourth-review algebra
+fix). Total new allowance `< 3/(4X) + ... < 2/X = a(u)/2`, with the
+owed part `< delta`. `e` is even (`d, l` odd). QED.
 
 *(b) Unit channel* (needed when `p - 1` is a power of 2, i.e. `p`
 Fermat): impose `r = 1 (mod p)` but `r^p != 1... ` precisely: choose
@@ -163,17 +197,30 @@ with `l` as above. By (F2), `v_p(sigma(r^e)) = v_p(p l) = 1`. The
 small block is `Phi_p(r)` (degree `p - 1`, fixed since `p` is
 fixed); everything else is as in (a) with `d` replaced by `p`. QED.
 
-**Lemma T (tuning).** Let `A` be a seed with protected set `P`, and
-let `0 < u < u_0(P)` (explicitly, `u_0 = 1/(2 x_1(|P|))` with `x_1`
-from (F4)). Then there is a one-slot clean extension `A' = A +
-(r, l-1)` with added weight in `(u, 2u)` whose new obligations have
-total allowance `< u^2`.
+**Lemma T (tuning).** Let `A` be a seed whose protected set `P`
+meets `[1/(2u) + 1, 1/u]` in fewer than `N(u)` primes, where `N(u)`
+is (F4)'s count for that interval. Then there is a one-slot clean
+extension `A' = A + (r, l-1)` with added weight in `(u, 2u]` whose
+new obligations have total allowance `< u^2`.
 
-*Proof.* By (F4) the interval `(1/(2u), 1/u]`, of ratio 2, contains
-more than `|P|` primes; pick `r` in it, `r` not in `P`. Then (F3)
-pins the weight: `log h(r^{l-1}) in (1/r - r^{-l}, 1/(r-1)) subset
-(u, 2u)` for any `l >= 3` (the `r^{-l}` correction is dwarfed).
-Choose `l` prime, `l` not dividing `r - 1`, with
+*Availability of the hypothesis (grid clause, fourth-review
+repair):* the construction places every non-tuner slot on a global
+sparse grid — the i-th slot created in round `k` is given scale at
+least `S_k * 2^{i^2}` with `S_k` at least a doubly-exponential
+tower in `k` — so any dyadic window `[Y, 2Y]` contains `O(1)` slots
+per round and only `O(log log Y)` rounds have `S_k <= 2Y`; tuner
+roots contribute one slot per round at geometrically spaced scales.
+Hence `|P ∩ [1/(2u)+1, 1/u]| = O(log log(1/u))`, far below `N(u)`,
+for all sufficiently small `u`; the finitely many early windows are
+checked directly against the seed.
+
+*Proof.* Pick a prime `r` in `[1/(2u) + 1, 1/u]` avoiding `P`
+(possible by hypothesis). Fourth-review window fix: the earlier
+interval `(1/(2u), 1/u]` was WRONG — near its lower endpoint
+`log(r/(r-1)) > 2u` is possible; with `r >= 1/(2u) + 1` we get
+`1/(r-1) <= 2u`, and (F3, `E >= 2`) gives weight
+`log h(r^{l-1}) in (1/r, 1/(r-1)] subset (u, 2u]` since
+`r <= 1/u`. Choose `l` prime, `l` not dividing `r - 1`, with
 `log(2l) > (8/u^2) log r`; cleanness and the spawn bound are
 verbatim D1's argument: owed allowance `< 4 log r/(2... ) <
 2 log r / log(2l) < u^2/4`, deficit units `l - 1` at promise
@@ -194,12 +241,28 @@ weight `< a` and every obligation in it is discharged at its
 birth-generation-plus-one. *Proof:* geometric series and induction
 on generations; each generation's total allowance halves. QED.
 
-**Lemma U (union).** Run rounds from a valid seed `A_0`: each round
-discharges the current generation (Lemma B) and then tunes once
-(Lemma T) with `u` chosen in `(g/3, g/2)`-window terms so that the
-post-round gap satisfies `g' in (g/10, 2g/3)`, while maintaining
-`Pool < g/4` (possible: discharges only shrink the pool;
-tuner adds `< u^2 < g^2`; the explicit induction is routine). Then:
+**Lemma U (union), fourth-review rewrite — the previous `Pool < g/4`
+one-liner was refuted; here is the explicit schedule and induction.**
+
+*Bootstrap.* A valid seed satisfies only `Pool < g` (that is the
+checker inequality). Run discharge-only generations: each halves the
+pool (Lemma B) and spends weight less than half the pool, so after
+`k` rounds `Pool_k < Pool/2^k` and `g_k > g - Pool > 0`. Since
+`Pool < g` strictly, finitely many rounds reach the standing
+invariant `Pool < g/8`.
+
+*Steady state.* Claim: if `Pool < g/8`, then TWO discharge
+generations followed by ONE tuning step preserve `Pool' < g'/8` and
+give `g' in (0.47 g, 0.67 g)`. Proof of the step: two discharge
+generations leave `Pool_dd < Pool/4 < g/32` and spend weight
+`< Pool/2 + Pool/4 < 3g/64`, so `g_dd > 61g/64`. Tune once by Lemma
+T with `u` chosen so the spend `s in (g_dd/3, g_dd/2)`; then
+`g' = g_dd - s in (g_dd/2, 2 g_dd/3) subset (61g/128, 2g/3)`, so
+`g'/8 > 61g/1024 > 0.0595 g`, while
+`Pool' < Pool_dd + u^2 < g/32 + O(g^2) < 0.0595 g` for `g` small
+(early rounds where `g` is not small are finitely many and are
+absorbed into the bootstrap by taking more discharge-only rounds).
+The invariant and geometric decay follow by induction. Then:
 
 1. every obligation ever created is discharged at a definite round
    (generation scheduling), so in the union every slot's inflow
@@ -218,19 +281,39 @@ a limit model. In particular, via the reduction of BARRIER_L.md,
 no L-certificate closes a support class C(S) that admits a seed
 state — e.g. S in {{3,5}, {3,5,11}, {3,5,13}, {3,5,17}}.
 
-## 4. Loose ends the review should attack
+## 4. Revision log and remaining attack surface
 
-1. Proposition S: the citation must be pinned and its hypotheses
-   (prime arguments, fixed modulus, cyclotomic product F, the
-   `T(r)` normalization) matched exactly. This is the single
-   external analytic input. A fallback that avoids prime arguments
-   for feeders (using semiprime bases) would need the slot notion
-   generalized — NOT undertaken.
-2. Lemma U's induction (`Pool < g/4` maintained while tuning) is
-   sketched in one line and should be written out.
-3. D2's constant bookkeeping (the interplay of `x`, `l`, `X`,
-   `delta`) is fiddly; an error there is repairable but must be
-   caught.
+Fourth review (2026-07-22) verdicts and the repairs applied in this
+revision: F3 corrected (`E >= 2` restriction, product form fixed);
+D1 accepted modulo conventions (distinct-factor convention now:
+owed primes are counted once, with their full multiplicity as
+inflow); D2's circular `(l, r)` choice REPAIRED by reordering —
+`l` is chosen after `r`, the sieve modulus `M_0` never contains
+`l`, and the `l`-conditions are conditions on `l` given `r` (avoid
+the finitely many prime divisors of `r^d - 1`); D2's deficit-cost
+algebra fixed (`1/(4r)`); Proposition S replaced by the supported
+specialization (irreducible `Phi_d`, `d` prime; sieve-order counts,
+not positive proportion; Richert Thm 7 + Irving arXiv:1410.3333
+Lemmas 2.2/3.1; admissibility congruences folded into steering);
+T's window shifted to `[1/(2u)+1, 1/u]` (the reviewer's `r = 101`
+counterexample dies) and the `u_0(P)` interaction addressed by the
+grid clause; U's refuted `Pool < g/4` one-liner replaced by the
+bootstrap + two-discharges-per-tune schedule with explicit
+constants.
+
+Remaining attack surface:
+
+1. Proposition S specialization: confirm Irving's Lemmas 2.2/3.1
+   deliver `x^{eta}`-roughness at prime arguments in a FIXED
+   residue class (the AP adaptation), and that the admissibility
+   bookkeeping in Step 1(iii) is complete.
+2. D2 Step 2/3 thresholds: the inequalities were re-derived after
+   the reorder; check them line by line.
+3. The grid clause: verify `O(log log Y)` protected primes per
+   dyadic window really follows from the stated placement, and that
+   early windows clear the seed primes for the four witness seeds.
+4. U's steady-state constants (61/64, 61/128, g/32 vs 0.0595g) and
+   the absorption of the non-small-g rounds into the bootstrap.
 4. The Euler slot of the seed is never touched; confirm no
    obligation type ever requires odd-exponent additions.
 5. The allowance constant 4 matches `C_BUDGET` in
