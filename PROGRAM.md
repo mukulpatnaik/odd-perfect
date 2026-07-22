@@ -298,19 +298,55 @@ accumulating gigabytes of stuck states: without chain rules the stuck
 set explodes, so raising `k` further is pointless until the third rung
 lands.
 
-### Next actions
+### Strategic reset (2026-07-22, owner check-in)
 
-1. **F3, third rung: factor-chain rules for the stuck families.** The
-   stuck branches all have a determined core K with `cap(K) > 2` and one
-   or two free primes. Two sound rules derived this round await
-   implementation: (a) the last unknown prime `p` has
-   `e_p + 1 in M(K)` (its Bang witness must lie in K, since a primitive
-   divisor of `p^d - 1` is coprime to `p` — so the exponent of the
-   *unknown* prime is bounded without knowing it); (b) for a slot with a
-   `p`-witnessed large exponent, `Phi_l(r)` must equal `l^eps * p^j`,
-   which pins `p` to a sparse set of cyclotomic values (Nagell–Ljunggren
-   flavor). Milestone unchanged: a Chein/Hagis-grade machine theorem,
-   then a class the literature has not closed.
+The omega ladder is STOPPED. Climbing it further means re-implementing
+Chein/Hagis/Nielsen with worse tools; that is the literature's game, not
+this program's. What the two F3 rungs bought is kept: a verified
+rejection engine (complete-support closure), a map of where closure
+difficulty concentrates, and — decisively — the two escape lemmas,
+which are results about the obstruction METHOD, not about OPNs. The
+factor-chain third rung is parked, not deleted; it becomes relevant
+again only if a novel row type appears that the literature machinery
+lacks.
+
+### Next actions (novel-direction portfolio)
+
+1. **Barrier theorem (obstruction meta-mathematics, ours).** Formalize
+   the row language L: hypotheses are support-membership constraints;
+   rows are exact valuation rows, Pomerance rows, and worst-case
+   abundance floor/cap comparisons. Conjecture, generalizing the two
+   escape lemmas: an L-certificate closes a divisibility-only class iff
+   pure minimal-abundance excess closes it. Proof strategy: construct a
+   "phantom model" (external Euler prime -> infinity absorbing all
+   Fermat-prime demand, arbitrarily large feeders elsewhere) satisfying
+   every row in worst-case semantics on every branch. Deliverable: a
+   precise statement, a proof or a counterexample-certificate, and a
+   checker for the phantom-model construction. Either outcome is
+   informative; a proof would be the program's first genuinely new
+   theorem, telling the field what this row language cannot do.
+2. **Descartes–Sorli class alpha = 1 (named open structural class).**
+   `N = q m^2`, Euler exponent one, `q = sigma(m^2)/(2m^2 - sigma(m^2))`.
+   The old exp1 census was this class's numerical shadow; attack it
+   structurally instead: apply valuation and Pomerance rows to the
+   defining identity (the class fixes multiplicative structure, so the
+   barrier does not apply). First step: derive what the v_q and Fermat
+   rows say about `m` when `q` is forced prime; look for a congruence
+   or valuation obstruction on `m` that the literature (Dris et al.)
+   has not recorded. Literature audit is mandatory before any claim.
+3. **F5 construction: sigma-closure templates, symbolically.** The even
+   perfect is a 2-cycle template (`sigma(2^{k-1}) = M`,
+   `sigma(M) = 2^k`) with one residual primality condition; Descartes is
+   a failed instance of the one-slot template. Enumerate small closure
+   templates (cycle length <= 4, parametric slots allowed) and solve
+   their identity constraints symbolically; every surviving template
+   yields explicit finitely-many-primality-conditions targets. The
+   complete-support engine is the instant falsifier. Stopping rule: if
+   no template with a parametric slot survives the identity constraints
+   in two sessions, record why and park.
+
+The omega engine and its artifacts remain as regression tests and as
+the falsifier back end. No further omega runs without a novel row.
 2. **F7 is parked** until a nontrivial canonical 2-to-1 structure
    compatible with the big cell is proposed (Singer's cyclic action is
    the only adjacent lead and does not suffice). The construction slot

@@ -433,6 +433,19 @@ Compute practice from this session: long runs go to the dragon host
 not the laptop. GPU is irrelevant to these workloads (exact bignum,
 branchy search).
 
+After an owner check-in, the omega ladder was stopped deliberately:
+climbing it re-derives Chein/Hagis/Nielsen with weaker tools and had
+become the literature's game rather than the program's. The retained
+gains: the rejection engine, the difficulty map, the honest
+falsification of F1 and F3 as novel representations (two days versus
+the field's decades inside those coordinates), and the escape lemmas.
+The live portfolio moved to: a barrier theorem for the abundance/
+valuation/Pomerance row language (generalizing the escape lemmas into
+a statement about what that method cannot close), a structural attack
+on the open Descartes–Sorli class alpha = 1 (whose numerical shadow was
+the old exp1 census), and symbolic sigma-closure template search on the
+construction side. Details in PROGRAM.md.
+
 ```bash
 python3 checks/f3_support_closure.py --selftest
 python3 checks/f3_support_closure.py --sweep --pmax 31 --kmax 5
