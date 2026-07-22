@@ -91,10 +91,15 @@ def smallest_caps_above(p_from: int, count: int) -> Fraction:
     return c
 
 
+STUCK_CAP = 10000
+
+
 def close_omega(k: int, node_budget: int = 10 ** 6):
-    """Attempt to close omega(N) = k.  Returns a summary dict."""
+    """Attempt to close omega(N) = k.  Returns a summary dict.
+    stats["stuck"] holds at most STUCK_CAP explicit states;
+    stats["stuck-count"] is always the true total."""
     stats = {"excess": 0, "deficiency": 0, "leaf-closed": 0,
-             "stuck": [], "survivors": [], "nodes": 0}
+             "stuck": [], "stuck-count": 0, "survivors": [], "nodes": 0}
 
     def recurse(K, m):
         stats["nodes"] += 1
@@ -112,8 +117,13 @@ def close_omega(k: int, node_budget: int = 10 ** 6):
             return
         capK = cap_product(K)
         if capK > 2:
-            stats["stuck"].append({"K": list(K), "remaining": m,
-                                   "cap": str(capK)})
+            # store at most STUCK_CAP full states; always count (an
+            # omega=6 attempt accumulated gigabytes of stuck states
+            # before this cap existed)
+            stats["stuck-count"] += 1
+            if len(stats["stuck"]) < STUCK_CAP:
+                stats["stuck"].append({"K": list(K), "remaining": m,
+                                       "cap": str(capK)})
             return
         last = K[-1] if K else 2
         p = last
@@ -128,7 +138,7 @@ def close_omega(k: int, node_budget: int = 10 ** 6):
             stats["deficiency"] += 1
 
     recurse(tuple(), k)
-    stats["closed"] = not stats["stuck"] and not stats["survivors"]
+    stats["closed"] = stats["stuck-count"] == 0 and not stats["survivors"]
     return stats
 
 
@@ -186,7 +196,7 @@ def main():
         sys.exit(selftest())
     if args.omega:
         r = close_omega(args.omega, node_budget=args.budget)
-        stuckn = len(r["stuck"])
+        stuckn = r["stuck-count"]
         print(f"omega={args.omega}: closed={r['closed']} nodes={r['nodes']} "
               f"excess={r['excess']} deficiency={r['deficiency']} "
               f"leaves={r['leaf-closed']} stuck={stuckn} "

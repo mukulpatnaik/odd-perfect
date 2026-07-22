@@ -419,6 +419,15 @@ inventory is the engine's actual output — it locates, exactly, where
 factor-chain valuation rules become necessary (the two sound rules
 derived for the next rung are recorded in PROGRAM.md).
 
+An `omega = 6` attempt with the abundance-only rules was killed after
+15 minutes: it had accumulated over 6.7 GB of stuck states, confirming
+that the stuck set explodes combinatorially once the running cap
+crosses 2 early (nearly every extension of `{3,5,17,...}` is stuck).
+The engine now caps stored stuck states and counts the rest. The
+conclusion stands on its own: pushing `k` without factor-chain rules
+is pointless; the chain rules recorded in PROGRAM.md are the
+prerequisite for any further omega progress.
+
 Compute practice from this session: long runs go to the dragon host
 (24-core Linux; uv at `~/.cargo/bin/uv`; venv `~/odd-perfect/.venv`),
 not the laptop. GPU is irrelevant to these workloads (exact bignum,

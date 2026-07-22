@@ -293,7 +293,10 @@ families, `{3,5,11,p}` and `{3,5,13,p}` — historically exactly where
 Dickson-era case analysis had to work hardest. `omega = 5` (53s):
 15,252 nodes, no survivors, 78 stuck branches, all containing `{3,5}`
 or `{3,7}`, dominated by the single family `{3,5,17,q}+1` for
-`q <= 251` (48 of 78). `omega = 6` is running on dragon.
+`q <= 251` (48 of 78). An `omega = 6` attempt was killed after
+accumulating gigabytes of stuck states: without chain rules the stuck
+set explodes, so raising `k` further is pointless until the third rung
+lands.
 
 ### Next actions
 
