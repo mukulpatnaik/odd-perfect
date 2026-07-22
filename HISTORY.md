@@ -891,6 +891,76 @@ completion; no code until that fails. `PROGRAM.md` and
 
 ## Failed or deprioritized directions
 
+### Round 7 post-F5 representation checks (2026-07-22)
+
+Two attempts to escape the closed 3--4 prime-power support box were stopped
+at the literature/cheap-falsifier gate.
+
+**Coprime support-block cycles.**  Let `A=q^alpha` be the Euler block and let
+the remaining blocks be pairwise coprime squares.  A pure three-cycle has
+
+```text
+sigma(A) = 2B,   sigma(B) = C,   sigma(C) = A,
+```
+
+and a pure four-cycle inserts one further square block `D`.  Multiplicativity
+makes the full product an OPN, while starting at `B` gives respectively a
+`(3,2)`- or `(4,2)`-perfect number in the terminology of Cohen and te Riele.
+This is an exact bridge and it avoids the `omega <= 4` objection because a
+block may contain many prime-power components.
+
+It is nevertheless already absorbed by the index literature.  If the
+non-Euler part is `M^2`, then in either pure cycle
+
+```text
+sigma(M^2) / q^alpha
+```
+
+is the product of all square blocks after `B`, hence is itself a square.
+Broughan, Delbourgo, and Zhou, Lemma 8, prove for an OPN that a square index at
+the Euler prime forces `alpha=1`; their proof factors the Euler repunit into
+two coprime factors and invokes Ljunggren's classification of square
+repunits.  This is exactly the argument independently rediscovered in this
+session.  With `alpha=1`, the three-cycle further gives
+
+```text
+sigma^2(B) = q = 2B - 1,
+```
+
+so `B` is an almost superperfect number and `q` is prime.  Fang's primary
+paper already studies `sigma^2(n)=2n-1`, proving among other things that
+`sigma(n)` is a square and that no such `n` is a prime power.  The surviving
+subclass is open rather than a new reduction.  No block-cycle enumerator was
+written.
+
+Primary sources:
+
+- Cohen--te Riele, *Iterating the sum-of-divisors function* (1996),
+  [(m,k)-perfect framework](https://ir.cwi.nl/pub/10355/10355D.pdf).
+- Broughan--Delbourgo--Zhou, *Improving the Chen and Chen Result for Odd
+  Perfect Numbers* (2013), Lemma 8
+  ([author PDF](https://kevinbroughan.nz/papers/chenchenformatted.pdf)).
+- Fang, *On Almost Superperfect Numbers* (2008/09)
+  ([journal PDF](https://www.fq.math.ca/Papers1/46_47-2/Fang.pdf)).
+
+**Quadratic-residue edge labels.**  If `p^(2a)` is a non-Euler component and
+an odd prime `q` divides `sigma(p^(2a))`, then `ord_q(p)` is odd, so `p` is a
+quadratic residue modulo `q`.  Quadratic reciprocity therefore labels every
+non-Euler sigma edge, but this does not yield a useful cut invariant.  The
+small exact identities
+
+```text
+sigma(7^2)  = 3 * 19
+sigma(3^4)  = 11^2
+sigma(11^2) = 7 * 19
+```
+
+already exhibit the directed feedback cycle `7 -> 3 -> 11 -> 7` with all
+three primes congruent to `3 mod 4`; the extra factors can flow to an unknown
+environment.  Thus quadratic residuosity alone survives neither the cheapest
+environmental completion test nor the requirement to beat classical
+order-based factor chains.  No code was written.
+
 - Raw quotient scanning: complete to a large bound but structurally sterile.
 - One- and two-slot repair around Descartes: negative in the tested ranges and
   increasingly remote from actual OPN constraints.

@@ -456,6 +456,21 @@ citations in HISTORY.md.
    an environmental completion as the cheapest falsifier before coding.
    Full correction and source links are in `reports/F5_TEMPLATES.md` and
    `HISTORY.md`.
+
+   **Post-stop representation checks (2026-07-22) also failed the gate.**
+   Replacing prime-power slots by pairwise-coprime support blocks avoids the
+   vacuous `omega <= 4` box, but a pure 3- or 4-block cycle is just a
+   `(3,2)`- or `(4,2)`-perfect sigma orbit.  Its OPN index at the Euler prime
+   is a square, so Broughan--Delbourgo--Zhou 2013, Lemma 8 already forces the
+   Euler exponent to be one.  At length 3 the residue is the old almost-
+   superperfect equation `sigma^2(B) = 2B - 1`, with `2B - 1` prime; Fang
+   2008/09 is the nearest primary source.  Thus block cycles do not open a
+   new DHP-style extension.  A second proposal using quadratic-residue edge
+   labels is also too weak: the exact feeds
+   `sigma(7^2)=3*19`, `sigma(3^4)=11^2`, and
+   `sigma(11^2)=7*19` already contain a directed
+   `7 -> 3 -> 11 -> 7` cycle entirely among primes `3 mod 4`.  No code was
+   written for either failed proposal.
 3. **Alpha = 1 — DEMOTED. Verdict: the planned first step is already
    in print.** Dris 2017 (verified in the primary PDF): `k = 1` iff
    `sigma(n^2)/q | n^2` iff `D(n^2) | n^2`, with the identity
