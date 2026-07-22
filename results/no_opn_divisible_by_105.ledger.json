@@ -1,6 +1,6 @@
 {
   "claim": "no odd perfect number is divisible by 105",
-  "theorem_class": "REPRODUCTION",
+  "purpose": "reproduce a classical theorem",
   "format": "divisibility-branch ledger v1 (checks/verify_branch_ledger.py)",
   "primes": [3, 5, 7],
   "root": {

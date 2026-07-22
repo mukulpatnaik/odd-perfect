@@ -196,9 +196,9 @@ def main(argv: list[str]) -> int:
     prime_hits = [r for r in hits if r["gcd_m_k"] == 1 and is_prime_64(r["k"])]
     desc = next((r for r in hits if r["m"] == 3003), None)
     print(json.dumps(header, sort_keys=True))
-    print(f"CHECKED: {len(hits)} integral positive-denominator quotients")
-    print(f"CHECKED: {len(prime_hits)} have prime k coprime to m")
-    print(f"CHECKED: Descartes record {json.dumps(desc, sort_keys=True)}")
+    print(f"Verified: {len(hits)} integral positive-denominator quotients")
+    print(f"Verified: {len(prime_hits)} have prime k coprime to m")
+    print(f"Verified: Descartes record {json.dumps(desc, sort_keys=True)}")
     print("prime-coprime records: " + json.dumps(prime_hits, sort_keys=True))
     return 0
 

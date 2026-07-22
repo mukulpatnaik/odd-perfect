@@ -36,7 +36,7 @@ def main() -> None:
     assert sigma(a) == sigma(b) == a + b == 26880
     assert sigma(a) - a == b and sigma(b) - b == a
     assert gcd(a, b) == 105
-    print("CHECKED: (12285,14595) is odd amicable; sigma values 26880; gcd 105")
+    print("Verified: (12285,14595) is odd amicable; sigma values 26880; gcd 105")
 
 
 if __name__ == "__main__":

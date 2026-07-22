@@ -1,20 +1,24 @@
 # Project instructions
 
-Read `README.md` for the problem and deliverable, then `LOOP.md` for the local
-verification protocol. `ANGLES.md` contains unverified research leads.
-
-The project has one completed documentation round (see `ROUNDS.md`) and no
-claimed new mathematical results.
+Read `README.md` for orientation and `PROGRAM.md` for the live strategy,
+current state, and next actions. Consult `HISTORY.md` when prior experiments,
+literature, or exact reproduction commands matter.
 
 ## Standing rules
 
-- Label every mathematical claim as DERIVED, CHECKED, SOURCED, or UNVERIFIED,
-  as defined in `LOOP.md`.
 - Use primary sources for theorems, bounds, and historical claims.
-- Pair claimed objects and computational results with checkers in `checks/`.
+- Pair finite objects and computational results with exact checkers in
+  `checks/`; state scope and assumptions in ordinary prose.
 - `checks/verify_candidate.py` exists; run its self-tests before relying on
   it, and extend them with every newly identified failure mode.
-- Record completed work in `ROUNDS.md`.
+- Prefer structure-guided synthesis over larger undirected scans. A search
+  should test a named structural idea, not merely increase a bound.
+- Do not continue the spoof/local-move program without a precise bridge back
+  to actual odd perfect numbers.
+- Keep `PROGRAM.md` current and add durable results or failures to
+  `HISTORY.md`. No mandatory claim-label or response-style taxonomy is used.
+- The permanent section below is preserved verbatim. Its historical reference
+  to a claim-label protocol does not reinstate that retired protocol.
 
 ## Permanent context: the Jacobian counterexample (do not remove)
 

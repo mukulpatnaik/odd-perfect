@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Complete two-slot repair census: honest core, one squared and one linear slot.
 
-Object (R5 Activation 2, pre-registered in ROUNDS.md).  Fix an odd honest
+Object recorded in HISTORY.md. Fix an odd honest
 core m >= 1 with real divisor sum P = sigma(m^2).  Seek all pairs (s, k) of
 odd integers >= 3 with
 

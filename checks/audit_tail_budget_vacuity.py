@@ -5,7 +5,7 @@ This script establishes three artifact-level facts about the q=11, q=13, and
 q=17 closures in release C-small-2026-07, from the frozen artifacts alone and
 in exact integer/rational arithmetic:
 
-1. REPRODUCE.  Every tail record in the three bundles carries an envelope
+1. RELEASE ARITHMETIC. Every tail record in the three bundles carries an envelope
    kernel of size 2, B=59, and M=18, and the inequality the released wrappers
    accept, H(K) * (59/58)^18 < 2, is exactly true for every kernel.  Where a
    record stores its endpoint value (`endpoint_fraction`, `endpoint_decimal`),
@@ -22,25 +22,24 @@ in exact integer/rational arithmetic:
    sub-branch omega(N) <= 20, which the floor already proves empty, and no
    record in any of the three bundles addresses omega(N) >= 27.
 
-3. IRREPARABILITY BOUNDS.  For each of the eleven distinct envelope kernels K
+3. REPAIR LIMITS. For each of the eleven distinct envelope kernels K
    the script computes exactly:
      - M_max(K): the largest M with H(K) * (59/58)^M < 2, i.e. the largest
        budget the released inequality could ever accept; and
      - m_w(K): the least number m of distinct primes >= 59 outside K whose
        envelope makes H(K union P_m) >= 2, with the witness prime list
        verified minimal.
-   Consequences (derived, recorded in ROUNDS.md): a repaired record would
-   need both M in [25, M_max(K)] and a certified count bound; no local record
-   data can supply that bound, because the recorded leaf constraints (all
-   unresolved support primes >= 59 plus lower-prime avoidance) are satisfied
-   by support sets of every cardinality; and no envelope record at B=59, even
-   sharpened from repeated worst-case slots to distinct primes, can close the
-   sub-branch with at least m_w(K) unresolved primes, where the envelope
-   itself reaches 2.
+   Consequences (recorded in HISTORY.md): a repaired record would need both M
+   in [25, M_max(K)] and a genuine proof of that count bound. The static local
+   data recorded at the leaves—lower-prime avoidance and a threshold of 59—do
+   not supply such a proof: they admit support sets of every cardinality, and
+   at m_w(K) distinct tail primes the envelope itself reaches 2. This does not
+   rule out a count theorem derived from richer factor-chain structure.
 
-This audit does not disprove the paper's branch-closure propositions.  It
-proves that the frozen release does not contain a proof of them, and that its
-terminal record type cannot express one.
+This audit does not disprove the paper's branch-closure propositions. It shows
+that the frozen release does not certify them: the terminal records assert the
+decisive count without a proof of it. A richer record or external theorem could
+in principle supply the missing argument.
 
 Usage:
   python3 checks/audit_tail_budget_vacuity.py /path/to/release-checkout
@@ -363,19 +362,21 @@ def main(argv: list[str]) -> int:
         return 1
 
     print("AUDIT OK: all tail records in q11/q13/q17 have |K|=2, B=59, M=18")
-    print("CHECKED: every accepted inequality H(K)*(59/58)^18<2 reproduced exactly")
-    print("CHECKED: every record's support budget |K|+M=20 is below the paper's")
+    print("Verified: every accepted inequality H(K)*(59/58)^18<2 reproduced exactly")
+    print("Verified: every record's support budget |K|+M=20 is below the paper's")
     print("         own omega(N)>=27 floor for these branches (cor:support-floors)")
-    print("CHECKED: no other record type exists in these bundles to close the")
+    print("Verified: no other record type exists in these bundles to close the")
     print("         omega(N)>=27 region")
-    print("DERIVED: the tail-envelope closures apply only to a sub-branch the")
+    print("Conclusion: the tail-envelope closures apply only to a sub-branch the")
     print("         paper's own floor proves empty; the branch closures for")
     print("         q=11,13,17 do not follow from the frozen release")
-    print("DERIVED: for each kernel, budgets M>M_max fail the released")
-    print("         inequality, and support sets with m_w distinct primes >=59")
-    print("         satisfy every recorded constraint while their envelope")
-    print("         reaches 2, so no (B,M) record at B=59 can close the branch")
-    print("UNVERIFIED: the mathematical truth of the branch-closure propositions")
+    print("Conclusion: for each kernel, budgets M>M_max fail the released")
+    print("            inequality, while the static threshold/avoidance data")
+    print("            admit arbitrarily large support sets; the release does")
+    print("            not prove the needed count bound")
+    print("Repair remains possible if richer branch structure proves a count")
+    print("bound in the reported [floor_slots, M_max] band")
+    print("Not decided: the mathematical truth of the branch-closure propositions")
     return 0
 
 

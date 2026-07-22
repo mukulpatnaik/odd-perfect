@@ -211,7 +211,7 @@ def selftest():
     expect("inconsistent-n", [[3, 1], [5, 1]], "INCONSISTENT_N", expected_n=16)
 
     # C5 negative test: Descartes honest form passes C1-C4, fails perfection,
-    # with the exact regression values from round R1.
+    # with exact values pinned during the original checker review.
     ok, code, detail = verify(DESCARTES_HONEST)
     if code != "NOT_PERFECT":
         failures.append(f"descartes-honest-form: expected NOT_PERFECT, got {code}")

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Emptiness of the 1->2 abundance-exchange surface, with bounded 1->3, 2->2 scans.
 
-Motivation.  After R4, the only local move class not sign-obstructed for
+Motivation. After the exponent-growth obstruction, the only local move class not sign-obstructed for
 growing a positive spoof skeleton is abundance-preserving exchange: replace
 one squared base x^2 by new squared bases whose abundance factors
 A(t) := (t^2+t+1)/t^2 = sigma-tilde_{-1}(t^2) multiply to A(x).  The 1->2
 case is the surface A(x) = A(y)A(z).
 
-THEOREM (1->2 exchange is empty; DERIVED, every step verified below).
+THEOREM (1->2 exchange is empty; every step is verified below).
 There are no integers x, y, z >= 3 with x < y, x < z (equivalently: y, z
 distinct from x is forced) and A(x) = A(y)A(z).
 
@@ -37,10 +37,10 @@ Derivation, in checkable steps:
 Scope.  The theorem is unconditional over integers >= 3 (oddness and
 coprimality are not needed), so no spoof skeleton of any kind can split one
 squared base into two while preserving its abundance factor.  Combined with
-the R4 raise-or-keep obstruction, every local move on a single squared base
+the raise-or-keep obstruction, every local move on a single squared base
 that adjoins at most two squared bases is now closed.  The 1->3 and
 nontrivial 2->2 surfaces are only scanned to the stated bounds here and
-remain UNVERIFIED beyond them.
+remain open beyond them.
 
 The checker verifies each derivation step exactly (polynomial identities on
 grids exceeding their degrees, inequalities over ranges plus their linear-in-w
@@ -158,11 +158,12 @@ def scan_2to2(x1_max: int, x2_max: int) -> list[tuple[int, int, int, int]]:
 
 
 def scan_2to2_complete(x1_max: int) -> tuple[list[tuple[int, int, int, int]], int, int]:
-    """Complete 2->2 enumeration for x1 <= x1_max with NO bound on x2
-    (R6 correction adopted from adversarial review; the R5 claim that no
-    finite x2 bound exists for fixed x1 was FALSE).
+    """Complete 2->2 enumeration for x1 <= x1_max with no bound on x2.
 
-    DERIVED completeness: normalize x1 = strict minimum of all four.  Then
+    An earlier implementation incorrectly claimed that no finite x2 bound
+    exists for fixed x1; this reversed enumeration supplies the bound.
+
+    Completeness: normalize x1 = strict minimum of all four.  Then
     y <= z gives A(y)^2 >= A(y)A(z) = A(x1)A(x2) > A(x1), bounding y; for
     each y, A(z) > A(x1)/A(y) > 1 bounds z; and A(x2) = A(y)A(z)/A(x1)
     determines at most one x2 because A is injective on positive integers.
@@ -170,8 +171,8 @@ def scan_2to2_complete(x1_max: int) -> tuple[list[tuple[int, int, int, int]], in
     equation with sides swapped, so this normalization loses nothing.
 
     Returns (hits, admissible_pair_count, max_z_visited); the counts are
-    pinned in the caller so a coverage-collapsing bug (like R5's always-true
-    break) changes them and fails the test."""
+    pinned in the caller so a coverage-collapsing loop bug changes them and
+    fails the test."""
     hits = []
     pairs = 0
     max_z = 0
@@ -301,7 +302,7 @@ def main(argv: list[str]) -> int:
     x1to3 = 120 if not deep else 300
     hits_1to3 = scan_1to3(x1to3)
     check(hits_1to3 == [], f"1->3 bounded scan: {hits_1to3[:5]}")
-    # Complete 2->2 enumeration: x1 bounded, x2 UNBOUNDED (R6 correction).
+    # Complete 2->2 enumeration: x1 bounded, x2 unbounded.
     # Pinned pair counts and max z make silent coverage collapse detectable.
     b1 = 150 if not deep else 300
     hits_2to2, pairs, max_z = scan_2to2_complete(b1)
@@ -330,17 +331,17 @@ def main(argv: list[str]) -> int:
         for label in failures[:20]:
             print(f"FAIL: {label}")
         return 1
-    print("CHECKED: every derivation step S1-S5 verified exactly")
-    print("CHECKED: 1->2 exact scan and independent brute force both empty;")
+    print("Verified: every derivation step S1-S5 holds exactly")
+    print("Verified: 1->2 exact scan and independent brute force both empty;")
     print("         control surface with known solutions is found by the scanner")
-    print("DERIVED: THEOREM - A(x) = A(y)A(z) has no integer solutions with")
+    print("Theorem: A(x) = A(y)A(z) has no integer solutions with")
     print("         3 <= x < y <= z; the 1->2 abundance exchange is empty")
-    print(f"CHECKED: 1->3 surface empty for x <= {x1to3} (y,z,u unbounded);")
+    print(f"Verified: 1->3 surface empty for x <= {x1to3} (y,z,u unbounded);")
     print(f"         nontrivial 2->2 surface empty for min base x1 <= {b1} with")
     print(f"         x2 UNBOUNDED ({pairs} admissible (y,z) pairs, max z {max_z})")
-    print("UNVERIFIED: 1->3 beyond its x bound; 2->2 beyond its x1 bound as a")
+    print("Open: 1->3 beyond its x bound; 2->2 beyond its x1 bound as a")
     print("            global theorem")
-    print("CORRECTED (R6): the R5 note that no finite x2 bound exists for fixed")
+    print("Correction: an earlier note that no finite x2 bound exists for fixed")
     print("            x1 was false; y,z are bounded by A(y)^2 > A(x1) and")
     print("            A(z) > A(x1)/A(y), and x2 is then determined")
     return 0

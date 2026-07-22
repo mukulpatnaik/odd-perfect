@@ -133,10 +133,10 @@ def main(argv: list[str]) -> int:
         return 1
 
     print(f"AUDIT OK: {tag} at {commit}")
-    print("CHECKED: exact 12-file SHA-256 mismatch reproduced")
-    print("CHECKED: all five released verifier terminal lines reproduced")
-    print("CHECKED: pinned paper premise and certificate-supplied M interfaces present")
-    print("UNVERIFIED: mathematical derivation of the branch-specific M bound")
+    print("Verified: exact 12-file SHA-256 mismatch reproduced")
+    print("Verified: all five released verifier terminal lines reproduced")
+    print("Verified: pinned paper premise and certificate-supplied M interfaces present")
+    print("Not established: mathematical derivation of the branch-specific M bound")
     return 0
 
 

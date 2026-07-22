@@ -7,7 +7,7 @@ formal geometric sums sigma_a(x) := 1 + x + ... + x^a, and the factorization
 is spoof perfect when sigma-tilde(n) = 2n.  Write st1(x, b) for the abundance
 factor sigma_b(x) / x^b of one pair.
 
-DERIVED (verified exactly below).  Let F = A * x^a be spoof perfect with
+The following statement is verified exactly below. Let F = A * x^a be spoof perfect with
 sigma-tilde(A) != 0 and x a positive integer, x >= 2.  Consider the local
 growth move that raises the exponent of x by s >= 0 and adjoins finitely many
 new pairs (y_j, b_j).  Substituting sigma-tilde(A) = 2 A x^a / sigma_a(x)
@@ -34,12 +34,12 @@ has st1(y, b) > 1.  Hence:
        identity (6.1) of the BYU paper (J. Number Theory 234 (2022), 31-47),
        whose published examples this script reproduces.
 
-Consequence for the Euler exponent-one quotient branch (ANGLES.md section 1):
+Consequence for the Euler exponent-one quotient branch (see HISTORY.md):
 no local exponent-raising move can generate an infinite positive family from
 Descartes's factorization; every such move exits the positive class through a
 forced negative base.  Moves that LOWER an exponent require adjoined
 abundance sigma_a(x) / (x^s sigma_{a-s}(x)) > 1 and are not sign-obstructed;
-that residual class is recorded as UNVERIFIED in ROUNDS.md, not here.
+that residual class remains open and is recorded in HISTORY.md.
 
 Scope.  The obstruction is about one raised-or-kept base and arbitrarily many
 adjoins.  It does not treat moves that simultaneously change several existing
@@ -200,17 +200,17 @@ def main() -> int:
         for label in failures:
             print(f"FAIL: {label}")
         return 1
-    print("CHECKED: polynomial identity x^s*sigma_a - sigma_{a+s} = -sigma_{s-1}")
-    print("CHECKED: raise-or-keep moves need adjoined abundance <= 1; positive")
+    print("Verified: polynomial identity x^s*sigma_a - sigma_{a+s} = -sigma_{s-1}")
+    print("Verified: raise-or-keep moves need adjoined abundance <= 1; positive")
     print("         adjoins give > 1 (obstruction O1, tested ranges)")
-    print("CHECKED: unique one-adjoin exponent-one base equals")
+    print("Verified: unique one-adjoin exponent-one base equals")
     print("         -sigma_{a+s}(x)/sigma_{s-1}(x) and is negative (O2)")
-    print("CHECKED: BYU (6.1) reproduced: Descartes -> ...22021^2*(-484946463)^1")
+    print("Verified: BYU (6.1) reproduced: Descartes -> ...22021^2*(-484946463)^1")
     print("         and the 1^1 seed family through (-1807)^1, all exact")
-    print("DERIVED: no local exponent-raising move preserves the positive")
+    print("Conclusion: no local exponent-raising move preserves the positive")
     print("         one-slot class; exit is always through a negative base")
-    print("UNVERIFIED: exponent-lowering/base-replacement moves (not obstructed")
-    print("            by sign; recorded as an open lead in ROUNDS.md)")
+    print("Open: exponent-lowering/base-replacement moves (not obstructed")
+    print("      by sign; recorded in HISTORY.md)")
     return 0
 
 

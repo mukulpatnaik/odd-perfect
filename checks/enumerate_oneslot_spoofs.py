@@ -34,13 +34,13 @@ a class condition is logged with its exact rejection reason.
 
 Cross-checks in --selftest:
   - S_1 is empty: k = (x^2+x+1)/(x^2-x-1) >= 3 forces x <= 2 (hand proof in
-    ROUNDS.md), and a direct scan agrees;
+    HISTORY.md), and a direct scan agrees;
   - S_2 restricted to x_2 <= 400 by direct double-loop agrees with the
     algorithm (both empty);
   - a synthetic target with a planted solution is recovered exactly;
   - Descartes is recovered at r = 4 and every hit re-verifies.
 
-Published context (SOURCED in CONSTRAINTS.md): Dittmer (2014) proved the
+Published context (sources in HISTORY.md): Dittmer (2014) proved the
 only positive odd spoofs with fewer than seven quasi-prime factors are 1^1
 and Descartes; BYU (2022) Prop 4.2 bounds positive odd spoof factorizations
 at any fixed number of bases.  For r <= 5 (at most six factors) this class

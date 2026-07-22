@@ -1,0 +1,387 @@
+# Research history and evidence
+
+This file is the compact durable record of what the project has tried, what
+survived verification, and what was learned. It replaces the old round logs,
+constraint registry, and angle list. The original detailed chronology remains
+available in git history through commit `d97d78d`.
+
+## Published baseline
+
+Here `omega(N)` counts distinct prime factors and `Omega(N)` counts prime
+factors with multiplicity.
+
+- Ochem and Rao proved `N > 10^1500`, `Omega(N) >= 101`, and that the largest
+  prime-power component exceeds `10^62` (*Math. Comp.* 81 (2012), Theorems
+  1–3). [DOI](https://doi.org/10.1090/S0025-5718-2012-02563-4) ·
+  [author copy](https://www.lirmm.fr/~ochem/opn/opn.pdf)
+- Nielsen proved `omega(N) >= 10` (*Math. Comp.* 84 (2015), Theorem 3.8).
+  [DOI](https://doi.org/10.1090/S0025-5718-2015-02941-X) ·
+  [author copy](https://mathdept.byu.edu/~pace/BestBound_web.pdf)
+- Goto and Ohno proved that the largest prime factor exceeds `10^8`
+  (*Math. Comp.* 77 (2008), Theorem 1.1).
+  [DOI](https://doi.org/10.1090/S0025-5718-08-02050-4) ·
+  [expanded paper and programs](https://www.ma.noda.tus.ac.jp/u/tg/perfect/perfect.pdf)
+- Ochem and Rao proved `Omega(N) >= 2*omega(N) + 51` (*Math. Comp.* 83
+  (2014), Theorem 2).
+  [DOI](https://doi.org/10.1090/S0025-5718-2013-02776-7) ·
+  [author copy](https://www.lirmm.fr/~ochem/opn/opnf.pdf)
+
+Later bounds `N > 10^2200` and `Omega(N) >= 115` appear on an author project
+page, but this repository has not located a frozen proof artifact adequate to
+audit them. Do not treat those values as a reproduced baseline.
+
+## Adjacent literature that shaped the program
+
+- Descartes's 1638 near-miss is
+  `3^2 * 7^2 * 11^2 * 13^2 * 22021`, where
+  `22021 = 19^2 * 61`. Dittmer proved that it is the only positive odd spoof
+  with fewer than seven quasi-prime factors (*Math. Comp.* 83 (2014), Theorem
+  6.1). [DOI](https://doi.org/10.1090/S0025-5718-2013-02793-7)
+- The BYU Computational Number Theory Group constructed rich infinite
+  families of generalized odd spoof factorizations and proved finiteness at a
+  fixed number of bases. Their definition permits negative, repeated, and
+  non-coprime bases. This is the central warning that multiplicativity alone
+  is too permissive. [DOI](https://doi.org/10.1016/j.jnt.2021.07.028) ·
+  [author copy](https://mathdept.byu.edu/~pace/Spoof_web.pdf)
+- Tóth's broader positive one-slot computation found no odd spoof other than
+  Descartes through non-pseudo-prime component `10^12`.
+  [DOI](https://doi.org/10.12921/cmst.2021.0000005)
+- Battiato and Borho exhibited odd amicable pairs not divisible by three. The
+  checked example `(12285,14595)` has common factor `105`, which weakens its
+  usefulness as a local fixed-point model.
+  [DOI](https://doi.org/10.1090/S0025-5718-1988-0929559-5)
+
+## Lessons from recent AI-assisted mathematics
+
+The project reviewed several primary records current to 21 July 2026. They
+show multiple distinct discovery modes rather than a single phenomenon called
+"AI solving mathematics."
+
+- **Representation change:** GPT-5.4 Pro's solution of Erdős problem #1196
+  introduced a Markov-chain method on the divisibility poset. The decisive
+  choice was the von Mangoldt transition weight, which fits the target
+  `1/(n log n)` through the exact divisor identity for `Lambda`. Human authors
+  then generalized and digested the idea into a framework resolving several
+  further conjectures. [paper](https://arxiv.org/abs/2605.00301) ·
+  [Tao's account](https://terrytao.wordpress.com/2026/05/03/primitive-sets-and-von-mangoldt-chains-erdos-problem-1196-and-beyond/)
+- **Persistent cross-field construction:** the autonomous unit-distance
+  counterexample generalizes the Gaussian-integer lattice idea to high-degree
+  CM fields, using prescribed splitting in class-field towers to create
+  exponentially many norm-one directions. The released reasoning trace is
+  long and repeatedly identifies and abandons plausible but inadequate
+  constructions before the correct entropy balance appears. External experts
+  simplified and strengthened the result afterward.
+  [proof and provenance](https://cdn.openai.com/pdf/74c24085-19b0-4534-9c90-465b8e29ad73/unit-distance-proof.pdf) ·
+  [human remarks](https://arxiv.org/abs/2605.20695) ·
+  [explicit exponent](https://arxiv.org/abs/2605.20579)
+- **Diverse portfolio plus adversary:** GPT-5.6 Sol Ultra's cycle-double-cover
+  proof used up to 64 agents. Its prompt explicitly required independent
+  approach families, delayed cross-pollination, concrete missing lemmas, and
+  audits for circular reductions and global compatibility. The surviving proof
+  converts a nowhere-zero `F_2^3` flow into an exact-two cycle cover via an
+  elementary linear system. It has independent human expositions and a Lean
+  formalization.
+  [prompt](https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_prompt.pdf) ·
+  [proof](https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_proof.pdf) ·
+  [Oum exposition](https://arxiv.org/abs/2607.16356) ·
+  [Lean repository](https://github.com/openai/cdc-lean)
+- **Computation as a structure microscope:** Claude's attack on Knuth's cycle
+  decomposition tried linear formulas, DFS, fiber coordinates, backtracking,
+  and simulated annealing. At exploration 31 it compressed small solutions
+  into a uniform rule for every odd parameter. Knuth supplied the proof and
+  later exact enumeration showed that hundreds of nearby generalizable rules
+  existed. The force was moderate and targeted at learning where to look, not
+  enumerating the full construction space.
+  [Knuth's account](https://cs.stanford.edu/~knuth/papers/claude-cycles.pdf)
+- **Expert dialogue exposing a latent invariant:** Parisi and Zamponi used
+  Claude to reproduce old numerical calculations and then asked it to explain
+  the observed identity `a+b=1`. The initial proof had errors, but its central
+  idea survived human correction; the result was already latent in the scaling
+  equations rather than dependent on a large external search.
+  [paper](https://arxiv.org/abs/2606.03300) ·
+  [released conversations](https://zenodo.org/records/20633432)
+- **Formal long-tail sweep:** AlphaProof Nexus formally attacked 353 listed
+  open Erdős problems and resolved nine; a simpler generate-and-Lean-check loop
+  replicated all nine successes at higher cost. This is evidence that breadth,
+  persistence, and a hard verifier can harvest attention-limited problems. It
+  is not evidence that nine uniformly difficult frontier problems fell: the
+  Erdős project itself warns about uneven difficulty, weak literature review,
+  selection bias, ambiguous statements, and prior results discovered only
+  after an AI proof.
+  [DeepMind paper](https://arxiv.org/abs/2605.22763) ·
+  [proof artifacts](https://github.com/google-deepmind/alphaproof-nexus-results) ·
+  [Erdős-project caveats](https://github.com/teorth/erdosproblems/wiki/Disclaimers-and-caveats)
+- **Mixed orchestration rather than autonomous novelty:** Erdős problem #1026
+  combined human reformulation, exact small values, an autonomous Lean proof,
+  AlphaEvolve optimization, pattern recognition, literature search, and a
+  final synthesis. The first AI proof was close to existing work; the
+  optimization run was most valuable for revealing a sharper pattern.
+  [Tao's reconstruction](https://terrytao.wordpress.com/2025/12/08/the-story-of-erdos-problem-126/)
+
+Tao's useful division is proof generation, proof verification, and proof
+digestion. AI and formal tools can make the first two much faster while the
+third remains an expert bottleneck. For this repository, "digestion" means an
+independently explainable mechanism, a correct statement and transfer audit,
+literature context, and consequences for the next OPN question—not merely a
+passing checker. [Tao's discussion](https://mathstodon.xyz/@tao/116450581967483825)
+
+The durable strategic conclusion is that the earlier OPN scans optimized
+inside inherited coordinates. The better bet is a portfolio search over
+coordinates themselves, with small computation used to expose invariants and
+exact verification retained as the rejection engine. Factor-chain motifs are
+one promising representation, not the program's identity.
+
+## Candidate checker
+
+`checks/verify_candidate.py` accepts a factored representation, validates its
+shape and parity, checks stated factors for primality, and computes the divisor
+sum exactly. Its self-tests cover malformed input, oversized integer tokens,
+altered Descartes regressions, and provisional large-base primality.
+
+```bash
+python3 checks/verify_candidate.py --selftest
+```
+
+The Descartes regressions pin
+
+```text
+m = 3003
+sigma(m^2) = 18035199
+2*m^2 - sigma(m^2) = 819
+k = 22021 = 19^2 * 61
+```
+
+and reject both the spoof representation and the honest composite
+factorization as odd perfect numbers.
+
+## Certificate-release audit
+
+The project audited release `C-small-2026-07` at commit
+`4f59cde9ca5b0562565109ff562130770ba92b7c` of the certificate repository for
+arXiv:2607.04365.
+
+The durable findings are:
+
+- twelve manifest entries do not match their SHA-256 hashes, although the five
+  entry points print their advertised exhaustion lines;
+- the released wrappers read tail bounds `B` and `M` and verify the resulting
+  abundance inequality, but do not derive the branch-specific cardinality
+  bound represented by `M`;
+- provenance-like q=5 fields and all six q=7 symbolic tail statements can be
+  destroyed without rejection; and
+- every q=11, q=13, and q=17 terminal tail has a two-slot kernel with
+  `B=59, M=18`, giving total support budget 20, while the paper itself invokes
+  `omega(N) >= 27` on those branches. Thus those terminal inequalities close
+  only a region already excluded by the paper's support floor and do not
+  certify the advertised branches.
+
+The audit does not decide whether the branch-closure propositions are true or
+whether the authors possess an unreleased proof. The local `(B,M)` schema is
+insufficient by itself; a sound repair could attach a genuine count theorem or
+a proof-carrying factor chain. The existing `verify_branch_ledger.py` is only a
+small abundance-ledger prototype, not that full repair.
+
+See `reports/REPORT_2607_04365.md` and reproduce with a fresh pinned checkout:
+
+```bash
+python3 checks/audit_2607_04365.py CHECKOUT
+python3 checks/audit_tail_count_provenance.py CHECKOUT
+python3 checks/audit_tail_budget_vacuity.py CHECKOUT
+```
+
+## Exponent-one quotient census
+
+For `N=m^2 k` with distinguished exponent one, multiplicativity forces
+
+```text
+k = sigma(m^2) / (2*m^2 - sigma(m^2)).
+```
+
+Two independent exact implementations enumerated every positive odd
+`m <= 10^9`. The only integral positive-denominator quotients were `(1,1)` and
+Descartes's `(3003,22021)`; neither gives an odd perfect number.
+
+```bash
+python3 checks/verify_exp1_census.py \
+  results/exp1_segmented_1b.jsonl results/exp1_recursive_1b.jsonl
+```
+
+Lesson: integrality is extremely sparse in this branch at ordinary scales.
+Another consecutive scan is not a promising discovery method, and the result
+says nothing about distinguished exponents `5,9,13,...`.
+
+## Positive spoof skeletons and local moves
+
+The completed structural and computational results are:
+
+- Raising or keeping a positive base's exponent while adjoining positive
+  bases is sign-obstructed. The one-adjoin solution is the negative base from
+  the BYU expansion identity. Exponent lowering and coordinated changes are
+  not covered.
+- For `A(t)=(t^2+t+1)/t^2`, the equation `A(x)=A(y)A(z)` has no integer
+  solutions with `3 <= x < y <= z`; the discriminant is squeezed between
+  consecutive squares.
+- A reversed exact enumeration finds no nontrivial
+  `A(x1)A(x2)=A(y)A(z)` for minimum base `x1 <= 300`, with `x2` unbounded.
+  Global two-to-two emptiness remains open.
+- The positive pairwise-coprime one-slot class is complete through five
+  squared bases; Descartes is the only member. The six-base attempt examined
+  about `5.1e8` nodes, found no member, and stopped with 1,496 exact residual
+  equations. It is incomplete.
+- For every odd core `m <= 10^6`, the two-slot repair equation has only the
+  four re-slotted descriptions of Descartes; the core `m=3003` admits none.
+
+Relevant commands:
+
+```bash
+python3 checks/verify_growth_obstruction.py
+python3 checks/verify_exchange_obstruction.py --deep
+python3 checks/enumerate_oneslot_spoofs.py --selftest
+python3 checks/scan_twoslot_repair.py --selftest
+```
+
+Lesson: these results close several natural local constructions but do not
+restrict all odd perfect numbers. The program was producing increasingly
+precise facts about a neighboring formal system. It is now frozen absent a
+transfer lemma.
+
+## Prototype proof ledger
+
+`checks/verify_branch_ledger.py` verifies the classical abundance argument that
+no odd perfect number is divisible by `105`: split according to whether 5 is
+the Euler prime, then exact minimal abundance already exceeds 2 in both cases.
+It also finds `{3,5,7}` to be the only odd-prime triple with entries through 300
+that this pure excess schema closes.
+
+The prototype deliberately rejects asserted count leaves, but it does not yet
+implement recursive forced cofactors, cyclotomic orders, pure rows, or child
+archives. It should not be described as a complete repair for the audited
+certificate release.
+
+```bash
+python3 checks/verify_branch_ledger.py
+python3 checks/verify_branch_ledger.py --classify 300
+```
+
+## Round 7: representation tournament (2026-07-21)
+
+The tournament required by the operating model was opened.
+`reports/TOURNAMENT_R7.md` fixes one bottleneck — the valuation-balance
+system `sum_i v_q(sigma(p_i^{e_i})) = e_q + [q=2]` for all primes `q`,
+equivalent to `sigma(N) = 2N` — and represents it through eight mechanisms:
+cyclotomic factor hypergraph (F1), divisibility-poset flow (F2),
+valuation-balance LP duality (F3), r-adic sigma-dynamics (F4), norm/S-unit
+formulation (F5), order-matrix combinatorics (F6), projective-count double
+cover (F7), and a residue-shape constraint model (F8). Each entry states
+its exact OPN transfer, target object, cheapest falsifier, and stopping
+rule.
+
+`checks/tournament_lab.py` is the shared lab: exact arithmetic via sympy,
+self-tests covering the cyclotomic product identity, a
+lifting-the-exponent valuation grid, even-perfect controls, tampering, and
+both Descartes controls. The ledger localizes the Descartes spoof's
+dishonesty exactly: surplus 2 at 19 and 1 at 61 against deficit 1 at the
+composite pseudo-base 22021.
+
+First structural pattern, verified on an exact grid in the self-test and
+by a per-cyclotomic-factor feed census (725 feeds at `p<=120, e<=16`,
+every feed checked against the closed LTE formula):
+
+- non-Euler slots (even exponent, odd `e+1`) emit only odd-order
+  cyclotomic feeds, so a Fermat prime `q` (with `q-1` a 2-power) receives
+  no feed of order `> 1` from them; its valuation is paid only through
+  the unit channel `p = 1 (mod q)`, `q | e_p + 1`, contributing exactly
+  `v_q(e_p + 1)`, or by the Euler slot (where `ord_q(q0)` must be 1 or 2
+  since `v_2(alpha+1) = 1`);
+- the census matched the prediction exactly: 17 first acquires a feed at
+  `e = 16` (only `(p,e) = (103,16)` for `p <= 120`), and 3, 5, 17 were
+  fed only through the unit channel.
+
+This identity is **Pomerance's lemma** (Pomerance, Acta Arith. 25 (1974);
+stated with attribution as Lemmas 2.3–2.5 of Voight's OPN survey, and
+used extensively by Nielsen). No novelty. Its programmatic value is as a
+certificate row type for F3: it turns valuation demand at
+3, 5, 17, 257, 65537 into weighted counts of support primes in residue
+class `1 mod q`, which pure abundance certificates lack. The `v_2` row
+was also confirmed to force the Euler shape on 2000/2000 random odd
+factorization shapes.
+
+An adversarial external review (Codex, 2026-07-22) audited the round and
+its findings were adopted:
+
+- the valuation-balance equivalence and the feeding derivation are
+  correct, but the lemma is Pomerance's (above), and the tournament
+  document's global "every transfer is exact" claim was wrong — F2/F4/F5
+  are currently repackagings of F1, F6/F8 are one-way relaxations, and
+  F3-style certificates are sound exclusions only;
+- F7's even-perfect explanation ("the doubling comes from the point at
+  infinity") was false: the doubling is multiplicative across factors
+  (`M/2^{k-1} * 2^k/M = 2`), and the infinity piece is only `M` of the
+  `N` boundary points; Singer's 1938 cyclic action is the only adjacent
+  canonical structure found, and it does not preserve the big cell. F7 is
+  parked; the construction slot passed to F5;
+- the lab had real defects, all fixed with regression tests: an
+  infinite loop at `v(q, 0)`, missing contracts in `lte_sigma_valuation`
+  (`q=2` and composite `q` accepted, `q | p` raising instead of
+  returning 0), `balance_ledger` silently producing wrong ledgers on
+  repeated bases (e.g. `[(2,1),(2,1),(7,1)]` for 28), base 1, and
+  nonpositive exponents, and a census that merged primitive with
+  non-primitive contributions (e.g. `v_7(Phi_3(11))` vs
+  `v_7(Phi_21(11))` inside `sigma(11^20)`) — the census is now
+  per-cyclotomic-factor with three channels (primitive/unit/mixed);
+- the lab's "exact" claim was softened honestly: sympy primality is
+  deterministic below `2^64` and BPSW probable-prime above, so census
+  results involving larger factors are BPSW-grade;
+- the exact honest-Descartes deficit vector is pinned in the self-test:
+  `{3: +1, 7: -1, 11: -2, 13: -1, 31: +1, 127: +1}`;
+- the Goto–Ohno DOI suffix above was corrected (`02050-4`);
+- baseline citations (Ochem–Rao 2012/2014, Nielsen 2015, Dittmer, Tóth,
+  Heath-Brown `N < 4^{4^k}`) were independently verified as accurate;
+- the bar for F3 is the certified factor-chain machinery of Ochem–Rao
+  and Nielsen, which already combines forced factors, cyclotomic
+  congruences, Fermat-prime valuation propagation, and abundance bounds;
+  an F3 result counts only if it closes a class that machinery does not.
+
+The review's attributions were then verified against the primary source
+(Voight's PDF read directly, 2026-07-22): his Lemma 2.5 is the
+Fermat-prime valuation formula and cites Pomerance's Acta Arith. 25
+(1974) paper as reference [21]; his page-3 remark states the census
+observation verbatim ("in the multiplicative group modulo such a prime,
+no number can have an odd order"). One reviewer slip was corrected in
+the process: the order/valuation dichotomy (his Lemma 2.3) is Nagell's,
+from Nagell's 1951 textbook, not Pomerance's or Bang's — Bang/Birkhoff–
+Vandiver is the separate primitive-divisor existence result (his Prop.
+2.6). Voight's Props. 3.1/3.6 and Theorem 4.1 (`omega(N) = 8` implies
+`5 | N`) already combine quantitative Pomerance-row feeder counting with
+abundance bounds — this, with Ochem–Rao and Nielsen, is the concrete bar
+any F3 certificate must clear.
+
+Commands:
+
+```bash
+python3 checks/tournament_lab.py --selftest
+python3 checks/tournament_lab.py --experiment feeds --pmax 120 --emax 16
+python3 checks/tournament_lab.py --experiment euler
+```
+
+## Failed or deprioritized directions
+
+- Raw quotient scanning: complete to a large bound but structurally sterile.
+- One- and two-slot repair around Descartes: negative in the tested ranges and
+  increasingly remote from actual OPN constraints.
+- `S_6` brute completion: the final Diophantine windows dominate; more compute
+  does not supply a transfer to OPNs.
+- Global local-move classification: potentially attractive adjacent
+  Diophantine mathematics, but not a direct OPN obstruction.
+- Amicable and perfect-polynomial analogies: no concrete transfer lemma was
+  found.
+- Generic certificate-language engineering: valuable for auditing, but it
+  should not displace discovery unless tied to a specific live branch.
+
+## Main lesson
+
+The verification discipline worked; the discovery strategy became too local
+and too enumerative. The next phase keeps exact checkers but moves the search
+up one level—from values inside inherited representations to the invention and
+guided exploration of representations themselves. The live plan is in
+`PROGRAM.md`.

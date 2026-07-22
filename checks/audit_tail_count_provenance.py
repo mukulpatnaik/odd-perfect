@@ -160,8 +160,8 @@ def main(argv: list[str]) -> int:
     print(json.dumps(summaries, sort_keys=True))
     print("AUDIT OK: 97 q5 provenance-field mutations still accepted")
     print("AUDIT OK: 6 q7 semantics-destroying symbolic mutations still accepted")
-    print("CHECKED: released wrappers validate supplied M inequalities, not tail cardinality")
-    print("UNVERIFIED: the branch-specific tail-cardinality propositions themselves")
+    print("Verified: released wrappers validate supplied M inequalities, not tail cardinality")
+    print("Not decided: the branch-specific tail-cardinality propositions themselves")
     return 0
 
 

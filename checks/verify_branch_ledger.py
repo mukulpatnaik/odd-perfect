@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Proof-carrying branch ledgers for actual odd-perfect-number branches.
 
-This is the repair format demanded by REPORT_2607_04365.md F5, built small
-and sound: a ledger is pure data; this checker recomputes every justification
-and accepts no asserted quantity.  It is demonstrated by closing a real OPN
-branch end to end:
+This is a small proof-ledger prototype discussed in
+reports/REPORT_2607_04365.md. A ledger is pure data; this checker recomputes
+every accepted justification and accepts no asserted quantity. It is
+demonstrated by closing a real OPN branch end to end:
 
-    THEOREM (classical; REPRODUCTION here): no odd perfect number is
+    THEOREM (classical; reproduced here): no odd perfect number is
     divisible by 105 = 3 * 5 * 7.
 
 Foundations used by the checker (each verified or sourced, none trusted):
 
   (L1) Multiplicativity: sigma(N)/N = prod over p^e || N of A_e(p), where
-       A_e(p) = sigma(p^e)/p^e.  DERIVED from multiplicativity of sigma.
+       A_e(p) = sigma(p^e)/p^e. This follows from multiplicativity of sigma.
   (L2) Monotonicity: A_{e+1}(p) - A_e(p) = p^e / p^{2e+1} > 0, since
        p^e * sigma(p^{e+1}) - p^{e+1} * sigma(p^e) = p^e (a one-line
        computation the selftest verifies exactly over a grid).  Hence
@@ -20,9 +20,9 @@ Foundations used by the checker (each verified or sourced, none trusted):
        contributes A_e(p) > 1.
   (L3) Euler form: if N is an odd perfect number then exactly one prime
        in its factorization has odd exponent, and that prime pi and its
-       exponent alpha satisfy pi == alpha == 1 (mod 4).  SOURCED: Euler;
+       exponent alpha satisfy pi == alpha == 1 (mod 4). Source: Euler;
        stated with proof for the wider spoof setting as Proposition 4.1 of
-       BYU, J. Number Theory 234 (2022) (see CONSTRAINTS.md); the mod-4
+       BYU, J. Number Theory 234 (2022) (see HISTORY.md); the mod-4
        case table v_2(sigma(p^e)) is re-verified computationally here.
 
 Ledger format (JSON).  A ledger closes the branch "N odd perfect and
@@ -44,7 +44,7 @@ Any other leaf type - in particular an asserted count or asserted bound in
 the style of tail_count_certificate(B, M) - is REJECTED: that is the point.
 
 The checker also classifies, for every triple of odd primes below a bound,
-whether this pure excess schema closes its divisibility branch; the CHECKED
+whether this pure excess schema closes its divisibility branch; the verified
 result (pinned) is that {3, 5, 7} is the ONLY such triple with entries
 below 300.  This is an honest negative: minimal-abundance splits alone
 close almost nothing, which is exactly why factor-chain forcing (the
@@ -232,19 +232,19 @@ def main(argv: list[str]) -> int:
         # Pinned result: {3,5,7} is the only one below 300.
         if bound >= 300:
             assert closable == [(3, 5, 7)], closable
-            print("CHECKED: {3,5,7} is the ONLY such triple with entries <= "
+            print("Verified: {3,5,7} is the ONLY such triple with entries <= "
                   f"{bound}; minimal-abundance splits close nothing else")
         return 0
     selftest()
     summary = verify_ledger(json.loads(LEDGER_PATH.read_text()))
     print(f"LEDGER OK: {json.dumps(summary)}")
-    print("CHECKED (REPRODUCTION of a classical theorem): no odd perfect")
+    print("Verified reproduction of a classical theorem: no odd perfect")
     print("         number is divisible by 105, via a fully recomputed")
     print("         Euler split with exact excess leaves")
-    print("CHECKED: the checker rejects asserted-count leaves and every")
+    print("Verified: the checker rejects asserted-count leaves and every")
     print("         tested tampering; nothing in the ledger is trusted")
-    print("SOURCED: Euler form via BYU (2022) Prop 4.1 (see CONSTRAINTS.md);")
-    print("         historical priority of the 105 theorem is UNVERIFIED here")
+    print("Source: Euler form via BYU (2022) Prop 4.1 (see HISTORY.md);")
+    print("        historical priority of the 105 theorem was not investigated here")
     return 0
 
 
