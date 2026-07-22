@@ -167,8 +167,15 @@ def refresh_scales(st, rd):
 
 
 def commit_ok(st, rd):
+    """Atomic trial: verify with refreshed scales; on failure restore
+    the EXACT pre-trial scale state (review 2026-07-22 third pass:
+    the previous version left raised/stale scales behind on rollback,
+    so failed trials silently improved the budget)."""
+    saved = dict(st.scales)
     refresh_scales(st, rd)
     ok, _ = st.verify()
+    if not ok:
+        st.scales = saved
     return ok
 
 
@@ -224,6 +231,7 @@ def run(S, slots, feeder_scales, rounds=8, verbose=True):
                 spent += math.log(float(h(r, e)))
             else:
                 del st.slots[r]
+                stalls.append((rd, "tune-rejected"))
         ok, lines = st.verify()
         if not ok:
             return {"ok": False, "round": rd, "why": lines,

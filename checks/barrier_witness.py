@@ -94,9 +94,17 @@ def verify_seed(S, slots, feeder_scales, verbose=True):
         X = feeder_scales.get(p)
         if X is None:
             return fail(f"deficit at {p} has no promised feeder scale")
+        if not isinstance(X, int) or X < 2:
+            # review 2026-07-22 (third pass): negative/absurd promises
+            # previously passed and made the budget negative
+            return fail(f"feeder scale {X} for {p} is not an integer >= 2")
         # No "beyond the state" requirement: feeder freshness is the
         # steering lemma's job (C1), and the budget charges c/X either
         # way — a small promise only makes the inequality harder.
+        # NOTE the checker verifies AFFORDABILITY of promises, not
+        # their eventual fulfillment; liveness is external (the
+        # budgeted-extension lemma), and a passing seed alone does not
+        # certify that the union of a seed sequence is balanced.
         budget += d * Fraction(C_BUDGET, X)
 
     # certified comparison, no floats: headroom = log(2/prod) and for

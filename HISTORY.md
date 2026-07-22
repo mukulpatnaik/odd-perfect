@@ -622,6 +622,46 @@ regardless).
 python3 checks/barrier_cascade.py --selftest   # ~2 min; run on dragon
 ```
 
+## Round 7 barrier, third adversarial review and skeleton v2 (2026-07-22)
+
+The third review (Codex) audited the C3 skeleton and prototype.
+Verdicts adopted: C1 provable as sketched (the only lemma near
+referee grade); C2 fatally incomplete as written — the Phi_l mass
+estimate controls one generation only, the count bound should read
+`t log(2l) <= log Phi_l(w)`, matching the released `c/w` budget needs
+`K ~ w` (astronomical exponents, harmless for existence), and no
+contraction across generations was proved; C3's seed-to-seed idea
+sound but conditional on exactly that missing transition lemma. The
+decisive analytic finding: v1's exponent-2 tuner is DEAD — its spawn
+mass under any provable roughness is `~ g^theta`, `theta < 1`,
+eventually dwarfing the gap; fixed-Y_0 Mertens cannot fix this and
+growing Y_0 destroys the fixed-modulus analytics. The review also
+proved the seed invariant alone does NOT give a balanced union
+(indefinite deferral with growing promises passes every finite
+check), found non-atomic trial rollback in the prototype (failed
+trials silently raised scale promises; one candidate demonstrably
+passed only because of a failed prior trial), found the
+negative-scale hole in verify_seed, documented that greedy DECISIONS
+were floats (invariant checks were exact), and observed empirically
+that no owed prime was absorbed after round 2 and no tuner committed
+after round 5. All code findings fixed with regression checks.
+
+Response (skeleton v2, recorded in BARRIER_L.md, to be re-reviewed):
+replace the exponent-2 tuner with a huge-exponent tuner `(r, l-1)`,
+`l` prime `> r^r` — weight `~1/r` independent of `l`, every spawned
+factor `= 1 mod l` hence `> r^r`, spawn mass `<= 1/(2r) = O(weight)`,
+and protected-avoidance AUTOMATIC, eliminating roughness sieves,
+Brun-Titchmarsh, and window analytics from tuning entirely (Bertrand
++ Dirichlet + CRT + LTE remain, plus one per-instance fixed-dimension
+fundamental-lemma sieve for feeders, whose budgets are fixed at
+promise time and decoupled from the gap). Scheduling by generation
+snapshots per the review. The paper's first lemma is the review's
+proposed budgeted finite extension lemma (children's total allowance
+`< theta * eps`, added weight `< eps`), adopted verbatim as the
+target statement. v2 is an architecture and lemma plan, not a proof;
+the prototype cannot execute v2 (astronomical exponents), so v2
+stands on the written mathematics alone until re-reviewed.
+
 ## Failed or deprioritized directions
 
 - Raw quotient scanning: complete to a large bound but structurally sterile.

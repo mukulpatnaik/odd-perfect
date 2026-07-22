@@ -200,23 +200,97 @@ the Brun–Titchmarsh bookkeeping when protected primes enter
 constant as the roughness floor interacts with shrinking gaps; (d)
 the formal interleaving statement.
 
+### Skeleton v2 (after the third adversarial review, 2026-07-22)
+
+The third review localized the fatal flaw of v1: a tuner of weight
+`g ~ 1/r` with exponent 2 spawns the factors of `r^2 + r + 1`, whose
+reciprocal mass under any unconditionally provable roughness is
+`~ g^theta` with `theta < 1` — eventually dwarfing the gap it was
+meant to spend. Fixed-`Y_0` Mertens cannot repair this, and letting
+`Y_0` grow destroys the fixed-modulus analytics. The v1 tuner is
+dead. The repair removes the sieve from the tuner entirely:
+
+- **Huge-exponent tuner.** Tune with `(r, l-1)`, `l` prime `> r^r`
+  (Bertrand; `r != 1 mod l` is automatic since `r < l`). Then
+  `sigma(r^{l-1}) = Phi_l(r)` alone; the weight is
+  `log(sigma/r^{l-1}) ~ 1/r` INDEPENDENT of `l`; every prime factor
+  `q` of `Phi_l(r)` has `ord_q(r) = l`, hence `q = 1 (mod l)`, hence
+  `q >= 2l + 1 > r^r`; and with `t log(2l) <= log Phi_l(r) ~ l log r`
+  (the review's corrected count), the spawned reciprocal mass is
+  `<= log r / (2 log 2l) <= 1/(2r)` — the same order as the weight.
+  Avoidance of every protected prime `< l` is AUTOMATIC (`ord_q(r)
+  = l | q - 1` forces `q > l`). No roughness sieve, no
+  Brun–Titchmarsh, no window analytics: primes `r` in `(x, 2x)` by
+  Bertrand/PNT, nothing else. The tuner's own book (`l - 1` inflow
+  units) is priced at promised scales `>= l^3`: budget `<= c/l^2`,
+  negligible; its (astronomically many, astronomically cheap)
+  feeders are generation-scheduled.
+- **Absorbers** stay as in v1 (`e_w = l - 1`, `l > w^{K}`), with the
+  review's two corrections adopted: the count estimate uses
+  `t log(2l)`, and matching the released budget `~ c/w` needs
+  `K ~ w`, i.e. astronomically large exponents — harmless for an
+  existence construction.
+- **Feeders** (the only place any sieve remains): to feed a deficit
+  unit at `p`, use `e_r + 1 = d * l'` with `d` the chosen channel
+  order, `l'` a huge prime — all sigma blocks except `Phi_d(r)` then
+  spawn only `>= 2l'`-sized factors. The one moderate block
+  `Phi_d(r)` is handled by a FIXED-dimension fundamental-lemma
+  sieve, applied per instance: a positive proportion of admissible
+  `r ~ x` have `P^-(Phi_d(r)/p^{v}) > x^{1/3}`, so choosing
+  `x ~ Y^3` with `Y ~ X_p log^2 X_p` makes the spawned budget
+  `< theta` times the released budget. Deficit budgets are FIXED at
+  promise time (decoupled from the shrinking gap), so per-instance
+  sieving with per-instance moduli suffices — existence, not
+  uniformity, and only for feeders.
+- **Scheduling** adopts the review's generation snapshots: each
+  round discharges the finite obligation set that existed at the
+  round's start; children join the next generation. Every obligation
+  has finite birth generation; liveness is structural.
+- **The paper's first lemma** is the review's proposal, adopted
+  verbatim as the target statement: a *budgeted finite extension
+  lemma* — from a finite protected seed and finitely many
+  obligations with total allowance `eps`, produce a larger finite
+  seed discharging them, assigning all newly created obligations
+  total allowance `< theta * eps` for a fixed `theta < 1`, and
+  adding less than `eps` logarithmic abundance. In v2 architecture,
+  tuners and absorbers meet this with `theta ~ 1/r` and feeders with
+  `theta` from the fundamental-lemma constants. The main theorem
+  then reads: every finite seed satisfying the derived budget
+  condition extends to a countable odd-prime supernatural product
+  with one Euler slot, summable support, exact coordinatewise
+  sigma-valuation balance, and abundancy 2.
+
+Status of v2: an architecture and lemma plan, NOT a proof. It must
+be written and re-reviewed; the fundamental-lemma step for feeders
+and the generation bookkeeping are the remaining substantive
+obligations. What v2 removes is exactly what the third review called
+fatal: no growing roughness, no shrinking relative budgets anywhere
+except where `1/(2r)`-type bounds provide them for free.
+
 PROTOTYPE RESULTS (`checks/barrier_cascade.py`, executed on the
 dragon host, exact books throughout): starting from the verified
 `{3,5}` seed, the round algorithm ran 8 rounds with the seed
 invariant re-verified after every round and zero invariant
 violations. The log-gap decayed geometrically for four rounds
 (0.04698 -> 0.00730, factor ~0.55/round as designed, 48 slots) and
-then plateaued (~0.0068 by round 8). The plateau cause is exactly
-the C2 mass-control regime: owed primes in the low thousands whose
-profitable absorption needs exponents beyond the prototype's 1e18
-factorization cap stay deferred, and their reserved budgets (4/w
-each) become binding as the gap shrinks past their sum. This is
-computational evidence FOR the skeleton's structure (the only
-blocker observed is the one the l ~ w^K lemma is designed to
-remove) and a concrete falsifier target for reviewers: break the
-invariant, or show the plateau is essential rather than a cap
-artifact. Until (a)-(d) are written at referee grade, no corollary
-below is a theorem.
+then plateaued (~0.0068 by round 8; ~0.0065 at a 20-round stress
+run). Third-review diagnosis, adopted over our earlier one: the owed
+budget becomes binding (at round 12, `4 * sum 1/q = 0.00646` against
+gap `0.00653`); no owed prime is absorbed after round 2; no tuner
+commits after round 5 (failed trial commits were not counted as
+stalls — fixed); post-round-4 progress came from the three feeder
+operations alone. So the plateau reflects both the prototype caps
+AND v1's genuine analytic flaw; and since v2 tuners/absorbers use
+astronomically large exponents by design (exact books would require
+factoring `Phi_l` at those sizes), the prototype demonstrates the v1
+regime only and cannot demonstrate v2. The review also found, and we
+fixed: non-atomic trial rollback (failed trials silently raised
+scale promises — improving budgets without discharging anything, and
+letting at least one candidate pass that had failed pre-trial), the
+negative-scale hole in verify_seed, and undocumented floating-point
+GREEDY decisions (invariant checks were always exact; the decisions
+were floats — now stated). Until the v2 lemmas are written at
+referee grade, no corollary below is a theorem.
 
 **Main construction (conditional on C1–C3).** From any seed state,
 iterate: feed every deficit at its promised scale, absorb every owed
