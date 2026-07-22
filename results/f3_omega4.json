@@ -1,0 +1,28 @@
+{
+ "excess": 1,
+ "deficiency": 0,
+ "leaf-closed": 76,
+ "stuck": [
+  {
+   "K": [
+    3,
+    5,
+    11
+   ],
+   "remaining": 1,
+   "cap": "33/16"
+  },
+  {
+   "K": [
+    3,
+    5,
+    13
+   ],
+   "remaining": 1,
+   "cap": "65/32"
+  }
+ ],
+ "survivors": [],
+ "nodes": 89,
+ "closed": false
+}

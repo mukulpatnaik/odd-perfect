@@ -398,8 +398,31 @@ Everything closed here is subsumed by Nielsen's `omega(N) >= 10`. The
 durable value is the engine: a self-contained decision procedure whose
 certificates rest only on Euler's theorem and Bang's theorem plus
 exhibited integer arithmetic, and the kill-pattern taxonomy it yields.
-The planned next rung (deficiency rows for bounded-omega partial
-supports) is where it could first touch statements not already known.
+
+The second rung landed the same day: `checks/f3_omega_closure.py`
+attempts `omega(N) != k` by exact branch-and-close (excess floors with
+Euler scenarios, deficiency caps bounding successive primes, complete-
+support leaves, and an explicit stuck inventory where the cap exceeds 2
+and the next prime is unbounded by abundance alone). A per-slot
+admissible-exponent filter (slot smoothness is necessary independently
+of other slots) removed an exponent-combination blowup: `omega = 5`
+went from not finishing in 10 minutes on the laptop to 53 seconds on
+the dragon host. Machine results: `omega in {2,3}` fully closed
+(`{3,5,7}` dies by the excess floor — the classical 105 argument);
+`omega = 4` closed except stuck families `{3,5,11,p}` and `{3,5,13,p}`;
+`omega = 5` has 15,252 nodes, zero survivors, and 78 stuck branches,
+every one containing `{3,5}` or `{3,7}`, with 48 of 78 in the single
+family `{3,5,17,q}+1`, `q <= 251`. Artifacts: `results/f3_omega4.json`,
+`results/f3_omega5.json`. Omega >= 4 closure is Dickson-era ground
+truth, so these are calibration results, not new mathematics; the stuck
+inventory is the engine's actual output — it locates, exactly, where
+factor-chain valuation rules become necessary (the two sound rules
+derived for the next rung are recorded in PROGRAM.md).
+
+Compute practice from this session: long runs go to the dragon host
+(24-core Linux; uv at `~/.cargo/bin/uv`; venv `~/odd-perfect/.venv`),
+not the laptop. GPU is irrelevant to these workloads (exact bignum,
+branchy search).
 
 ```bash
 python3 checks/f3_support_closure.py --selftest

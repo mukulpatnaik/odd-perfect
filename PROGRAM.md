@@ -274,15 +274,40 @@ and 567 by finite exhaustion; zero survivors, under one second).
 These conclusions are subsumed by Nielsen's `omega >= 10`; the engine
 and its certificate format are the deliverable, not the conclusions.
 
+### F3 second rung (landed 2026-07-22): bounded-omega closure
+
+`checks/f3_omega_closure.py` attempts machine theorems `omega(N) != k`
+by exact branch-and-close: excess floors (min over Euler scenarios),
+deficiency caps (which bound each successive prime while the running
+cap stays below 2), complete-support leaves (the finite decision
+procedure), and an explicit STUCK inventory for branches where the cap
+crosses 2 and abundance-interval reasoning alone cannot bound the next
+prime. Per-slot admissible-exponent filtering (each `sigma(t^e)` must
+be supported on `S ∪ {2}` slot-by-slot) makes leaves nearly instant;
+compute-heavy runs go to the dragon host.
+
+Results so far: `omega in {2, 3}` are fully machine-closed (for 3: two
+leaves plus the classical 105 excess kill, which is exactly our excess
+floor at `{3,5,7}`). `omega = 4` closes everything except two stuck
+families, `{3,5,11,p}` and `{3,5,13,p}` — historically exactly where
+Dickson-era case analysis had to work hardest. `omega = 5` (53s):
+15,252 nodes, no survivors, 78 stuck branches, all containing `{3,5}`
+or `{3,7}`, dominated by the single family `{3,5,17,q}+1` for
+`q <= 251` (48 of 78). `omega = 6` is running on dragon.
+
 ### Next actions
 
-1. **F3, next rung.** Extend the engine from complete supports to
-   classes "support contains S, omega(N) <= k": there deficiency rows
-   become available (each unknown prime `>= p` caps its abundance factor
-   at `p/(p-1)`, Voight Lemma 4.2 style), alongside the excess and
-   Pomerance rows. Milestone: mechanically re-derive a Chein/Hagis-grade
-   statement (`omega >= 8`-adjacent) as a machine-checked certificate;
-   then probe a class the literature machinery has not closed.
+1. **F3, third rung: factor-chain rules for the stuck families.** The
+   stuck branches all have a determined core K with `cap(K) > 2` and one
+   or two free primes. Two sound rules derived this round await
+   implementation: (a) the last unknown prime `p` has
+   `e_p + 1 in M(K)` (its Bang witness must lie in K, since a primitive
+   divisor of `p^d - 1` is coprime to `p` — so the exponent of the
+   *unknown* prime is bounded without knowing it); (b) for a slot with a
+   `p`-witnessed large exponent, `Phi_l(r)` must equal `l^eps * p^j`,
+   which pins `p` to a sparse set of cyclotomic values (Nagell–Ljunggren
+   flavor). Milestone unchanged: a Chein/Hagis-grade machine theorem,
+   then a class the literature has not closed.
 2. **F7 is parked** until a nontrivial canonical 2-to-1 structure
    compatible with the big cell is proposed (Singer's cyclic action is
    the only adjacent lead and does not suffice). The construction slot

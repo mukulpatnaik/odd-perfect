@@ -101,8 +101,9 @@ def check_assignment(slots):
     for t, e in slots:
         vec, cof = sigma_vector_cached(t, e, frozenset(S - set(TRIAL_PRIMES)))
         if cof != 1:
+            desc = str(cof) if cof < 10 ** 40 else f"~2^{cof.bit_length()}"
             return False, (f"sigma({t}^{e}) has prime factor outside "
-                           f"trial set (cofactor {cof})")
+                           f"trial set (cofactor {desc})")
         for q, k in vec.items():
             if q != 2 and q not in S:
                 return False, f"sigma({t}^{e}) divisible by {q} not in S"
@@ -115,17 +116,34 @@ def check_assignment(slots):
     return False, f"imbalance inflow={inflow} demand={demand}"
 
 
+def slot_admissible(t: int, e: int, S) -> bool:
+    """True iff sigma(t^e) is supported on S ∪ {2} (exact trial
+    division; cached per (t, e) over the base trial set)."""
+    vec, cof = sigma_vector_cached(t, e, frozenset())
+    for q in S:
+        while cof % q == 0:
+            cof //= q
+    if cof != 1:
+        return False
+    return all(q == 2 or q in set(S) for q in vec)
+
+
 def close_support(S, verbose=False):
     """Decide whether an OPN can have support exactly S (odd primes).
 
     Returns a dict: {"S": ..., "closed": bool, "reason": ...,
     "cases": n, "survivors": [...]}.  closed=True with empty survivors
     is a complete nonexistence certificate for this support.
+
+    Exponent combinations are only enumerated over per-slot ADMISSIBLE
+    exponents (sigma(t^e) supported on S ∪ {2} slot by slot); a slot
+    with no admissible exponent closes the branch with no enumeration.
+    This is sound because slot smoothness is a necessary condition
+    independent of the other slots.
     """
     S = sorted(set(S))
     for t in S:
         assert t % 2 == 1 and isprime(t), f"S must be odd primes, got {t}"
-        assert t <= 31, "sweep cache covers primes <= 31 only"
     eulers = [s for s in S if s % 4 == 1]
     if not eulers:
         return {"S": S, "closed": True, "cases": 0, "survivors": [],
@@ -137,15 +155,25 @@ def close_support(S, verbose=False):
                 "reason": "empty-exponent-set (all of S Fermat primes; "
                           "Pomerance/Bang row)"}
     euler_exps = sorted(2 * m - 1 for m in M)
+    adm_non = {t: [e for e in non_euler_exps if slot_admissible(t, e, S)]
+               for t in S}
+    adm_eu = {s: [a for a in euler_exps if slot_admissible(s, a, S)]
+              for s in eulers}
     survivors, cases, sample = [], 0, None
     for s in eulers:
         others = [t for t in S if t != s]
-        # odometer over non-Euler exponent choices
+        dead = next((t for t in others if not adm_non[t]), None)
+        if dead is not None or not adm_eu[s]:
+            if verbose and sample is None:
+                what = f"slot {dead}" if dead is not None else f"euler {s}"
+                sample = f"euler={s}: no admissible exponent for {what}"
+            continue
+        # odometer over per-slot admissible exponent choices
         idx = [0] * len(others)
         while True:
-            for alpha in euler_exps:
+            for alpha in adm_eu[s]:
                 slots = [(s, alpha)] + [
-                    (t, non_euler_exps[idx[i]]) for i, t in enumerate(others)]
+                    (t, adm_non[t][idx[i]]) for i, t in enumerate(others)]
                 cases += 1
                 ok, reason = check_assignment(slots)
                 if ok:
@@ -155,7 +183,7 @@ def close_support(S, verbose=False):
             i = 0
             while i < len(idx):
                 idx[i] += 1
-                if idx[i] < len(non_euler_exps):
+                if idx[i] < len(adm_non[others[i]]):
                     break
                 idx[i] = 0
                 i += 1
