@@ -260,12 +260,16 @@ dead. The repair removes the sieve from the tuner entirely:
   with one Euler slot, summable support, exact coordinatewise
   sigma-valuation balance, and abundancy 2.
 
-Status of v2: an architecture and lemma plan, NOT a proof. It must
-be written and re-reviewed; the fundamental-lemma step for feeders
-and the generation bookkeeping are the remaining substantive
-obligations. What v2 removes is exactly what the third review called
-fatal: no growing roughness, no shrinking relative budgets anywhere
-except where `1/(2r)`-type bounds provide them for free.
+Status of v2: WRITTEN OUT at near-referee grade in
+`reports/EXTENSION_LEMMA.md` (2026-07-22, same day): Lemmas D1
+(absorption), D2 (feeding, both channels, with the mod-p^2
+exact-valuation lift), T (tuning), B (contraction/scheduling), U
+(union), and the conditional theorem, with full proofs except ONE
+quoted external ingredient (Proposition S: fixed-modulus polynomial
+roughness at prime arguments via the weighted sieve — citation to be
+pinned). The allowance constant 4 there matches the seed checker's
+C_BUDGET. The lemma document lists its own attack surface (Sec. 4).
+Until it survives adversarial review, nothing is a theorem.
 
 PROTOTYPE RESULTS (`checks/barrier_cascade.py`, executed on the
 dragon host, exact books throughout): starting from the verified

@@ -347,10 +347,21 @@ citations in HISTORY.md.
    8 rounds, zero violations, geometric gap decay 0.047 -> 0.0073,
    then a plateau caused precisely by the regime the mass-control
    lemma addresses (evidence the skeleton's one load-bearing lemma is
-   the right one). NEXT: (a) write C2/C3 at referee grade against the
-   four verification points; (b) formalize L's Q rows; (c) full
-   adversarial re-review; then decide whether to draft the barrier as
-   a standalone paper. Original verdict basis: The local absorption arithmetic is classical (Voight
+   the right one). THIRD REVIEW adopted same day: v1's exponent-2
+   tuner is analytically dead (spawn mass ~ g^theta); the seed
+   invariant alone does not give a balanced union; prototype rollback
+   and checker holes fixed. Response: skeleton v2 (huge-exponent
+   tuner — weight ~1/r independent of exponent, spawn > r^r,
+   protected-avoidance automatic, no roughness/BT/window analytics in
+   tuning) and, written out at near-referee grade,
+   reports/EXTENSION_LEMMA.md: Lemmas D1/D2/T/B/U + conditional
+   theorem, complete proofs except the single quoted Proposition S
+   (fixed-modulus polynomial roughness at prime arguments; citation
+   to be pinned). NEXT: (a) fourth adversarial review focused on
+   EXTENSION_LEMMA.md and the Proposition S citation; (b) formalize
+   L's Q rows and the reduction; (c) if both pass, draft the
+   standalone paper; then rebalance effort to the starved
+   construction side (F5). Original verdict basis: The local absorption arithmetic is classical (Voight
    Prop. 3.1 uses residual Fermat demand in `v_q(w+1)` to LOWER-BOUND
    the special prime; Pomerance ancestry), and the spoof literature
    (BYU, Sec. 7) gives a coarser semantic barrier (theorems ignoring

@@ -662,6 +662,26 @@ target statement. v2 is an architecture and lemma plan, not a proof;
 the prototype cannot execute v2 (astronomical exponents), so v2
 stands on the written mathematics alone until re-reviewed.
 
+## Round 7 barrier: extension lemma written out (2026-07-22)
+
+`reports/EXTENSION_LEMMA.md` carries the v2 mathematics at
+near-referee grade: D1 (absorption: one slot `(w, l-1)`, weight
+`< a(w)/2`, spawned allowance `< a(w)/2`, cleanness from Nagell's
+classification since spawned factors are `1 mod l`); D2 (feeding:
+order channel with the exact-valuation lift mod `p^2`, unit channel
+for Fermat targets, one per-instance application of the quoted
+Proposition S); T (tuning: Bertrand window `(1/(2u), 1/u]`, weight in
+`(u, 2u)`, spawn allowance `< u^2`); B (allowance contraction 1/2 per
+generation, generation-snapshot scheduling); U (union is a limit
+model: exact balance from scheduled discharge, exact abundance 2 from
+geometric gap decay, summability from finite total weight). The one
+external ingredient is Proposition S — positive-proportion roughness
+of fixed cyclotomic products at prime arguments in a fixed residue
+class (weighted sieve + Bombieri-Vinogradov; citation to be pinned to
+Richert/Halberstam-Richert/Greaves in the referee pass). The
+document's Section 4 lists its own attack surface for the fourth
+review; the allowance constant matches the seed checker's C_BUDGET=4.
+
 ## Failed or deprioritized directions
 
 - Raw quotient scanning: complete to a large bound but structurally sterile.
