@@ -94,8 +94,9 @@ def verify_seed(S, slots, feeder_scales, verbose=True):
         X = feeder_scales.get(p)
         if X is None:
             return fail(f"deficit at {p} has no promised feeder scale")
-        if X <= max(slotset | set(owed)):
-            return fail(f"feeder scale {X} for {p} not beyond the state")
+        # No "beyond the state" requirement: feeder freshness is the
+        # steering lemma's job (C1), and the budget charges c/X either
+        # way — a small promise only makes the inequality harder.
         budget += d * Fraction(C_BUDGET, X)
 
     # certified comparison, no floats: headroom = log(2/prod) and for

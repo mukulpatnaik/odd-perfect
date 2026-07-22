@@ -336,11 +336,21 @@ citations in HISTORY.md.
    cascade weights, not of bare root increments) is the central hole,
    C2 needs two-sided charged bookkeeping with protected-slot
    avoidance and a derived constant, and L needs formal enumeration
-   of its Q rows before soundness is checkable. NEXT MATHEMATICAL
-   TASK, in order: (a) attempt C3 as a standalone theorem — this is
-   where the direction lives or dies; (b) C2 with two-sided charging;
-   (c) formalize L and restate the reduction; then re-review.
-   Original verdict basis: The local absorption arithmetic is classical (Voight
+   of its Q rows before soundness is checkable. C3 SESSION
+   (2026-07-22): proof skeleton written with standard unconditional
+   tools (seed-to-seed reformulation; greedy fixed-ratio tuning;
+   l ~ w^K absorption mass control answering C2's quantitative gaps;
+   Dirichlet/Siegel-Walfisz + Brun-Titchmarsh + Mertens steering
+   analytics; FIFO liveness), four named verification points open;
+   and the construction now RUNS: checks/barrier_cascade.py executes
+   rounds on the {3,5} seed with the seed checker as invariant —
+   8 rounds, zero violations, geometric gap decay 0.047 -> 0.0073,
+   then a plateau caused precisely by the regime the mass-control
+   lemma addresses (evidence the skeleton's one load-bearing lemma is
+   the right one). NEXT: (a) write C2/C3 at referee grade against the
+   four verification points; (b) formalize L's Q rows; (c) full
+   adversarial re-review; then decide whether to draft the barrier as
+   a standalone paper. Original verdict basis: The local absorption arithmetic is classical (Voight
    Prop. 3.1 uses residual Fermat demand in `v_q(w+1)` to LOWER-BOUND
    the special prime; Pomerance ancestry), and the spoof literature
    (BYU, Sec. 7) gives a coarser semantic barrier (theorems ignoring

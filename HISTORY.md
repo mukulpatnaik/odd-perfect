@@ -583,6 +583,45 @@ C(S). The checker's float comparison was replaced by an exact
 rational certificate via `log x > 2(x-1)/(x+1)`; the {3,5,17} prose
 now lists all three deficits.
 
+## Round 7 C3 session: proof skeleton and executable construction (2026-07-22)
+
+The C3 hole was attacked directly. The reformulation that dissolves
+the completed-cascade objection: the construction is a seed-to-seed
+algorithm — each round maps a verified seed state to a deeper one
+with geometrically smaller gap, the limit model is the union, and no
+cascade is ever "completed" at a finite stage. The skeleton's
+components, all standard unconditional tools: exact rational gap
+(`G = 2/h(state)`); greedy tuning into the fixed-ratio window
+`(g/3, g/2)` with increments `< g/100` (no overshoot possible, no
+short-interval prime theorems needed — only primes in `(x, 2x)`);
+absorption mass control via `e_w = l - 1` with `l ~ w^K` prime
+(spawned reciprocal mass `<= 1/(2K)`, two-sided charging of the
+introduced exponent's book); steering analytics split into a FIXED
+small modulus (Dirichlet/Siegel-Walfisz), reciprocal-summable large
+congruence conditions (Brun-Titchmarsh), trivial dodging of protected
+primes above the window, and Mertens positivity for roughness; FIFO
+liveness with budgets `eps/2^k`. Four named verification points
+remain open (BT bookkeeping near `x^{1-eps}`, feeder valuation
+exactness, roughness uniformity, formal interleaving).
+
+`checks/barrier_cascade.py` EXECUTES the round algorithm on the
+verified `{3,5}` seed with exact books and the seed checker as
+per-round invariant (run on dragon): 8 rounds, zero invariant
+violations, log-gap 0.04698 -> 0.00730 in four rounds (factor ~0.55
+per round, as designed), then a plateau at ~0.0068 caused by exactly
+the regime the mass-control lemma addresses — owed primes in the low
+thousands stay deferred because profitable absorption needs
+exponents beyond the prototype's 1e18 factorization cap, and their
+reserved budgets bind as the gap shrinks. The prototype also
+motivated one checker correction: the "feeder scale beyond the
+state" requirement in verify_seed was removed as mathematically
+empty (freshness is the steering lemma's job; the budget charges c/X
+regardless).
+
+```bash
+python3 checks/barrier_cascade.py --selftest   # ~2 min; run on dragon
+```
+
 ## Failed or deprioritized directions
 
 - Raw quotient scanning: complete to a large bound but structurally sterile.

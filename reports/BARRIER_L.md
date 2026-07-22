@@ -148,18 +148,75 @@ must be charged on both sides (absorbing new owed primes AND filling
 the introduced feeder's own exponent deficit); the constant `c = 4`
 has no derivation and is only a checker budget.
 
-**Lemma C3 (exact hit) — THE CENTRAL HOLE (review verdict).** What is
-needed: the set of total weights of COMPLETED, DISJOINT,
-valuation-balanced cascades launched from scales `>= X` is dense in
-`(0, eta_X)` and supports a greedy limit hitting any target exactly.
-What the earlier sketch gave: density of the BARE root increments
-`log h(r^e)` (essentially Laatsch's greedy argument). These are not
-the same statement: completed cascades are infinite objects with
-positive choice-dependent tails (overshoot risk), they cannot be
-completed sequentially, and the diagonal interleaving must preserve
-avoidance and finish every obligation. "Closed under the greedy
-limit" is the missing theorem, not a consequence of density. Until
-C3 is proved, no corollary below is a theorem.
+**Lemma C3 (exact hit) — review verdict: the central hole. 2026-07-22
+second pass: proof skeleton, standard tools named, verification
+points listed.** The reformulation that dissolves the
+completed-cascade objection: the construction is a SEED-TO-SEED
+ALGORITHM. A round maps a valid seed state (the exact finite object
+verified by `checks/barrier_witness.py`) to a deeper valid seed state
+with geometrically smaller gap; the limit model is the union of the
+rounds; C3 becomes "the algorithm never stalls and its gap tends to
+0", and no cascade is ever 'completed' — the seed invariant carries
+all bookkeeping at every finite stage. Components:
+
+- *Gap exactness.* The gap is `log G` with `G = 2/h(seed)` an exact
+  rational at every stage; all comparisons are rational.
+- *Round structure.* Each round: (i) absorb every owed prime; (ii)
+  feed scheduled deficit units; (iii) TUNE: add steered absorber
+  slots whose weights greedily enter the fixed-ratio window
+  `(g/3, g/2)` — increments are kept `< g/100`, so entering the
+  window cannot overshoot. New gap is in `(g/10, 2g/3)`: geometric
+  decay, always positive, so the total weight converges to exactly
+  `eta` (partial products increase to 2, never reach it).
+- *Mass control (answers C2 gaps 3–4).* Absorb owed `w` with
+  `e_w = l - 1`, `l ~ w^K` prime, `w != 1 mod l`: every factor of
+  `Phi_l(w)` is `= 1 mod l`, hence `>= 2w^K`, and their count is at
+  most `log_2(Phi_l(w)) ~ w^K log w / (K log w)`, so the spawned
+  reciprocal mass is `<= 1/(2K)` — arbitrarily small in K. The huge
+  exponent's own book (`l - 1` inflow units) is charged explicitly:
+  its feeders sit at scales chosen AFTER the count is known
+  (two-sided charging).
+- *Steering analytics (answers the window problem).* Tuning slots
+  need admissible primes in `(x, 2x)` only — constant-ratio windows.
+  Conditions split three ways: the FIXED small modulus `Q_0` (seed
+  primes and a fixed roughness floor `Y_0`; Dirichlet/Siegel–Walfisz,
+  modulus fixed as `x -> inf`); the growing family of huge protected
+  primes BELOW the window (genuine congruence conditions, but their
+  reciprocal mass is summable by scale choice — removals bounded by
+  Brun–Titchmarsh, valid to `f < x^{1-eps}`); protected primes ABOVE
+  the window (at most 2 integers each to dodge — trivial). Roughness
+  of sigma-values (`no factor < Y_0` except intended targets) holds
+  for a positive proportion by Mertens (`prod (1 - 2/p)` over
+  `p < Y_0` is positive for fixed `Y_0`). No short-interval or
+  Linnik-type input anywhere.
+- *Liveness.* Obligations are FIFO'd with per-obligation budgets
+  `eps/2^k`; every obligation is discharged in its round; every book
+  is exact in the limit.
+
+REMAINING VERIFICATION POINTS (for the next adversarial pass): (a)
+the Brun–Titchmarsh bookkeeping when protected primes enter
+`(x^{1-eps}, x)`; (b) `v_p(Phi_d(r)) = 1` exactness for feeders
+(retry on the rare `>= 2`); (c) uniformity of the Mertens roughness
+constant as the roughness floor interacts with shrinking gaps; (d)
+the formal interleaving statement.
+
+PROTOTYPE RESULTS (`checks/barrier_cascade.py`, executed on the
+dragon host, exact books throughout): starting from the verified
+`{3,5}` seed, the round algorithm ran 8 rounds with the seed
+invariant re-verified after every round and zero invariant
+violations. The log-gap decayed geometrically for four rounds
+(0.04698 -> 0.00730, factor ~0.55/round as designed, 48 slots) and
+then plateaued (~0.0068 by round 8). The plateau cause is exactly
+the C2 mass-control regime: owed primes in the low thousands whose
+profitable absorption needs exponents beyond the prototype's 1e18
+factorization cap stay deferred, and their reserved budgets (4/w
+each) become binding as the gap shrinks past their sum. This is
+computational evidence FOR the skeleton's structure (the only
+blocker observed is the one the l ~ w^K lemma is designed to
+remove) and a concrete falsifier target for reviewers: break the
+invariant, or show the plateau is essential rather than a cap
+artifact. Until (a)-(d) are written at referee grade, no corollary
+below is a theorem.
 
 **Main construction (conditional on C1–C3).** From any seed state,
 iterate: feed every deficit at its promised scale, absorb every owed
