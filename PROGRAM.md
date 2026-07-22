@@ -218,6 +218,14 @@ priority here.
   `checks/pure_row_rigidity.py`.  This does not reopen topology enumeration:
   multiple incoming rows remove the square condition and return to the open
   Nagell--Ljunggren/factor-chain regime.
+- The follow-up smooth-`Phi_3` proposal is stopped at its literature gate.
+  Fixed-support finiteness is valid, but the exact transform is the exceptional
+  `X^2+3` smooth-value problem.  The published complete computation reaches
+  `P(X^2+3)<31` by sixteen case-specific recurrences; the proposed `B=150`
+  instance has 16 admissible odd support primes and no ready certifying
+  implementation.  More importantly, its OPN consequence assumes the row is
+  `B`-smooth, so it is a conditional alphabet rather than a universal
+  obstruction.  See `reports/SMOOTH_PHI3_GATE.md`; no code was written.
 
 See `HISTORY.md` for exact scopes, commands, sources, and lessons.
 
@@ -493,6 +501,18 @@ citations in HISTORY.md.
    all factorizations of m, or exclusion of an infinite structural
    family). Check Berdellima 2025 (Euler-prime paper, not yet read)
    before any fixed-q congruence work.
+4. **Smooth `Phi_3` alphabet — STOPPED at the literature gate.**  The
+   identity `4 Phi_3(p)=(2p+1)^2+3` puts the proposal in the generalized
+   Ramanujan--Nagell problem.  Buchmann--Gyory--Mignotte--Tzanakis 1991
+   already solve the strict bound `P(X^2+3)<31` using sixteen separate
+   norm-minus-three recurrences.  Najman's scalable Pell/Lucas method
+   explicitly excludes `+3`; the general von Kanel--Matschke algorithm
+   needs `3^|S|` Mordell--Weil bases, with `|S|=16` at `B=150`.  No current
+   public artifact turns this into the claimed short certified run.  Even a
+   complete `L(150)` would apply only after assuming a squared component has
+   a 150-smooth sigma row.  Reopen only with both an exact certificate plan
+   for `+3` and an OPN lemma forcing such bounded smoothness.  Full audit:
+   `reports/SMOOTH_PHI3_GATE.md`.
 
 Baseline confirmed by the review (matching HISTORY.md's stance): the
 frozen peer-reviewed bounds remain `N > 10^1500`, `Omega >= 101`,
@@ -510,7 +530,7 @@ the falsifier back end. No further omega runs without a novel row.
 3. F2/F4/F6/F8 stay at their cheapest-falsifier stage; do not deepen
    them before F3 reports.
 
-**Portfolio status after the F5 review:** no computational direction is
+**Portfolio status after the F5 and smooth-`Phi_3` reviews:** no computational direction is
 currently open. The next session is a representation-proposal and
 literature-audit session. A proposal earns code only by stating an exact
 transfer from every OPN in a nonempty class and a structural invariant not
@@ -595,7 +615,12 @@ has every row pure. See reports/PURE_ROW_RIGIDITY.md and
 checks/pure_row_rigidity.py. The result is a checked classical corollary with
 no novelty claim and does not justify a larger pure-row census. The other
 reusable residue is the sink-SCC lemma (an OPN sigma graph is strongly
-connected). Reopen F5 only for a quantitative cut/expansion invariant that
+connected). A proposed complete list of 150-smooth Phi_3(p) values was
+stopped at the literature gate: the problem is the exceptional X^2+3
+smooth-value equation, the published exact bound is <31, no ready
+certificate machinery supports 150, and the OPN transfer merely assumes a
+150-smooth row. See reports/SMOOTH_PHI3_GATE.md. Reopen F5 only for a
+quantitative cut/expansion invariant that
 transfers to every actual OPN, survives arbitrary external inflow, and beats
 factor-chain and Chen--Chen index machinery; hand-falsify it before code.
 The barrier is PARKED with its resume list in reports/EXTENSION_LEMMA.md;

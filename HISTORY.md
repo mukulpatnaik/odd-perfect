@@ -1031,6 +1031,49 @@ python3 checks/pure_row_rigidity.py --selftest
 python3 checks/pure_row_rigidity.py --scan-limit 1000000000000
 ```
 
+### Round 7 smooth-`Phi_3` proposal: stopped at the gate (2026-07-22)
+
+The next adversarial proposal was to compute the complete set of primes `p`
+for which `Phi_3(p)=p^2+p+1` is 150-smooth, then use that list as an alphabet
+for exponent-two OPN components.  Its elementary arithmetic is correct:
+
+```text
+4 Phi_3(p) = (2p+1)^2 + 3,
+```
+
+every divisor `q != 3` is one modulo three, and the 3-adic valuation is at
+most one.  Fixed-support finiteness follows from generalized
+Ramanujan--Nagell/S-unit theory.
+
+The primary-source gate changed the feasibility verdict.  Buchmann, Gyory,
+Mignotte, and Tzanakis (1991), Section 1, already treat the exact `+3` form at
+the strict bound below 31.  They reduce the four admissible odd primes
+`3,7,13,19` to sixteen norm-minus-three recurrences and handle them
+case-by-case.  Najman (2010) explicitly records the resulting complete
+solution of `P(X^2+3)<31` and explains that the scalable Pell/Lucas/Lehmer
+method used for `X^2+k` at larger bounds works only for
+`k in {+/-1,+/-2,+/-4}`.  Thus `+3` is not the routine Stormer analogue
+asserted in the proposal.
+
+General exact algorithms exist but do not make the proposed run immediate.
+Von Kanel--Matschke Algorithm 6.2 requires `3^|S|` Mordell--Weil bases for
+`x^2+b=cy` with `y` an S-unit.  At `B=150` there are 16 admissible odd
+support primes.  Exploiting `v_3(y)<=1` still leaves two fifteen-prime runs,
+or `2*3^15=28,697,814` bases before the final filters.  Their published
+database covers substantially smaller generalized Ramanujan--Nagell sets.
+A newer public number-field S-unit repository remains in progress, has no
+released solver, and warns that its existing tables may be incomplete because
+of an upstream S-unit-group bug.  A finite factor scan would therefore find
+examples without proving completeness.
+
+The proposal also fails the program's transfer standard: an OPN receives a
+restriction only after one assumes that an exponent-two component has a
+`B`-smooth sigma row.  No theorem found in the gate forces such a row.  The
+work is legitimate adjacent Diophantine mathematics, but a complete
+`L(150)` would presently be a conditional alphabet, not an OPN obstruction.
+No code or numerical search was opened.  The full audit and reopen conditions
+are in `reports/SMOOTH_PHI3_GATE.md`.
+
 - Raw quotient scanning: complete to a large bound but structurally sterile.
 - One- and two-slot repair around Descartes: negative in the tested ranges and
   increasingly remote from actual OPN constraints.
