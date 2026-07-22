@@ -1074,6 +1074,52 @@ work is legitimate adjacent Diophantine mathematics, but a complete
 No code or numerical search was opened.  The full audit and reopen conditions
 are in `reports/SMOOTH_PHI3_GATE.md`.
 
+### Round 7 excess-ledger proposal: stopped at the gate (2026-07-22)
+
+The next proposal attached a global count to the weighted odd sigma graph.
+If `E` is its number of distinct directed edges and edge weights are exact
+sigma valuations, column balance gives the correct identity
+
+```text
+Omega(N) - E
+  = sum_edges (weight-1)
+  = sum_targets (exponent-indegree).
+```
+
+Since the graph is loopless, `E<=omega(N)(omega(N)-1)`.  Combining the frozen
+bound `Omega(N)>=101` with hypothetical `omega(N)=10` therefore forces at
+least 11 excess units.  The arithmetic refinement was corrected during the
+audit: for `d=ord_q(p)>1` and `n=e_p+1`,
+
+```text
+v_q(sigma(p^e_p))-1
+  = (v_q(p^d-1)-1) + v_q(n/d),
+```
+
+with `v_q(n)-1` when `d=1`.  Hence one edge can carry several units split
+between a base-Wieferich term and exponent divisibility.  The proposal's
+unique-supplier dichotomy is a valid local corollary of the same formula.
+
+The primary-source gate found direct methodological absorption.  Nielsen
+2007, Lemma 2 gives the valuation formula; Proposition 7 counts residual
+copies of a target prime against supplier capacity; and Lemma 9/Proposition
+10 isolate the Fermat-quotient square-divisibility branch.  Nielsen 2015 uses
+the same high valuations and explicit Wieferich-pair searches in the proof
+of `omega>=10`.  Hare 2005/06 already has factor-chain contradictions named
+"excess of a given prime" and "excess of number of primes."  Ochem--Rao 2012
+tracks exact multiplicity in the computation proving `Omega>=101`, and
+Ochem--Rao 2014 obtains stronger coupled `Omega`--`omega` inequalities by
+counting exponent classes and forced sigma feeds.
+
+The notation `Omega-E` was not found verbatim, but its only new consequence
+allows all 11 units to concentrate on a few small targets and forces neither
+distinct rare pairs nor large components.  It therefore does not beat the
+published machinery and is not the novel row required to reopen the omega
+engine.  No validator or search was written.  Reopen only with a universal
+anti-concentration or support-cost theorem per excess unit.  Full sources,
+the exact identity, the corrected valuation split, and the motif check are in
+`reports/EXCESS_LEDGER_GATE.md`.
+
 - Raw quotient scanning: complete to a large bound but structurally sterile.
 - One- and two-slot repair around Descartes: negative in the tested ranges and
   increasingly remote from actual OPN constraints.

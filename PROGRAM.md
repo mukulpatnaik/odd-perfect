@@ -226,6 +226,13 @@ priority here.
   implementation.  More importantly, its OPN consequence assumes the row is
   `B`-smooth, so it is a conditional alphabet rather than a universal
   obstruction.  See `reports/SMOOTH_PHI3_GATE.md`; no code was written.
+- The proposed global excess ledger is also stopped at its literature gate.
+  The exact identity `Omega-E=sum(w-1)` is valid and gives 11 multiplicity
+  units in the hypothetical `omega=10` case, but it has no anti-concentration
+  content.  Nielsen 2007/2015 already use the same order/valuation and
+  Wieferich split; Hare and Ochem--Rao already turn feed multiplicities into
+  stronger global `Omega` budgets.  See `reports/EXCESS_LEDGER_GATE.md`; no
+  checker or search was opened.
 
 See `HISTORY.md` for exact scopes, commands, sources, and lessons.
 
@@ -513,6 +520,18 @@ citations in HISTORY.md.
    a 150-smooth sigma row.  Reopen only with both an exact certificate plan
    for `+3` and an OPN lemma forcing such bounded smoothness.  Full audit:
    `reports/SMOOTH_PHI3_GATE.md`.
+5. **Global excess ledger — STOPPED at the literature gate.**  Exact odd
+   column balance gives
+   `Omega(N)-E=sum_(p->q)(v_q(sigma(p^e_p))-1)`, hence at least 11 units for
+   a hypothetical OPN with `omega=10`.  These are multiplicity units, not
+   distinct exceptional edges, and can concentrate on small targets.  The
+   standard valuation formula splits them into base-Wieferich and exponent
+   divisibility terms.  Nielsen 2007/2015 already uses both the split and
+   residual target-prime capacity in factor chains; Hare 2005/06 and
+   Ochem--Rao 2012/2014 already perform stronger global exponent/feed counts.
+   The unique-supplier corollary is correct but local and classical.  Reopen
+   only with an anti-concentration or per-unit support-cost theorem that beats
+   those published counts.  Full audit: `reports/EXCESS_LEDGER_GATE.md`.
 
 Baseline confirmed by the review (matching HISTORY.md's stance): the
 frozen peer-reviewed bounds remain `N > 10^1500`, `Omega >= 101`,
@@ -530,8 +549,8 @@ the falsifier back end. No further omega runs without a novel row.
 3. F2/F4/F6/F8 stay at their cheapest-falsifier stage; do not deepen
    them before F3 reports.
 
-**Portfolio status after the F5 and smooth-`Phi_3` reviews:** no computational direction is
-currently open. The next session is a representation-proposal and
+**Portfolio status after the F5, smooth-`Phi_3`, and excess-ledger reviews:**
+no computational direction is currently open. The next session is a representation-proposal and
 literature-audit session. A proposal earns code only by stating an exact
 transfer from every OPN in a nonempty class and a structural invariant not
 already absorbed by factor chains, cross-block index results, or the stopped
@@ -623,6 +642,12 @@ certificate machinery supports 150, and the OPN transfer merely assumes a
 quantitative cut/expansion invariant that
 transfers to every actual OPN, survives arbitrary external inflow, and beats
 factor-chain and Chen--Chen index machinery; hand-falsify it before code.
+The proposed `Omega-E` excess ledger is correct bookkeeping but is stopped:
+its 11 units at hypothetical omega 10 need not be distinct and have no
+anti-concentration bound, while Nielsen, Hare, and Ochem--Rao already use the
+underlying valuation/feed-capacity mechanism. See
+reports/EXCESS_LEDGER_GATE.md. Do not add a ledger validator unless a theorem
+forces distinct support or another cost per excess unit beyond those methods.
 The barrier is PARKED with its resume list in reports/EXTENSION_LEMMA.md;
 the omega ladder is stopped; spoofs/local moves are frozen. The next session
 is representation proposal and literature review, not computation. Run any
