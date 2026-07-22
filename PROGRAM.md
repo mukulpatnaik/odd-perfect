@@ -475,15 +475,16 @@ At the end:
 Continue the odd-perfect-number project in
 /Users/mukul/code/math/odd-perfect. Read AGENTS.md, README.md, and PROGRAM.md;
 consult HISTORY.md only where relevant. Run the candidate-checker self-tests
-before relying on it. The live direction is a representation tournament, not
-larger consecutive scans and not premature commitment to factor-chain motifs.
-Formulate one precise OPN bottleneck through several independent mechanisms;
-give each an exact transfer, cheap falsifier, and stopping rule; use small
-computation to expose patterns; and compress survivors into independently
-auditable mathematics. Require positivity, primality, coprimality, cyclotomic
-order, and valuation closure to enter early. Keep the spoof/local-move program
-frozen unless a precise transfer from actual odd perfect numbers is supplied.
-Pair finite objects and computational exclusions with checkers, perform
-statement and literature audits, digest any survivor conceptually, use primary
-sources, and update PROGRAM.md/HISTORY.md with durable changes.
+before relying on it. Round 7 state: the omega ladder is stopped; the live
+work is (1) the certificate barrier (reports/BARRIER_L.md — limit models,
+seed states, the C3 seed-to-seed skeleton; write C2/C3 at referee grade
+against the four named verification points, formalize L's Q rows, then
+adversarial re-review), and (2) the starved construction side (F5 sigma-
+closure template enumeration at cycle length 3-4, positioned after DHP 1975
+and Yamada 2020). Timebox the barrier: it is meta-mathematics with standalone
+value, not OPN progress; do not let it displace the construction direction.
+Honor the literature-first gate before any new direction. Run heavy compute
+on the dragon host via uv, not the laptop. Pair finite objects with exact
+checkers, keep the spoof/local-move program frozen absent a transfer theorem,
+use primary sources, and update PROGRAM.md/HISTORY.md with durable changes.
 ```
