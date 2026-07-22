@@ -745,6 +745,87 @@ scope lemmas that redirected the program away from certificate
 ladders. The live direction moves to F5 sigma-closure templates per
 the standing timebox.
 
+## Round 7 F5: three- and four-slot topology classification (2026-07-22)
+
+The first F5 topology layer is complete. The scope is a **closed full
+support** of three or four prime-power slots, not a short cycle embedded in
+a larger support. Slot 0 is Euler. An edge `i -> j` carries the positive
+integer valuation
+
+```text
+w_ij = v_{p_j}(sigma(p_i^a_i)),
+```
+
+and exact balance is imposed before primes are chosen:
+`a_j = sum_i w_ij`; `a_0 = 1 mod 4`, every other `a_j` is positive even,
+and the entire 2-adic row is one unit emitted by slot 0. Self-edges are
+forbidden. Diophantine realization remains the separate system
+`sigma(p_i^a_i) = 2^[i=0] product_j p_j^w_ij`.
+
+An elementary sink-SCC argument supplies a topology condition that was
+missing from the initial plan. If `C` is a sink SCC, exact balance gives
+
+```text
+sigma(M_C)/M_C = 2^epsilon / product_{j in C} p_j^r_j,
+```
+
+where `r_j` is external inflow. Since the ratio is greater than one, `C`
+must contain the Euler slot and have zero external inflow. Any remaining
+condensation DAG would have a non-Euler sink, a contradiction. Thus every
+realized closed support is strongly connected.
+
+Dandapat--Hunsucker--Pomerance Theorem 2 counts non-Euler components
+incident to an edge inside the non-Euler induced graph. Its lower bound
+`nu+1-floor(log_2(nu+1))` is 2 for both sizes here. Among rooted strongly
+connected graphs, it removes exactly one graph: the bidirected star centered
+at Euler. Conversely, every remaining support admits balanced topology
+weights, completely parameterized target-column by target-column as positive
+compositions of `4u+1` at Euler and positive even integers elsewhere.
+
+Exact enumeration of all 64 and 4096 labelled loopless digraphs, quotienting
+by permutations fixing Euler and checking orbit sums, gives:
+
+```text
+slots   labelled strong   after DHP   rooted strong   rooted after DHP
+3       18                17          10              9
+4       1606              1605        287             286
+```
+
+There are 2 edge-minimal three-slot kernels (the directed 3-cycle and a
+bidirected path centered at a non-Euler vertex) and 11 edge-minimal
+four-slot kernels (edge counts 4:1, 5:7, 6:3). The unique all-pure topology
+at each size is the directed cycle. Its realization is a simultaneous chain
+of Nagell--Ljunggren-type equations, not an even-perfect-style family already
+reduced to primality. Bennett--Levin gives `Omega(a+1) <= 3` only for a pure
+row whose target exponent is greater than one; it does not classify the
+edges. No realization, OPN, or new universal OPN restriction is claimed.
+
+Literature positioning was rechecked in the primary sources before code:
+DHP 1975 Theorems 1--2 ([PDF](https://msp.org/pjm/1975/57-2/pjm-v57-n2-p07-p.pdf));
+Yamada 2020, especially Theorem 1.4 and Corollary 1.5
+([PDF](https://www.numdam.org/item/10.5802/jtnb.1121.pdf)); and
+Bennett--Levin 2015 Theorem 1
+([PDF](https://personal.math.ubc.ca/~bennett/BeLe-Mona-2015.pdf)). Dittmer
+and the BYU spoof paper enumerate by factorization rather than directed
+valuation topology. Full positioning and proofs are in
+`reports/F5_TEMPLATES.md`.
+
+Artifacts and commands:
+
+```bash
+python3 checks/verify_candidate.py --selftest
+python3 checks/f5_topology_enum.py --selftest
+python3 checks/f5_topology_enum.py --enumerate \
+  --output results/f5_topologies_3_4.json
+python3 checks/f3_support_closure.py --selftest
+```
+
+The census SHA-256 (over canonical compact JSON before the digest field) is
+`c25f9672b83d1ae1c3dd3fd484d1734a0c0473db947fcfa24fbbeb98a0524454`.
+This enumeration is only 4160 graph masks and was run locally; no heavy
+compute was performed on the Mac. The next step is not a larger box: apply
+cyclotomic/order constraints to the 13 edge-minimal kernels, pure rows first.
+
 ## Failed or deprioritized directions
 
 - Raw quotient scanning: complete to a large bound but structurally sterile.

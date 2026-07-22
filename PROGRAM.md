@@ -201,6 +201,11 @@ priority here.
   `checks/tournament_lab.py`, and a first verified structural pattern
   which turned out to be Pomerance's lemma (rediscovered independently,
   then attributed after adversarial review — see below).
+- F5 now has a complete topology layer for closed 3--4 prime-power
+  supports: `reports/F5_TEMPLATES.md`, checked by
+  `checks/f5_topology_enum.py`. There are 9 and 286 rooted admissible
+  supports respectively, with 2 and 11 edge-minimal kernels; realization
+  remains a separate Diophantine problem.
 
 See `HISTORY.md` for exact scopes, commands, sources, and lessons.
 
@@ -400,9 +405,35 @@ citations in HISTORY.md.
    niche: enumerate directed closure topologies of length 3–4 with
    Euler parity and exact valuation balance imposed at the topology
    level, separating topology classification from Diophantine
-   realization. Nobody has done that; DHP Thm 2 suggests the
-   topologies are forced to be dense, which is a usable structural
-   prior. The complete-support engine is the falsifier.
+   realization. No such topology-first classification was found in the
+   targeted review; DHP Thm 2 is the applicable density input. The
+   complete-support engine is the falsifier.
+
+   **First topology layer LANDED 2026-07-22.** A sink-SCC argument forces
+   every realized closed support digraph to be strongly connected. For
+   3 or 4 slots, DHP Theorem 2 then excludes exactly one rooted strong
+   support: the bidirected star centered at the Euler slot. Conversely
+   every other rooted strong support has a complete semilinear family of
+   positive valuation weights: target-column sums are `1 mod 4` at the
+   Euler slot and positive even elsewhere. Exact enumeration modulo
+   non-Euler relabeling gives 9 three-slot and 286 four-slot supports;
+   orbit sums reproduce 17 and 1605 labelled supports. There are 2 and
+   11 edge-minimal kernels. This is an abstract-ledger classification,
+   not an OPN restriction or a realization theorem. The unique all-pure
+   support at each size is the directed cycle, whose rows are simultaneous
+   Nagell--Ljunggren-type equations; Bennett--Levin applies only when the
+   target exponent exceeds one and does not solve them. Full statement,
+   proof, literature position, and reproduction are in
+   `reports/F5_TEMPLATES.md`; the exact checker/census are
+   `checks/f5_topology_enum.py` and
+   `results/f5_topologies_3_4.json`.
+
+   **Next:** work only on the 13 edge-minimal kernels. Apply
+   cyclotomic/order constraints to pure rows first; seek either a
+   parameter-uniform kernel exclusion or a reduction to finitely many
+   explicit prime-value conditions. Do not enlarge a prime box. Every
+   concrete assignment goes immediately through the complete-support
+   and candidate checkers.
 3. **Alpha = 1 — DEMOTED. Verdict: the planned first step is already
    in print.** Dris 2017 (verified in the primary PDF): `k = 1` iff
    `sigma(n^2)/q | n^2` iff `D(n^2) | n^2`, with the identity
@@ -427,8 +458,7 @@ the falsifier back end. No further omega runs without a novel row.
 2. **F7 is parked** until a nontrivial canonical 2-to-1 structure
    compatible with the big cell is proposed (Singer's cyclic action is
    the only adjacent lead and does not suffice). The construction slot
-   passes to F5, whose next test is an explicit field/S pair making a
-   three-slot closed configuration (ignoring primality).
+   passes to F5, whose topology layer and next test are recorded above.
 3. F2/F4/F6/F8 stay at their cheapest-falsifier stage; do not deepen
    them before F3 reports.
 
@@ -497,15 +527,15 @@ Continue the odd-perfect-number project in
 /Users/mukul/code/math/odd-perfect. Read AGENTS.md, README.md, and PROGRAM.md;
 consult HISTORY.md only where relevant. Run the candidate-checker self-tests
 before relying on it. Round 7 state: the omega ladder is stopped; the live
-work is (1) the certificate barrier (reports/BARRIER_L.md — limit models,
-seed states, the C3 seed-to-seed skeleton; write C2/C3 at referee grade
-against the four named verification points, formalize L's Q rows, then
-adversarial re-review), and (2) the starved construction side (F5 sigma-
-closure template enumeration at cycle length 3-4, positioned after DHP 1975
-and Yamada 2020). Timebox the barrier: it is meta-mathematics with standalone
-value, not OPN progress; do not let it displace the construction direction.
-Honor the literature-first gate before any new direction. Run heavy compute
-on the dragon host via uv, not the laptop. Pair finite objects with exact
-checkers, keep the spoof/local-move program frozen absent a transfer theorem,
-use primary sources, and update PROGRAM.md/HISTORY.md with durable changes.
+direction is F5 sigma-closure templates. The complete 3--4-slot topology
+layer is in reports/F5_TEMPLATES.md and checks/f5_topology_enum.py: 9 and 286
+rooted admissible supports, compressed to 2 and 11 edge-minimal kernels. Work
+only on those 13 kernels next, applying cyclotomic/order constraints to pure
+rows before any prime search; seek a parameter-uniform exclusion or finitely
+many stated primality conditions. The barrier is PARKED with its resume list
+in reports/EXTENSION_LEMMA.md; do not resume it. The omega ladder is stopped,
+and spoofs/local moves remain frozen absent a transfer theorem. Honor the
+literature-first gate beyond this scope. Run heavy compute on dragon via uv,
+not the laptop. Pair finite objects with exact checkers, use primary sources,
+and update PROGRAM.md/HISTORY.md with durable changes.
 ```
