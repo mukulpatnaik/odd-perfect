@@ -452,6 +452,67 @@ python3 checks/f3_support_closure.py --sweep --pmax 31 --kmax 5
 python3 checks/f3_support_closure.py --support 3,5,13
 ```
 
+## Round 7 literature review for the pivot portfolio (2026-07-22)
+
+Executed the literature-first gate for the three post-reset directions
+via an external Codex review, with two load-bearing claims verified
+directly in primary PDFs by this repository. Verdicts:
+
+- **Barrier theorem: genuinely open as a formal theorem.** Nearest
+  printed work: Voight Prop. 3.1 (residual Fermat-prime demand pushed
+  into `v_q` of the special prime, used for a size lower bound, with
+  Pomerance ancestry); BYU spoof paper Sec. 7 (theorems not using
+  primality/positivity/coprimality apply to spoofs — a coarser
+  semantic barrier); Nielsen 2015 Sec. 4 and Ochem–Rao's "roadblocks"
+  (engineering limits, not impossibility theorems). No published
+  formal certificate language with a characterization, and no phantom-
+  model immunity construction, was found. Caveat recorded: absence
+  claims rest on targeted search, not proof.
+- **Sigma-closure templates: open niche after mandatory positioning.**
+  Dandapat–Hunsucker–Pomerance 1975 (verified in the primary PDF)
+  classify the 2-node closure (property S: `sigma(n) = p^a`,
+  `sigma(p^a) = tn`): only 672 and even perfects; the question was
+  Suryanarayana's, asking whether an OPN must satisfy
+  `sigma(k^2) = p^a, sigma(p^a) = 2k^2` — answered no. Our source
+  read also found their Theorem 2, missed by the review: for an OPN
+  with `nu` non-Euler components, at least `nu + 1 - log2(nu + 1)`
+  interact with another component — a 1975 closure-topology density
+  theorem directly relevant to template enumeration. Yamada 2020
+  (2-cycles, effective finiteness), Bennett–Levin 2015
+  (`sigma(p^a) = q^b` is Nagell–Ljunggren-type, only `Omega(a+1) <= 3`
+  known — edges are NOT classified), Dittmer 2014 and BYU 2022 (spoof
+  enumeration by factorization, not topology). Open: directed closure-
+  topology enumeration at length 3–4 with OPN parity/valuation imposed
+  at topology level.
+- **Alpha = 1 (Descartes–Frenicle–Sorli): planned first step already
+  in print; direction demoted.** Dris 2017 (verified in the primary
+  PDF): Lemmas 1.1/1.3 give `k=1` iff `sigma(n^2)/q | n^2` iff
+  `D(n^2) | n^2`; Lemma 2.1 gives
+  `gcd(n^2, sigma(n^2)) = D(n^2)/sigma(q^{k-1}) = sigma(N/q^k)/q^k`,
+  from which the `q = sigma(m^2)/D(m^2)` identity is immediate.
+  Chen–Chen 2012/2014 exclude many index shapes
+  (`p, p^2, p^3, p^4, p1p2, p1^2p2`, and `p^{2u}` with composite
+  `sigma(p^{2u})`); Starni 2018: `m^2 > q^gamma/2`,
+  `gamma = max(omega(N)-1, alpha)`; Dris–San Diego 2020: mod 4/8
+  tables; Hirakawa 2023: further Diophantine exclusions. Reopen only
+  with a mechanism not reducible to index-shape exclusions. A 2025
+  Euler-prime paper (Berdellima, DOI 10.4171/EM/566) must be read
+  before fixed-q work.
+- **Baseline refresh: our stance confirmed.** Frozen peer-reviewed:
+  `10^1500`, `Omega >= 101`, `omega >= 10`, component `> 10^62`,
+  largest prime `> 10^8`. The `10^2200`/`115` figures remain author-
+  reported without a frozen artifact. Post-2015: Clayton–Hansen
+  (arXiv:2303.11974) and Zelinsky (arXiv:1810.13063) improve
+  Omega-omega linear relations only. Pomerance's anti-OPN heuristic is
+  a private-communication heuristic, not a citable theorem. The
+  certificate preprint arXiv:2607.04365 (audited by this repo) is not
+  peer-reviewed and does not move the global baselines.
+
+Full source list with links is in the review transcript; the papers to
+read before writing barrier/template code are Pomerance 1974, Voight,
+Nielsen 2007/2015, Ochem–Rao 2012/2014, Fletcher–Nielsen–Ochem, BYU
+2022, DHP 1975, Yamada 2020, Bennett–Levin 2015, Dittmer 2014.
+
 ## Failed or deprioritized directions
 
 - Raw quotient scanning: complete to a large bound but structurally sterile.

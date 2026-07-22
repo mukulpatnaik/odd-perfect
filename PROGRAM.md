@@ -310,40 +310,63 @@ factor-chain third rung is parked, not deleted; it becomes relevant
 again only if a novel row type appears that the literature machinery
 lacks.
 
-### Next actions (novel-direction portfolio)
+### Next actions (portfolio after the 2026-07-22 literature review)
 
-1. **Barrier theorem (obstruction meta-mathematics, ours).** Formalize
-   the row language L: hypotheses are support-membership constraints;
-   rows are exact valuation rows, Pomerance rows, and worst-case
-   abundance floor/cap comparisons. Conjecture, generalizing the two
-   escape lemmas: an L-certificate closes a divisibility-only class iff
-   pure minimal-abundance excess closes it. Proof strategy: construct a
-   "phantom model" (external Euler prime -> infinity absorbing all
-   Fermat-prime demand, arbitrarily large feeders elsewhere) satisfying
-   every row in worst-case semantics on every branch. Deliverable: a
-   precise statement, a proof or a counterexample-certificate, and a
-   checker for the phantom-model construction. Either outcome is
-   informative; a proof would be the program's first genuinely new
-   theorem, telling the field what this row language cannot do.
-2. **Descartes–Sorli class alpha = 1 (named open structural class).**
-   `N = q m^2`, Euler exponent one, `q = sigma(m^2)/(2m^2 - sigma(m^2))`.
-   The old exp1 census was this class's numerical shadow; attack it
-   structurally instead: apply valuation and Pomerance rows to the
-   defining identity (the class fixes multiplicative structure, so the
-   barrier does not apply). First step: derive what the v_q and Fermat
-   rows say about `m` when `q` is forced prime; look for a congruence
-   or valuation obstruction on `m` that the literature (Dris et al.)
-   has not recorded. Literature audit is mandatory before any claim.
-3. **F5 construction: sigma-closure templates, symbolically.** The even
-   perfect is a 2-cycle template (`sigma(2^{k-1}) = M`,
-   `sigma(M) = 2^k`) with one residual primality condition; Descartes is
-   a failed instance of the one-slot template. Enumerate small closure
-   templates (cycle length <= 4, parametric slots allowed) and solve
-   their identity constraints symbolically; every surviving template
-   yields explicit finitely-many-primality-conditions targets. The
-   complete-support engine is the instant falsifier. Stopping rule: if
-   no template with a parametric slot survives the identity constraints
-   in two sessions, record why and park.
+An external literature review (Codex) with primary-source spot
+verification was completed; verdicts and SOTA edges below. Full
+citations in HISTORY.md.
+
+1. **Barrier theorem — PRIORITY. Verdict: genuinely open as a formal
+   theorem.** The local absorption arithmetic is classical (Voight
+   Prop. 3.1 uses residual Fermat demand in `v_q(w+1)` to LOWER-BOUND
+   the special prime; Pomerance ancestry), and the spoof literature
+   (BYU, Sec. 7) gives a coarser semantic barrier (theorems ignoring
+   primality/positivity/coprimality apply to spoofs). But no published
+   result defines a certificate language L (support membership +
+   valuation rows + Pomerance rows + abundance inequalities) and
+   characterizes what L-certificates can close; and no published
+   construction shows divisibility-only hypotheses admit phantom
+   models. Nielsen's and Ochem–Rao's stated obstacles are engineering
+   barriers, not impossibility theorems. Deliverable unchanged:
+   precise L, the phantom-model construction, proof or instructive
+   failure. Position explicitly after Voight 3.1 and BYU Sec. 7.
+2. **F5 templates — Verdict: open niche, with mandatory positioning.**
+   The 2-node case is CLASSICAL: Dandapat–Hunsucker–Pomerance 1975
+   (verified in the primary PDF) classify property S
+   (`sigma(n) = p^a`, `sigma(p^a) = t n`): only 672 and the even
+   perfects; no OPN has two-block closure. Their Theorem 2 (missed by
+   the initial review, found in our source read) is furthermore a
+   closure-topology DENSITY theorem: writing an OPN with `nu`
+   non-Euler components, at least `nu + 1 - log2(nu+1)` of them have
+   sigma interacting with another component. Yamada 2020 handles
+   general 2-cycles `sigma(N) = aM, sigma(M) = bN` with effective
+   finiteness under support bounds. Edge equations `sigma(p^a) = q^b`
+   are Nagell–Ljunggren-type and NOT fully classified (Bennett–Levin:
+   `Omega(a+1) <= 3`) — templates cannot assume solved edges. The open
+   niche: enumerate directed closure topologies of length 3–4 with
+   Euler parity and exact valuation balance imposed at the topology
+   level, separating topology classification from Diophantine
+   realization. Nobody has done that; DHP Thm 2 suggests the
+   topologies are forced to be dense, which is a usable structural
+   prior. The complete-support engine is the falsifier.
+3. **Alpha = 1 — DEMOTED. Verdict: the planned first step is already
+   in print.** Dris 2017 (verified in the primary PDF): `k = 1` iff
+   `sigma(n^2)/q | n^2` iff `D(n^2) | n^2`, with the identity
+   `sigma(n^2)/q^k = D(n^2)/sigma(q^{k-1})` — our defining identity is
+   his Lemma 2.1 specialization. Index-shape exclusions are Chen–Chen
+   2012/2014; congruence tables Dris–San Diego 2020; `m^2 > q^gamma/2`
+   Starni 2018. Reopen only with a mechanism not reducible to
+   index-shape exclusions (a uniform valuation incompatibility over
+   all factorizations of m, or exclusion of an infinite structural
+   family). Check Berdellima 2025 (Euler-prime paper, not yet read)
+   before any fixed-q congruence work.
+
+Baseline confirmed by the review (matching HISTORY.md's stance): the
+frozen peer-reviewed bounds remain `N > 10^1500`, `Omega >= 101`,
+`omega >= 10`, component `> 10^62`; the `10^2200`/`115` figures are
+author-reported computations without a frozen proof artifact, and
+Pomerance's anti-OPN heuristic is a private-communication heuristic,
+not citable as a theorem.
 
 The omega engine and its artifacts remain as regression tests and as
 the falsifier back end. No further omega runs without a novel row.
