@@ -243,6 +243,17 @@ priority here.
   finiteness.  The exact motif saturates the order-3 capacity at 19 and shows
   how external rows cancel the squareclass defect.  No code was opened.  See
   `reports/REPRESENTATION_R8.md`.
+- Round 9 landed a new universal maximal-prime restriction.  If two sigma
+  suppliers into the largest OPN prime `R` are inverse modulo `R`, at most one
+  edge can have valuation greater than one.  More precisely, a complete
+  reciprocal pair in order stratum `d` contributes at most `d`, improving the
+  independent-row allowance `2(d-1)`.  The proof also removes every
+  exponent-multiplier contribution into `R`, including from an Euler source.
+  This is an elementary but genuinely multi-row `R^2` coupling which survives
+  arbitrary external inflow.  A terminology-aware primary-source gate found
+  the classical ingredients but not the OPN corollary; novelty is plausible,
+  not established.  See `reports/MAXIMAL_PRIME_RECIPROCITY.md` and the exact
+  controls in `checks/maximal_prime_reciprocity.py`.
 
 See `HISTORY.md` for exact scopes, commands, sources, and lessons.
 
@@ -559,18 +570,18 @@ the falsifier back end. No further omega runs without a novel row.
 3. F2/F4/F6/F8 stay at their cheapest-falsifier stage; do not deepen
    them before F3 reports.
 
-**Portfolio status after the round-8 representation gates:** no computational
-direction is currently open.  A further proposal earns code only by stating an exact
-transfer from every OPN in a nonempty class and a structural invariant not
-already absorbed by factor chains, cross-block index results, or the stopped
-certificate machinery.  The pure-row rigidity theorem is landed and stopped:
-do not turn it into a census unless a capacity bound for multiply supplied
-targets is found.  Do not reopen the sparse-polynomial direction for a
-fixed-matrix solver or a mixed-volume census; it needs a uniform obstruction
-for an infinite OPN-induced family.  A genuinely new round should look beyond
-row-counting and graph topology -- for example, for a common-field reciprocity
-or ramification constraint coupling several cyclotomic rows -- and must pass a
-primary-source gate before formal development.
+**Portfolio status after round 9:** maximal-prime reciprocal rigidity is
+landed; broad computation is not open.  A factor-chain integration is justified
+only when a live branch forces an actual reciprocal supplier pair, occupies
+more than half an exact-order stratum, or supplies another theorem forcing
+high-weight rows into reciprocal boxes.  Do not run a generic Wieferich census.
+The lemma is the first unconditional anti-concentration statement obtained by
+this program, but suppliers can still evade it by spreading across order
+strata, so it does not yet improve a published numerical OPN bound.  The
+pure-row theorem and sparse-polynomial direction retain their prior stopped
+dispositions.  The next mathematical target is a forcing lemma that makes the
+new pair capacity activate, or a stronger common-field reciprocity/ramification
+constraint; either must pass the same primary-source gate.
 
 ### Success criteria
 
@@ -671,9 +682,18 @@ largest-prime root-capacity lemma is weaker than Nielsen's supplier machinery
 global but its fixed-matrix finiteness target is subsumed by classical
 fixed-omega finiteness. See reports/REPRESENTATION_R8.md. Do not build a
 fixed-matrix solver or mixed-volume census. No computational direction is
-open. A new proposal must produce a uniform obstruction for an infinite
-OPN-induced family and pass the literature gate; a common-field reciprocity
-or ramification mechanism is one untested speculative shape. Run any future
-heavy compute on dragon via uv, pair finite objects with exact checkers, use
-primary sources, and update PROGRAM.md/HISTORY.md.
+open. Round 9 nevertheless landed a universal maximal-prime theorem: two
+suppliers into the largest prime R which are inverse modulo R cannot both
+have edge weight >1; a reciprocal order-d pair contributes at most d rather
+than 2(d-1). The proof removes multiplier valuation at R for Euler and
+non-Euler sources. See reports/MAXIMAL_PRIME_RECIPROCITY.md and
+checks/maximal_prime_reciprocity.py. The Fermat-quotient identity is classical;
+the OPN capacity corollary was not found in the targeted primary-source gate,
+so call it plausibly new, not established novelty. Do not run a generic
+Wieferich census. Reopen computation only if a live factor-chain branch forces
+a reciprocal pair or fills more than half an order stratum. The next theorem
+target is a forcing mechanism that activates this capacity, or a stronger
+common-field reciprocity/ramification constraint. Run any future heavy compute
+on dragon via uv, pair finite objects with exact checkers, use primary sources,
+and update PROGRAM.md/HISTORY.md.
 ```

@@ -1167,6 +1167,64 @@ Exact local control (not a search): the three motif rows have valuation totals
 No checker needed extension because no candidate object or new candidate
 failure mode entered the verification pipeline.
 
+### Round 9: maximal-prime reciprocal-supplier rigidity (2026-07-22)
+
+A spanning-tree potential for the full weighted sigma Laplacian failed its
+first hand gate: the Descartes positive spoof satisfies the complete formal
+row-balance system, so a polynomial/Laplacian invariant without a primality
+input cannot distinguish actual OPNs.  No code was opened for that proposal.
+
+The replacement mechanism produced a universal theorem.  Let `R` be the
+largest prime divisor of an OPN.  Bang--Zsigmondy plus sigma closure gives
+`a_p+1<=R-1` for every component.  Consequently every incoming edge at `R`,
+including one from the Euler component, has no exponent-multiplier valuation:
+
+```text
+v_R(sigma(p^a_p)) = v_R(p^d-1),   d=ord_R(p).
+```
+
+If two suppliers `p,q<R` are inverse modulo `R`, they have the same order
+`d`, and `p*q=1+kR` with `1<=k<=R-2`.  Writing
+`lambda_x=(x^d-1)/R (mod R)` gives the cross-row identity
+
+```text
+lambda_p + lambda_q = d*k (mod R) != 0.
+```
+
+Thus at most one member of the reciprocal pair has edge weight greater than
+one.  In an exact-order `d` stratum with `s_d` suppliers and `t_d` complete
+inverse pairs, their total supply satisfies
+
+```text
+V_d <= s_d(d-1)-t_d(d-2) <= d*phi(d)/2.
+```
+
+This is the program's first unconditional multi-row anti-concentration lemma.
+It survives arbitrary external inflow and gives a strict saving whenever a
+reciprocal pair is present.  It does not yet improve a numerical OPN bound,
+because suppliers can spread among order strata or occupy only one endpoint
+of each pair.
+
+The primary-source gate read Pomerance 1974, Nielsen 2007/2015, Hare 2005/06,
+and Ochem--Rao 2012/2014, and searched equivalent Fermat-quotient,
+Wieferich-pair, power-residue, Teichmueller-lift, and reciprocal-residue
+language.  Shparlinski confirms the underlying Fermat-quotient homomorphism
+is classical.  The unrefereed Rodgers 2026 sigma-graph preprint isolates
+Wieferich depth and supplier multiplicity at the maximal prime as an open
+bridge, but does not pair inverse residues.  The exact OPN corollary was not
+found; record it as plausibly new pending broader expert review, not as an
+established priority claim.
+
+The hostile motif passes exactly: `7*11=1+4*19`, both have order 3 modulo 19,
+and their edge weights into 19 are both one.  The positive-Wieferich control
+`R=11`, pair `(3,4)`, has weights 2 and 1.  The local checker exhausts all
+nontrivial reciprocal pairs for odd primes through 200 in its self-test; this
+is regression evidence only, not the proof.  Full proof, scope, literature,
+and reopen criteria are in `reports/MAXIMAL_PRIME_RECIPROCITY.md`; exact
+controls are in `checks/maximal_prime_reciprocity.py`.  Reopen computational
+integration only when a live branch forces reciprocal suppliers or fills
+more than half an order stratum.  Do not run a generic Wieferich census.
+
 ### Other earlier directions
 
 - Raw quotient scanning: complete to a large bound but structurally sterile.
