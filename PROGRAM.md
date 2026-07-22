@@ -250,16 +250,39 @@ contracts and tests were tightened accordingly, and its primality caveat
 adopted: F3 is safe to explore; F7 is not safe to deepen without a
 genuine equivariant structure.
 
+### F3 status (first deliverable landed 2026-07-22)
+
+Two structural scope facts were established before building anything:
+for divisibility-only classes ("these primes divide `N`"), excess-side
+Pomerance forcing is toothless, because (a) the external-Euler branch
+pays any Fermat-prime valuation demand at zero abundance cost (`eps` is
+unbounded in `alpha`), and (b) forced new feeder primes can be
+arbitrarily large, so their abundance floor is 1. Hence F3 lives on
+complete-support and bounded-`omega` classes — exactly where the
+Chein/Hagis/Voight/Nielsen machinery lives.
+
+On complete-support classes the problem is *finite*:
+`checks/f3_support_closure.py` implements the decision procedure. Bang's
+primitive-divisor theorem forces `e+1` (odd, non-Euler) and the odd part
+of `alpha+1` to lie in the finite set `M(S) = {odd m : m | r-1, r in S}`,
+so all exponent assignments can be enumerated and checked exactly by
+trial division — no logs, no primality testing of large cofactors.
+Sweep result: all 627 supports `S` of odd primes `<= 31` with
+`2 <= |S| <= 5` are closed (56 by Euler's theorem, 4 by the pure
+Fermat/Bang kill — precisely the all-Fermat subsets of `{3,5,17}` —
+and 567 by finite exhaustion; zero survivors, under one second).
+These conclusions are subsumed by Nielsen's `omega >= 10`; the engine
+and its certificate format are the deliverable, not the conclusions.
+
 ### Next actions
 
-1. **F3 (obstruction survivor).** Build the certificate system specified
-   in `reports/TOURNAMENT_R7.md` — case trees whose leaves are closed by
-   exact integer contradictions among valuation rows, Pomerance rows, and
-   cross-multiplied abundance rows; no logarithms. Extend
-   `verify_branch_ledger.py`'s schema with the two new row types and rerun
-   the `--classify` sweep. The bar: close a class not already closed by
-   Ochem–Rao/Nielsen factor-chain machinery; rewriting known proof trees
-   as dual vectors does not count.
+1. **F3, next rung.** Extend the engine from complete supports to
+   classes "support contains S, omega(N) <= k": there deficiency rows
+   become available (each unknown prime `>= p` caps its abundance factor
+   at `p/(p-1)`, Voight Lemma 4.2 style), alongside the excess and
+   Pomerance rows. Milestone: mechanically re-derive a Chein/Hagis-grade
+   statement (`omega >= 8`-adjacent) as a machine-checked certificate;
+   then probe a class the literature machinery has not closed.
 2. **F7 is parked** until a nontrivial canonical 2-to-1 structure
    compatible with the big cell is proposed (Singer's cyclic action is
    the only adjacent lead and does not suffice). The construction slot

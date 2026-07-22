@@ -364,6 +364,49 @@ python3 checks/tournament_lab.py --experiment feeds --pmax 120 --emax 16
 python3 checks/tournament_lab.py --experiment euler
 ```
 
+## Round 7, F3 session: complete-support closure engine (2026-07-22)
+
+Two scope lemmas were recorded before implementation. For classes of the
+form "the primes in S divide N" (support not otherwise constrained),
+excess-side certificates cannot use Pomerance rows: the external-Euler
+branch satisfies any Fermat-prime valuation demand with `eps` growing in
+`alpha` at unbounded size but zero abundance cost, and any forced new
+feeder prime may be arbitrarily large, making its abundance floor 1.
+Consequently mixed rows close a divisibility-only class exactly when
+pure excess already closes it (`{3,5,7}` remains the only such triple
+with entries `<= 300`). Certificate work must target complete-support
+or bounded-omega classes.
+
+For complete supports the question is decidable by finite exact search:
+if `sigma(N) = 2N` with support exactly S, Bang/Birkhoff–Vandiver forces
+`e+1` (odd) for non-Euler slots, and the odd part of `alpha+1` for the
+Euler slot, into `M(S) = {odd m : m | r-1 for some r in S}`, which is
+finite; each finite exponent assignment is then checked by exact trial
+division (support smoothness of every `sigma(t^e)` plus exact valuation
+balance). `checks/f3_support_closure.py` implements this with an
+even-perfect positive control, a tamper control, and a hand-verified
+kill of `{3,5,13}` (Euler `5^1` dies at `sigma(13^2) = 3*61`; Euler
+`5^5` dies at `sigma(5^5) = 2*3^2*7*31`).
+
+Sweep: all 627 supports of odd primes `<= 31` with `2 <= |S| <= 5`
+closed in under one second — 56 by Euler's theorem, 4 by the pure
+structural kill `M(S) = {1}` (exactly the all-Fermat subsets of
+`{3,5,17}`: no non-Euler exponent can exist at all), 567 by exhaustion,
+zero survivors. Artifact: `results/f3_support_closure_31_5.json`.
+
+Everything closed here is subsumed by Nielsen's `omega(N) >= 10`. The
+durable value is the engine: a self-contained decision procedure whose
+certificates rest only on Euler's theorem and Bang's theorem plus
+exhibited integer arithmetic, and the kill-pattern taxonomy it yields.
+The planned next rung (deficiency rows for bounded-omega partial
+supports) is where it could first touch statements not already known.
+
+```bash
+python3 checks/f3_support_closure.py --selftest
+python3 checks/f3_support_closure.py --sweep --pmax 31 --kmax 5
+python3 checks/f3_support_closure.py --support 3,5,13
+```
+
 ## Failed or deprioritized directions
 
 - Raw quotient scanning: complete to a large bound but structurally sterile.

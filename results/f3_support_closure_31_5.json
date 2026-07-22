@@ -1,0 +1,7578 @@
+{
+ "pmax": 31,
+ "kmax": 5,
+ "stats": {
+  "no-euler-candidate": 56,
+  "empty-exponent-set": 4,
+  "exhausted": 567,
+  "SURVIVOR": 0
+ },
+ "results": [
+  {
+   "S": [
+    3,
+    5
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "empty-exponent-set (all of S Fermat primes; Pomerance/Bang row)"
+  },
+  {
+   "S": [
+    3,
+    7
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    11
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    13
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "empty-exponent-set (all of S Fermat primes; Pomerance/Bang row)"
+  },
+  {
+   "S": [
+    3,
+    19
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    29
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    5,
+    7
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "empty-exponent-set (all of S Fermat primes; Pomerance/Bang row)"
+  },
+  {
+   "S": [
+    5,
+    19
+   ],
+   "closed": true,
+   "cases": 6,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    23
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    29
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    31
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    7,
+    13
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    19
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    7,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    7,
+    29
+   ],
+   "closed": true,
+   "cases": 6,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    11,
+    13
+   ],
+   "closed": true,
+   "cases": 6,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    19
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    11,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    11,
+    29
+   ],
+   "closed": true,
+   "cases": 6,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 6,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 6,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 6,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 6,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 20,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    17
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "empty-exponent-set (all of S Fermat primes; Pomerance/Bang row)"
+  },
+  {
+   "S": [
+    3,
+    5,
+    19
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    23
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    29
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    31
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    17
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    19
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    7,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    7,
+    29
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    17
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    19
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    11,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    11,
+    29
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 2,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 80,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    17
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    19
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    23
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    29
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    31
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    17
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    19
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    23
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    29
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    31
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 6,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 6,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 80,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 80,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 160,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    17
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    19
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    7,
+    11,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    7,
+    11,
+    29
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    7,
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    7,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    7,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    7,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 80,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 12,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    11,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 80,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    11,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    11,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 80,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 80,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 80,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 160,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 36,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 80,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 80,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 160,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 80,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 150,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 150,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    11
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    13
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    17
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    19
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    23
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    29
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    31
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    13
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    17
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    19
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    23
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    29
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    31
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 6,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 6,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    13
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    17
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    19
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    29
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 4,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    7,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    7,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    7,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 24,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    11,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    11,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    11,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    13
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    17
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    19
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    23
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    31
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 6,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 96,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 960,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 960,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 1500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 1500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    7,
+    11,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    7,
+    11,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    7,
+    11,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 48,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 72,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 108,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    7,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 320,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    11,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 216,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 960,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 1500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 1500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 640,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 1500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 1500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    19,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 1512,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    11,
+    13
+   ],
+   "closed": true,
+   "cases": 96,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    11,
+    17
+   ],
+   "closed": true,
+   "cases": 96,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    11,
+    19
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    11,
+    23
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    11,
+    29
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    11,
+    31
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 6,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 96,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 96,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 144,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 96,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 96,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 144,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    7,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 144,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 96,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 144,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    11,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 144,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 144,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 192,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    13,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 144,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    5,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 96,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    7,
+    11,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 96,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 96,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 144,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    13,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 324,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    7,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    7,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    13,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    3,
+    11,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    11,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    13,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    17,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    3,
+    19,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 9072,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    13,
+    17
+   ],
+   "closed": true,
+   "cases": 144,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    13,
+    19
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    13,
+    23
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    13,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    13,
+    31
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    11,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 144,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 144,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 192,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    13,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    7,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 1296,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    13,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    11,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 1296,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 1296,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 5120,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 11250,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    13,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 11250,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 11250,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    17,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 11250,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    5,
+    19,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 18144,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    17,
+    19
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    17,
+    23
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    17,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    17,
+    31
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    13,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 1280,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 0,
+   "survivors": [],
+   "reason": "no-euler-candidate (Euler's theorem)"
+  },
+  {
+   "S": [
+    7,
+    11,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    11,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 648,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 972,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    13,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    17,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    7,
+    19,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 9072,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    17,
+    19,
+    23
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    17,
+    19,
+    29
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    17,
+    19,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    17,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    17,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 2560,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    17,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    13,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 3750,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    17,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    11,
+    19,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 9072,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    17,
+    19,
+    23,
+    29
+   ],
+   "closed": true,
+   "cases": 3840,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    17,
+    19,
+    23,
+    31
+   ],
+   "closed": true,
+   "cases": 7500,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    17,
+    19,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 11250,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    17,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 11250,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    13,
+    19,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 18144,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  },
+  {
+   "S": [
+    17,
+    19,
+    23,
+    29,
+    31
+   ],
+   "closed": true,
+   "cases": 18144,
+   "survivors": [],
+   "reason": "exhausted-finite-exponent-search"
+  }
+ ]
+}
