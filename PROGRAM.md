@@ -316,8 +316,23 @@ An external literature review (Codex) with primary-source spot
 verification was completed; verdicts and SOTA edges below. Full
 citations in HISTORY.md.
 
-1. **Barrier theorem — PRIORITY. Verdict: genuinely open as a formal
-   theorem.** The local absorption arithmetic is classical (Voight
+1. **Barrier theorem — PRIORITY; first construction landed
+   2026-07-22.** `reports/BARRIER_L.md` defines the language L and the
+   model class (limit models: infinite formal odd perfects with exact
+   valuation balance, one Euler slot, summable support, abundance
+   exactly 2), reduces non-closability of a divisibility-only class to
+   the existence of a finite SEED STATE (verified exactly by
+   `checks/barrier_witness.py`), and exhibits verified seeds for
+   {3,5}, {3,5,11}, {3,5,13}, {3,5,17} — conditional on cascade
+   Lemmas C1–C3 (steered extension, weight control, exact hit), none
+   of 15, 165, 195, 255 dividing N can be refuted in L. This also
+   explains the omega-5 stuck inventory: its dominant family core
+   {3,5,17} is unclosable as a divisibility class. REMAINING WORK,
+   in order: (a) referee-grade proofs of C1–C3 (C2's bookkeeping is
+   the risk); (b) targeted literature check on limit-model prior art
+   (supernatural numbers, formal perfect objects) and on the coverage
+   claim for L; (c) adversarial review of the whole report.
+   Original verdict basis: The local absorption arithmetic is classical (Voight
    Prop. 3.1 uses residual Fermat demand in `v_q(w+1)` to LOWER-BOUND
    the special prime; Pomerance ancestry), and the spoof literature
    (BYU, Sec. 7) gives a coarser semantic barrier (theorems ignoring

@@ -513,6 +513,51 @@ read before writing barrier/template code are Pomerance 1974, Voight,
 Nielsen 2007/2015, Ochem–Rao 2012/2014, Fletcher–Nielsen–Ochem, BYU
 2022, DHP 1975, Yamada 2020, Bennett–Levin 2015, Dittmer 2014.
 
+## Round 7 barrier construction: limit models and seed states (2026-07-22)
+
+The barrier direction produced its first artifacts. The certificate
+language L (support-membership hypotheses; excess, v_2, valuation, and
+Pomerance rows with worst-case semantics; factor-chain membership
+steps) and the model class of LIMIT MODELS — infinite formal odd
+perfect objects with exact valuation balance at every prime, one Euler
+slot, summable reciprocal support, and convergent abundance product
+exactly 2 — are defined in `reports/BARRIER_L.md`. Every finite OPN is
+a limit model and every L-rule is sound over limit models, so a limit
+model containing S defeats every L-certificate for the class "S
+divides N". Existence of a limit model is reduced to a finite SEED
+STATE (balanced 2-adic books, deficits with promised feeder scales,
+owed primes, abundance headroom exceeding a cascade budget), modulo
+three cascade lemmas C1–C3 (steered extension via CRT/Dirichlet;
+weight control with constant c; exact-hit greedy limit) which are
+sketched, not refereed.
+
+`checks/barrier_witness.py` verifies seed states exactly and verifies
+that excess-closed classes admit none (consistency: {3,5,7} blocked =
+the 105 exclusion). Verified seeds, each riding an explicit
+cyclotomic identity:
+
+- {3,5} and {3,5,13}: slots `5^1, 3^2, 13^2, 61^4`; the 61-slot feeds
+  the Euler prime via `v_5(sigma(61^4)) = v_5(5) = 1`; abundance
+  1.908205, headroom 0.04698, budget 0.03074.
+- {3,5,11}: slots `5^1, 3^4, 11^4`; `sigma(3^4) = 121 = 11^2`
+  (Phi_5(3)) feeds 11 twice and generates no 13.
+- {3,5,17}: slots `5^1, 3^6, 17^2`; `sigma(3^6) = 1093` prime,
+  `sigma(17^2) = 307` prime; 17 fed later through its unit channel.
+
+Conditional on C1–C3: no certificate in L refutes 15 | N, 165 | N,
+195 | N, or 255 | N. The {3,5,17} seed explains the omega-5 stuck
+inventory's dominant family as linguistically unclosable rather than
+under-resourced. Open obligations before any claim: referee-grade
+C1–C3 (the risk is C2's finalization bookkeeping), a targeted
+literature search for limit-model prior art (supernatural numbers and
+similar), an audit that L really subsumes the divisibility-only
+fragment of the standard machinery, and adversarial review.
+
+```bash
+python3 checks/barrier_witness.py --selftest
+python3 checks/barrier_witness.py --witness-35
+```
+
 ## Failed or deprioritized directions
 
 - Raw quotient scanning: complete to a large bound but structurally sterile.
