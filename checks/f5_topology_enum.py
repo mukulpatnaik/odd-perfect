@@ -35,9 +35,10 @@ Two topology-level necessary conditions are imposed before realization:
   sigma(M)/M <= 1.  A sink containing the Euler slot can have no external
   inflow, since then sigma(M)/M = 2/R < 1 for an odd integer R >= 3.
   Hence the condensation has only one component.
-* Dandapat--Hunsucker--Pomerance Theorem 2.  With nu=n-1 non-Euler
-  components, at least nu+1-floor(log_2(nu+1)) of them are incident to an
-  edge inside the induced non-Euler graph.  For n=3,4 the threshold is 2.
+* Dandapat--Hunsucker--Pomerance non-property-S condition. Their Theorem 1
+  corollary gives at least one edge inside the induced non-Euler graph, hence
+  at least two incident vertices. Theorem 2 gives the same threshold 2 for
+  n=3,4 and is therefore redundant at these sizes.
 
 This is tiny exact enumeration (at most 2^12 labelled supports) and is
 intended to run locally.  It is not a numerical search over primes.
@@ -205,7 +206,7 @@ def verify_weighted_topology(w, exponents, v2_rows=None, require_dhp=True):
     if not strongly_connected(n, edges):
         return False, "support digraph is not strongly connected"
     if require_dhp and len(dhp_incident_vertices(n, edges)) < dhp_threshold(n):
-        return False, "fails Dandapat-Hunsucker-Pomerance Theorem 2"
+        return False, "fails Dandapat-Hunsucker-Pomerance interaction condition"
     return True, "topology-level constraints verified; realization unchecked"
 
 

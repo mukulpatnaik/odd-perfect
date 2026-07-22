@@ -1,5 +1,15 @@
 # F5 sigma-closure templates: three and four slots
 
+> **Status after adversarial review (2026-07-22): exact but strategically
+> stopped.** An independent implementation reproduced every census count and
+> the digest, and the DHP translation and sink-SCC proof survived review.
+> However, closed three- and four-slot realizations are already excluded by
+> much stronger classical results; edge-minimal kernels do not control
+> realizations of their supergraphs; and DHP Theorem 2 adds no information at
+> these sizes beyond the corollary to Theorem 1. Do not run a realization
+> program on the 13 kernels. See “Adversarial correction and literature gate”
+> below.
+
 ## Scope and outcome
 
 This report classifies **closed full-support** sigma topologies with three or
@@ -16,7 +26,7 @@ there are
 up to relabeling the non-Euler slots.  Here “admissible” means that the support
 passes all of the following before primes are chosen: no self-feed, exact
 valuation balance, Euler parity, total 2-adic inflow one, strong connectivity,
-and the Dandapat--Hunsucker--Pomerance (DHP) Theorem 2 interaction bound.
+and the Dandapat--Hunsucker--Pomerance (DHP) non-property-S corollary.
 
 The exact artifact is `checks/f5_topology_enum.py`; the complete census,
 including a canonical minimal valuation matrix and row equations for every
@@ -112,14 +122,20 @@ incoming edge either.  If another component existed, the remaining finite
 condensation DAG would have a sink without the Euler slot, a contradiction.
 
 DHP define `N(m)` to count the non-Euler components incident to an interaction
-with another non-Euler component.  Their Theorem 2 gives
+with another non-Euler component.  Their Theorem 1 and its corollary show that
+an OPN cannot have property S, equivalently `N(m)>0`. Since an edge has two
+distinct endpoints, `N(m)=1` is impossible, so already `N(m)>=2`.
+
+Their stronger Theorem 2 gives
 
 ```text
 N(m) >= nu + 1 - floor(log_2(nu+1)),
 ```
 
-where `nu=n-1`.  The lower bound is 2 for both `n=3` and `n=4`.  Thus the
-induced non-Euler graph must contain an edge.  A strongly connected rooted
+where `nu=n-1`. The lower bound is also only 2 for both `n=3` and `n=4`, so
+its density content is redundant here; it first improves on `N(m)>0` when
+`nu>=4`. Thus the induced non-Euler graph must contain an edge. A strongly
+connected rooted
 digraph with no such edge can only have every pair `0,i` in both directions:
 the unique bidirected Euler-centered star.  Conversely one non-Euler edge has
 two non-Euler endpoints, so it meets the DHP bound at these two sizes.  This
@@ -143,9 +159,12 @@ n=4: 4:1, 5:15, 6:54, 7:85, 8:74, 9:39, 10:14, 11:3, 12:1.
 
 There are 2 edge-minimal three-slot kernels (one directed 3-cycle and one
 bidirected path whose middle vertex is non-Euler) and 11 edge-minimal
-four-slot kernels (one with 4 edges, seven with 5, and three with 6).  Every
-admissible support contains one of these kernels.  The JSON records all of
-them rather than relying on a drawing convention.
+four-slot kernels (one with 4 edges, seven with 5, and three with 6). Every
+admissible support contains one of these kernels as a graph. This is only a
+combinatorial compression: adding an edge changes row factorizations and
+column sums, so non-realizability of a kernel does **not** imply
+non-realizability of its supergraphs. The JSON records all kernels as census
+data, not as a Diophantine reduction.
 
 ## Realization layer
 
@@ -187,8 +206,10 @@ candidate checker independently verifies primality and `sigma(N)=2N`.
 
 Dandapat, Hunsucker, and Pomerance classify property S in their Theorem 1:
 the only multiply perfect examples are 672 and the even perfect numbers, so
-no odd perfect number has the two-block closure posed by Suryanarayana.  Their
-Theorem 2 is the density input used above.  [Primary PDF](https://msp.org/pjm/1975/57-2/pjm-v57-n2-p07-p.pdf)
+no odd perfect number has the two-block closure posed by Suryanarayana. That
+corollary is sufficient for the three- and four-slot star exclusion; Theorem
+2's stronger density bound is numerically redundant here.
+[Primary PDF](https://msp.org/pjm/1975/57-2/pjm-v57-n2-p07-p.pdf)
 
 Yamada studies the broader two-cycle system `sigma(N)=aM`, `sigma(M)=bN`.
 His effective finiteness theorem has explicit fixed-support hypotheses; in
@@ -224,11 +245,54 @@ The census file stores a SHA-256 digest of its canonical JSON content before
 the digest field is added.  The current digest is
 `c25f9672b83d1ae1c3dd3fd484d1734a0c0473db947fcfa24fbbeb98a0524454`.
 
-## Next realization test
+## Adversarial correction and literature gate
 
-Do not enlarge a prime search box.  The next structure-guided step is to take
-the 13 edge-minimal kernels and apply cyclotomic/order constraints to their
-pure rows first.  A useful next result would either eliminate a kernel for all
-parameters, or turn one kernel into a finite list of explicit prime-value
-conditions.  Any concrete assignment goes immediately through
-`f3_support_closure.py` and then `verify_candidate.py`.
+The post-commit adversarial review independently re-enumerated the graphs
+using Tarjan SCCs and explicit rooted orbits and reproduced every count,
+distribution, minimal-kernel statistic, and the census digest. It also
+verified the DHP translation, the sink-SCC proof, and the Bennett--Levin and
+Yamada citations. Its strategic verdict is nevertheless decisive:
+
+1. A realized closed three- or four-slot support would be an OPN with at most
+   four distinct prime factors, a class excluded since long before the modern
+   `omega>=10` bound. Eliminating these templates cannot improve the OPN
+   frontier.
+2. The 13 edge-minimal kernels do not cover realization. Adding an edge
+   changes the Diophantine equations, so impossibility does not propagate
+   upward through the graph-containment order.
+3. At `nu=2,3`, DHP Theorem 2 merely says `N(m)>=2`, which already follows
+   from the Theorem 1 corollary plus the fact that one edge has two endpoints.
+
+A targeted follow-up literature pass also blocks an automatic pivot to a
+one-node “environment” model:
+
+- Brent--Cohen and Ochem--Rao factor chains already propagate prime divisors
+  of `sigma(p^a)` into an incompletely known ambient support; this is the
+  operational open-boundary problem.
+  [Brent--Cohen primary PDF](https://www.ams.org/mcom/1989-53-187/S0025-5718-1989-0968150-2/S0025-5718-1989-0968150-2.pdf) ·
+  [Ochem--Rao primary PDF](https://www.lirmm.fr/~ochem/opn/opn.pdf)
+- Chen--Chen exclude several low-complexity shapes for the cross-block index
+  `sigma(N/q^alpha)/q^alpha`, directly adjacent to locally closed component
+  sets.
+  [Primary article](https://doi.org/10.1017/S0004972712000032)
+- Rodgers's January 2026 unrefereed preprint independently defines the same
+  weighted sigma graph and exact incoming valuation balance. It is cited only
+  as priority for the language, not relied on for a theorem; the targeted read
+  did not find the sink-SCC statement there.
+  [Preprint record](https://doi.org/10.5281/zenodo.18446275)
+
+The reusable mathematical residue is the sink-SCC lemma: the full sigma graph
+of a hypothetical OPN is strongly connected, equivalently no proper nonempty
+component set has zero sigma outflow. No explicit earlier statement was found
+in the targeted search, but it is elementary and folklore-adjacent to factor
+chains and DHP, so no novelty claim is made.
+
+**F5 is stopped here.** Do not write an open-topology enumerator merely by
+adding an environment slot: external inflow turns internal equalities into
+weak inequalities and makes small motifs nearly unconstrained. Reopen F5 only
+after proposing, and checking against the sources above, a quantitative
+cut/expansion invariant that (i) is induced by every actual OPN, (ii) survives
+arbitrary external valuation flow, and (iii) yields more than existing factor
+chains or cross-block index exclusions. The cheapest falsifier should be a
+hand construction showing the environment can satisfy the proposed rows;
+code comes only after that test fails.

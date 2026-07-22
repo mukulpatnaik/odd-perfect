@@ -823,8 +823,71 @@ python3 checks/f3_support_closure.py --selftest
 The census SHA-256 (over canonical compact JSON before the digest field) is
 `c25f9672b83d1ae1c3dd3fd484d1734a0c0473db947fcfa24fbbeb98a0524454`.
 This enumeration is only 4160 graph masks and was run locally; no heavy
-compute was performed on the Mac. The next step is not a larger box: apply
-cyclotomic/order constraints to the 13 edge-minimal kernels, pure rows first.
+compute was performed on the Mac. The initially proposed next step was to
+apply cyclotomic/order constraints to the 13 edge-minimal kernels. That
+proposal was retracted by the adversarial review immediately below.
+
+## Round 7 F5: adversarial review adopted; direction stopped (2026-07-22)
+
+An external Claude review independently reproduced the entire F5 census with
+a different implementation (Tarjan SCCs and explicit rooted orbits). It
+matched all labelled and rooted counts, edge and pure-row distributions,
+orbit sums, 13 edge-minimal kernels, unique all-pure cycles, and the saved
+digest. It also verified directly that the DHP interaction translates to
+incidence in the induced non-Euler graph, that the sink-SCC proof is valid,
+and that the Bennett--Levin and Yamada statements were scoped correctly.
+
+The review nevertheless gave the strategically decisive verdict: the result
+is an exact elementary repackaging with no leverage on actual OPNs, and the
+13-kernel program must stop. Three corrections were adopted:
+
+1. A realization of a closed 3--4-slot support is literally an OPN with
+   `omega<=4`, already excluded by results far weaker than Nielsen's current
+   `omega>=10`. Even a parameter-uniform elimination of every topology would
+   reprove only a nineteenth-century-strength result.
+2. Edge-minimal graph kernels do not reduce Diophantine realization. Adding
+   an edge changes a row factorization and one or more exponent column sums;
+   therefore non-realizability is not monotone under supergraph inclusion.
+   Eliminating 13 kernels would leave the other 282 topologies untreated.
+3. At `nu=2,3`, DHP Theorem 2 gives `N(m)>=2`, but `N(m)>0` already follows
+   from the corollary to Theorem 1, and a single non-Euler edge has two
+   endpoints. Theorem 2's density content first improves this at `nu>=4`.
+
+The reusable residue is the sink-SCC lemma for the full object: the sigma
+digraph of a hypothetical OPN is strongly connected, equivalently no proper
+nonempty set of components has zero sigma outflow. No explicit prior statement
+was found, but the argument is elementary and adjacent to classical factor
+chains and DHP; no novelty claim is made.
+
+The required literature-first gate was then run before any open-boundary
+code. Its result does **not** justify an environment-slot enumerator:
+
+- Brent--Cohen's factor-chain method already starts from postulated components
+  and recursively sends prime factors of their sigma values into an unknown
+  ambient support
+  ([primary PDF](https://www.ams.org/mcom/1989-53-187/S0025-5718-1989-0968150-2/S0025-5718-1989-0968150-2.pdf)).
+  Ochem--Rao explicitly use the same propagation and roadblock structure
+  ([primary PDF](https://www.lirmm.fr/~ochem/opn/opn.pdf)).
+- Chen--Chen 2012 exclude the cross-block index
+  `sigma(N/q^alpha)/q^alpha` from several one- and two-prime shapes and give
+  an effective bound when that index is bounded. This is directly adjacent
+  to locally closed component blocks
+  ([primary article](https://doi.org/10.1017/S0004972712000032)).
+- Jeremy Rodgers's January 2026 unrefereed preprint independently defines the
+  same weighted directed sigma graph and exact incoming valuation balance
+  ([Zenodo DOI](https://doi.org/10.5281/zenodo.18446275)). It is prior art for
+  the language only and is not used as authority for a theorem. A targeted
+  text search found no sink/SCC/strong-connectivity statement there.
+
+With external inflow, an internal target has only
+`internal inflow <= exponent`; a generic environment node therefore makes
+small motifs nearly unconstrained and simply repackages factor-chain state.
+F5 is STOPPED, not automatically pivoted. It may reopen only for a proposed
+quantitative cut/expansion invariant that is induced by every actual OPN,
+survives arbitrary external flow, and beats the factor-chain and Chen--Chen
+index machinery. The cheapest falsifier is a hand-built environmental
+completion; no code until that fails. `PROGRAM.md` and
+`reports/F5_TEMPLATES.md` were corrected accordingly.
 
 ## Failed or deprioritized directions
 

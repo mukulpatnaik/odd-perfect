@@ -204,8 +204,9 @@ priority here.
 - F5 now has a complete topology layer for closed 3--4 prime-power
   supports: `reports/F5_TEMPLATES.md`, checked by
   `checks/f5_topology_enum.py`. There are 9 and 286 rooted admissible
-  supports respectively, with 2 and 11 edge-minimal kernels; realization
-  remains a separate Diophantine problem.
+  supports respectively. Independent re-enumeration verified the artifact,
+  but adversarial review found the class strategically vacuous and the
+  proposed 13-kernel realization reduction invalid. F5 is stopped.
 
 See `HISTORY.md` for exact scopes, commands, sources, and lessons.
 
@@ -370,13 +371,14 @@ citations in HISTORY.md.
    **PARKED by owner decision 2026-07-22** — resume checklist in
    EXTENSION_LEMMA.md's status header; five reviews found no
    counterexample to the intended theorem, only remaining
-   constructive obligations. THE LIVE DIRECTION IS NOW F5
-   (sigma-closure templates, item 2 of this portfolio): next session
-   starts there — enumerate directed closure topologies at cycle
+   constructive obligations. Work then passed to F5
+   (sigma-closure templates, item 2 of this portfolio): enumerate
+   directed closure topologies at cycle
    length 3–4 with Euler parity and valuation balance imposed at
    topology level, positioned after DHP 1975 (both theorems), Yamada
    2020, Bennett–Levin 2015; the complete-support engine is the
-   falsifier. Original verdict basis: The local absorption arithmetic is classical (Voight
+   falsifier. F5 was subsequently stopped by the adversarial review
+   recorded below. Original verdict basis: The local absorption arithmetic is classical (Voight
    Prop. 3.1 uses residual Fermat demand in `v_q(w+1)` to LOWER-BOUND
    the special prime; Pomerance ancestry), and the spoof literature
    (BYU, Sec. 7) gives a coarser semantic barrier (theorems ignoring
@@ -389,7 +391,7 @@ citations in HISTORY.md.
    barriers, not impossibility theorems. Deliverable unchanged:
    precise L, the phantom-model construction, proof or instructive
    failure. Position explicitly after Voight 3.1 and BYU Sec. 7.
-2. **F5 templates — Verdict: open niche, with mandatory positioning.**
+2. **F5 templates — STOPPED after adversarial review.**
    The 2-node case is CLASSICAL: Dandapat–Hunsucker–Pomerance 1975
    (verified in the primary PDF) classify property S
    (`sigma(n) = p^a`, `sigma(p^a) = t n`): only 672 and the even
@@ -401,18 +403,18 @@ citations in HISTORY.md.
    general 2-cycles `sigma(N) = aM, sigma(M) = bN` with effective
    finiteness under support bounds. Edge equations `sigma(p^a) = q^b`
    are Nagell–Ljunggren-type and NOT fully classified (Bennett–Levin:
-   `Omega(a+1) <= 3`) — templates cannot assume solved edges. The open
-   niche: enumerate directed closure topologies of length 3–4 with
+   `Omega(a+1) <= 3`) — templates cannot assume solved edges. The
+   proposed niche was to enumerate directed closure topologies of length 3–4 with
    Euler parity and exact valuation balance imposed at the topology
    level, separating topology classification from Diophantine
-   realization. No such topology-first classification was found in the
-   targeted review; DHP Thm 2 is the applicable density input. The
-   complete-support engine is the falsifier.
+   realization.
 
    **First topology layer LANDED 2026-07-22.** A sink-SCC argument forces
    every realized closed support digraph to be strongly connected. For
-   3 or 4 slots, DHP Theorem 2 then excludes exactly one rooted strong
-   support: the bidirected star centered at the Euler slot. Conversely
+   3 or 4 slots, the corollary to DHP Theorem 1 excludes exactly one
+   rooted strong support: the bidirected star centered at the Euler slot.
+   (Theorem 2 gives the same threshold 2 here and adds no density content
+   until `nu >= 4`.) Conversely
    every other rooted strong support has a complete semilinear family of
    positive valuation weights: target-column sums are `1 mod 4` at the
    Euler slot and positive even elsewhere. Exact enumeration modulo
@@ -428,12 +430,32 @@ citations in HISTORY.md.
    `checks/f5_topology_enum.py` and
    `results/f5_topologies_3_4.json`.
 
-   **Next:** work only on the 13 edge-minimal kernels. Apply
-   cyclotomic/order constraints to pure rows first; seek either a
-   parameter-uniform kernel exclusion or a reduction to finitely many
-   explicit prime-value conditions. Do not enlarge a prime box. Every
-   concrete assignment goes immediately through the complete-support
-   and candidate checkers.
+   **ADVERSARIAL REVIEW ADOPTED 2026-07-22.** Independent Tarjan/orbit
+   enumeration reproduced every count and the digest; the DHP translation,
+   sink-SCC proof, and citations survived. The strategic program did not:
+   (a) every realized closed 3--4-slot support is an OPN with `omega<=4`,
+   already excluded far more strongly; (b) graph-kernel containment is not
+   a Diophantine reduction, because adding an edge changes the row equations
+   and column sums, so killing 13 kernels would not kill their 282
+   supergraphs; and (c) DHP Theorem 2 was decorative at these sizes.
+
+   A targeted follow-up literature pass also found that an automatic
+   “environment slot” pivot would repackage existing work. Classical
+   Brent--Cohen/Ochem--Rao factor chains already propagate sigma factors
+   into an incompletely known ambient support; Chen--Chen 2012 exclude
+   several low-complexity cross-block index shapes; and Rodgers's January
+   2026 unrefereed preprint independently uses the same weighted sigma-graph
+   and exact incoming-balance language. The sink-SCC lemma was not found
+   explicitly and remains a correct reusable observation, but it is
+   elementary/folklore-adjacent and carries no novelty claim.
+
+   **Reopen gate:** no more F5 code, including no boundary-slot enumerator,
+   unless a proposed quantitative cut/expansion invariant (i) is induced by
+   every actual OPN, (ii) survives arbitrary external valuation inflow, and
+   (iii) beats factor chains and Chen--Chen index exclusions. Hand-construct
+   an environmental completion as the cheapest falsifier before coding.
+   Full correction and source links are in `reports/F5_TEMPLATES.md` and
+   `HISTORY.md`.
 3. **Alpha = 1 — DEMOTED. Verdict: the planned first step is already
    in print.** Dris 2017 (verified in the primary PDF): `k = 1` iff
    `sigma(n^2)/q | n^2` iff `D(n^2) | n^2`, with the identity
@@ -458,9 +480,16 @@ the falsifier back end. No further omega runs without a novel row.
 2. **F7 is parked** until a nontrivial canonical 2-to-1 structure
    compatible with the big cell is proposed (Singer's cyclic action is
    the only adjacent lead and does not suffice). The construction slot
-   passes to F5, whose topology layer and next test are recorded above.
+   passed to F5; F5 is now stopped after the review above.
 3. F2/F4/F6/F8 stay at their cheapest-falsifier stage; do not deepen
    them before F3 reports.
+
+**Portfolio status after the F5 review:** no computational direction is
+currently open. The next session is a representation-proposal and
+literature-audit session. A proposal earns code only by stating an exact
+transfer from every OPN in a nonempty class and a structural invariant not
+already absorbed by factor chains, cross-block index results, or the stopped
+certificate machinery.
 
 ### Success criteria
 
@@ -526,16 +555,19 @@ At the end:
 Continue the odd-perfect-number project in
 /Users/mukul/code/math/odd-perfect. Read AGENTS.md, README.md, and PROGRAM.md;
 consult HISTORY.md only where relevant. Run the candidate-checker self-tests
-before relying on it. Round 7 state: the omega ladder is stopped; the live
-direction is F5 sigma-closure templates. The complete 3--4-slot topology
-layer is in reports/F5_TEMPLATES.md and checks/f5_topology_enum.py: 9 and 286
-rooted admissible supports, compressed to 2 and 11 edge-minimal kernels. Work
-only on those 13 kernels next, applying cyclotomic/order constraints to pure
-rows before any prime search; seek a parameter-uniform exclusion or finitely
-many stated primality conditions. The barrier is PARKED with its resume list
-in reports/EXTENSION_LEMMA.md; do not resume it. The omega ladder is stopped,
-and spoofs/local moves remain frozen absent a transfer theorem. Honor the
-literature-first gate beyond this scope. Run heavy compute on dragon via uv,
-not the laptop. Pair finite objects with exact checkers, use primary sources,
-and update PROGRAM.md/HISTORY.md with durable changes.
+before relying on it. Round 7 state: the omega ladder is stopped. The F5
+closed 3--4-slot census is exact but STOPPED after independent review:
+the realization class is already empty by classical omega bounds, minimal
+graph kernels do not reduce supergraph realization, and DHP Theorem 2 is
+redundant at these sizes. Do not build the proposed 13-kernel solver or a
+naive environment-slot enumerator. The only reusable residue is the
+sink-SCC lemma (an OPN sigma graph is strongly connected), with no novelty
+claim. Reopen F5 only for a quantitative cut/expansion invariant that
+transfers to every actual OPN, survives arbitrary external inflow, and beats
+factor-chain and Chen--Chen index machinery; hand-falsify it before code.
+The barrier is PARKED with its resume list in reports/EXTENSION_LEMMA.md;
+the omega ladder is stopped; spoofs/local moves are frozen. The next session
+is representation proposal and literature review, not computation. Run any
+future heavy compute on dragon via uv, pair finite objects with exact
+checkers, use primary sources, and update PROGRAM.md/HISTORY.md.
 ```
