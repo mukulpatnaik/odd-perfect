@@ -100,6 +100,21 @@ show multiple distinct discovery modes rather than a single phenomenon called
   equations rather than dependent on a large external search.
   [paper](https://arxiv.org/abs/2606.03300) ·
   [released conversations](https://zenodo.org/records/20633432)
+- **Closure first, then a minimal facet:** a released GPT-5.6 transcript on
+  the Dinitz--Garg--Goemans cost conjecture used four terse user prompts but
+  about five hours and twenty-four minutes of research. The model twice
+  reported failure, identified path splicing and source-prefix borrowing as
+  fatal transfer gaps, and only then produced a seven-vertex certificate. Its
+  final mechanism is the stable-set inequality of a triangle, not the larger
+  braid and cube searches which preceded it. This repository independently
+  enumerated all six source--terminal paths and eight routings and reproduced
+  fractional cost 58 versus minimum good integral cost 60. The latest primary
+  source checked, published in January 2026, still called the conjecture open;
+  external audit and publication are still required before making a settled
+  historical claim. The durable OPN lesson is to include every completion
+  operation in the representation before trusting a local obstruction.
+  [released transcript](https://chatgpt.com/share/6a60b2eb-0b64-83ee-9c76-7931ca1de063) ·
+  [January 2026 status source](https://doi.org/10.1137/1.9781611978964.42)
 - **Formal long-tail sweep:** AlphaProof Nexus formally attacked 353 listed
   open Erdős problems and resolved nine; a simpler generate-and-Lean-check loop
   replicated all nine successes at higher cost. This is evidence that breadth,
@@ -1311,6 +1326,64 @@ canonical cross-row datum.  Merely representing prime residues, row
 cofactors, or order labels reproduces known machinery.  Full transfers,
 falsifiers, literature, and reopen criteria are in
 `reports/SPARSE_ROW_R10.md`.
+
+### Round 11: closure-complete row intersections opened pre-code (2026-07-22)
+
+The DGG/Jacobian comparison changed the next proposal criterion. A candidate
+representation must include the original problem's completion operations
+before an obstruction is sought. For OPNs the persistent missing completion
+is external sigma supply: another row can refill a target, cancel a
+squareclass, or concentrate several obligations. This motivates the complete
+weighted row-intersection hypergraph, in which every target prime is a
+hyperedge containing all supplying rows with their exact valuations.
+
+The first canonical mark/forget proposal was tested and stopped. If
+
+```text
+N = q^alpha*m^2,
+A = sigma(m^2)/q^alpha,
+B = sigma(q^alpha)/2,
+```
+
+then exact perfectness gives `A*B=m^2`. Thus `A` and `B` have the same
+squarefree kernel `d`. Hirakawa's 2023 Diophantine theorem implies
+`omega(d)>=2` when `alpha>1`: in that branch at least two primes occur oddly
+in both the Euler-row quotient and the aggregate non-Euler quotient. This is
+an exact global coupling and includes every environmental row.
+
+It does **not** force two distinct non-Euler sources. The exact OPN-shaped
+control
+
+```text
+sigma(5^5)/2 = 3^2*7*31,
+
+sigma(67^20)
+  = 3*7^3*31*43*175897*522061*511067593*52399044853
+```
+
+puts both squarefree bridge primes 7 and 31 to odd valuation in the single
+non-Euler row `67^20`. This is a row-level falsifier, not an OPN or a partial
+completion. It demonstrates the same concentration loophole which stopped
+the squareclass code and excess ledger. The identities, primalities, and the
+DGG finite certificate are checked by
+`python3 checks/row_intersection_r11.py --selftest`.
+
+The surviving round-11 direction is deliberately pre-code. Seek one
+three-row or odd-set inequality for the complete row-intersection hypergraph,
+derived from common cyclotomic divisors, resultants, or another joint
+realizability condition. It must not be a sum of incoming balances or a
+primitive-order conflict graph; Euler parity or exact balance must force its
+activation; and it must survive both the `3^4,7^2,11^2,19` motif and the
+`5^5,67^20` concentration control. Before any search, audit Nielsen's
+common-divisor machinery, DHP interaction density, Chen--Chen index shapes,
+Rodgers' congruence debt, Dris's Euler-block GCD identities, Hirakawa's
+Diophantine result, and primary gcd/resultant literature for repunits.
+
+No theorem has yet survived this gate and no search direction is open. A
+successful next session proves a hand-stated nonlinear facet and excludes a
+meaningful infinite structural class; a larger common-divisor census is not
+progress. Full motivation, transfer, controls, and stop rule are in
+`reports/ROW_INTERSECTION_R11.md`.
 
 ### Other earlier directions
 
