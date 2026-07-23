@@ -8,8 +8,9 @@ at most one of their edges into R can have valuation greater than one.
 
 This file checks only the elementary congruence behind that theorem, the
 resulting order-stratum capacity inequality for primes below a stated bound,
-and the exact 7 -> 3 -> 11 -> 7 motif at target 19.  It does not search for
-odd perfect numbers and it does not prove the transfer from OPNs.
+the maximal-prime multiplier split on named rows, and the exact
+7 -> 3 -> 11 -> 7 motif at target 19.  It does not search for odd perfect
+numbers and it does not prove the transfer from OPNs.
 
 Usage:
   python3 checks/maximal_prime_reciprocity.py --selftest
@@ -21,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections import defaultdict
+from itertools import combinations
 
 
 def is_prime(n: int) -> bool:
@@ -145,6 +147,35 @@ def exhaustive_control(prime_limit: int) -> dict[str, int]:
     }
 
 
+def distinct_high_triple_control(prime_limit: int) -> dict[str, int]:
+    """Count distinct same-order high triples with product 1 mod p^2."""
+    primes_checked = 0
+    high_residues = 0
+    triples_tested = 0
+    hits = 0
+    for p in range(3, prime_limit + 1, 2):
+        if not is_prime(p):
+            continue
+        primes_checked += 1
+        by_order: dict[int, list[int]] = defaultdict(list)
+        for a in range(2, p - 1):
+            if fermat_quotient(a, p) == 0:
+                by_order[multiplicative_order(a, p)].append(a)
+                high_residues += 1
+        for residues in by_order.values():
+            for a, b, c in combinations(residues, 3):
+                triples_tested += 1
+                if a * b * c % (p * p) == 1:
+                    hits += 1
+    return {
+        "prime_limit": prime_limit,
+        "primes_checked": primes_checked,
+        "high_residues": high_residues,
+        "distinct_triples_tested": triples_tested,
+        "hits": hits,
+    }
+
+
 def motif_control() -> dict[str, int | bool]:
     pair = reciprocal_record(19, 7)
     return {
@@ -160,6 +191,29 @@ def motif_control() -> dict[str, int | bool]:
         "weight_7_to_19": valuation(sigma_prime_power(7, 2), 19),
         "weight_11_to_19": valuation(sigma_prime_power(11, 2), 19),
         "pair_capacity": pair["pair_capacity"],
+    }
+
+
+def row_weight_record(target: int, base: int, exponent: int) -> dict[str, int]:
+    """Compare a sigma-row weight with its base-order and multiplier terms."""
+    if not is_prime(target) or not 1 < base < target or exponent < 1:
+        raise ValueError("require prime target, 1 < base < target, exponent >= 1")
+    row = sigma_prime_power(base, exponent)
+    if row % target:
+        raise ValueError("target does not divide the sigma row")
+    d = multiplicative_order(base, target)
+    length = exponent + 1
+    if length % d:
+        raise AssertionError("supplier row length is not divisible by its order")
+    return {
+        "target": target,
+        "base": base,
+        "exponent": exponent,
+        "length": length,
+        "order": d,
+        "row_weight": valuation(row, target),
+        "base_weight": valuation(base ** d - 1, target),
+        "multiplier_weight": valuation(length // d, target),
     }
 
 
@@ -193,6 +247,63 @@ def selftest() -> None:
     assert exceptional["exclusive_high_weight"]
     assert exceptional["pair_capacity"]
 
+    # OPN-shaped positive control: both reciprocal residues are odd primes,
+    # the order is odd, and exactly one is a high-weight residue.
+    prime_pair = reciprocal_record(653, 179)
+    assert prime_pair["b"] == 197
+    assert is_prime(179) and is_prime(197)
+    assert prime_pair["order"] == 163
+    assert prime_pair["weight_a"] == 1
+    assert prime_pair["weight_b"] == 2
+    assert prime_pair["exclusive_high_weight"]
+    assert prime_pair["pair_capacity"]
+
+    # The maximal-prime multiplier split on a non-Euler-shaped row and an
+    # Euler-shaped exponent.  Their lengths are below their targets, so the
+    # multiplier term vanishes.  The tamper length 57=3*19 shows why the
+    # proved row-length ceiling is load-bearing.
+    ordinary_row = row_weight_record(19, 7, 2)
+    assert ordinary_row["row_weight"] == ordinary_row["base_weight"] == 1
+    assert ordinary_row["multiplier_weight"] == 0
+    euler_shaped_row = row_weight_record(13, 3, 5)
+    assert euler_shaped_row["row_weight"] == euler_shaped_row["base_weight"] == 1
+    assert euler_shaped_row["multiplier_weight"] == 0
+    multiplier_tamper = row_weight_record(19, 7, 56)
+    assert multiplier_tamper["length"] == 57
+    assert multiplier_tamper["order"] == 3
+    assert multiplier_tamper["row_weight"] == 2
+    assert multiplier_tamper["base_weight"] == 1
+    assert multiplier_tamper["multiplier_weight"] == 1
+
+    # Order three is a single inverse-pair box, but it does not activate the
+    # new valuation saving: every exponent-two row is already smaller than
+    # target^2 and hence has weight one.  The two roots also sum to target-1.
+    assert multiplicative_order(7, 19) == multiplicative_order(11, 19) == 3
+    assert pow(7, -1, 19) == 11
+    assert 7 + 11 == 19 - 1
+    assert sigma_prime_power(7, 2) < 19 ** 2
+    assert sigma_prime_power(11, 2) < 19 ** 2
+
+    # Naive extension from inverse pairs to product-one tuples fails for
+    # multisets: these order-five high residues multiply to one modulo 11^2.
+    # The example repeats a composite residue, so it is not an OPN-shaped
+    # counterexample involving three distinct supplier primes.
+    assert multiplicative_order(3, 11) == multiplicative_order(9, 11) == 5
+    assert fermat_quotient(3, 11) == fermat_quotient(9, 11) == 0
+    assert 3 * 9 * 9 == 1 + 2 * 11 ** 2
+
+    # Bounded falsifier only: the multiset obstruction above does not yet
+    # furnish a distinct-residue triple.  This scan is not a proof that none
+    # exists beyond the stated target limit.
+    triple_counts = distinct_high_triple_control(700)
+    assert triple_counts == {
+        "prime_limit": 700,
+        "primes_checked": 124,
+        "high_residues": 105,
+        "distinct_triples_tested": 4,
+        "hits": 0,
+    }
+
     # Tampering controls.
     assert 7 * 12 % 19 != 1
     assert fermat_quotient(7, 19) != 0
@@ -207,7 +318,7 @@ def selftest() -> None:
         "reciprocal_pairs_checked": 2045,
         "order_strata_checked": 263,
     }
-    print("SELFTEST OK: reciprocal-supplier congruence and motif controls passed")
+    print("SELFTEST OK: reciprocal-supplier, row, and boundary controls passed")
 
 
 def main() -> None:

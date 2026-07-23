@@ -49,7 +49,7 @@ For every component of `N`,
 n_p <= R-1.                                             (1)
 ```
 
-If `n_p=2`, this is immediate.  If `n_p>2`, the Bang--Zsigmondy lemma in the
+If `n_p=2`, this is immediate because `R>=3`.  If `n_p>2`, the Bang--Zsigmondy lemma in the
 form used by Nielsen supplies a prime `t | Phi_(n_p)(p)` with
 `ord_t(p)=n_p`; its two exceptional cases do not occur for an OPN component.
 Thus `t | sigma(p^a_p)`.  Sigma closure puts the odd prime `t` in `S`, so
@@ -106,6 +106,10 @@ Because `1<p,q<R-1`, there is an integer `k` with
 p*q = 1 + k*R,                 1 <= k <= R-2.           (5)
 ```
 
+Indeed `p*q>1`, while `p,q<=R-2` gives
+`p*q<1+(R-1)R`, so the integral quotient `k=(p*q-1)/R` lies in the stated
+range.
+
 Define the order-`d` lift residues
 
 ```text
@@ -161,8 +165,9 @@ independent-row allowance `2(d-1)` to `d`.  Therefore
 V_d <= s_d(d-1) - t_d(d-2).                             (7)
 ```
 
-The `phi(d)` exact-order residues form `phi(d)/2` inverse pairs.  Pigeonhole
-then gives
+Distinct supplier primes below `R` occupy distinct residue classes.  The
+`phi(d)` exact-order residues form `phi(d)/2` inverse pairs.  Pigeonhole then
+gives
 
 ```text
 t_d >= max(0, s_d - phi(d)/2),                          (8)
@@ -185,6 +190,35 @@ with each `V_d` subject to (7)--(9).  A factor-chain implementation can use
 (7) as soon as both reciprocal suppliers are known, or (8) once more than
 half an order stratum is occupied.  It is not necessary to know or bound the
 other incoming rows.
+
+### Parity and the order-three boundary
+
+Every non-Euler component has odd row length `a_p+1`, so its order modulo `R`
+is odd.  Only the single Euler component can supply an even-order stratum.
+Consequently at most one even-order stratum is occupied, it has `s_d<=1`,
+and reciprocal pairing has no content there.
+
+For `d=3`, the two roots of `Phi_3(X)=X^2+X+1` modulo `R` form the sole
+inverse pair.  Thus two order-three suppliers `p,q` automatically satisfy
+
+```text
+p+q = R-1,                  R = p+q+1.                  (10)
+```
+
+However, this does **not** provide a useful activation of the new valuation
+bound.  An order-three supplier arising from an exponent-two row already has
+
+```text
+R | sigma(p^2),             1 < sigma(p^2) < R^2,
+```
+
+and therefore edge weight exactly one, without using reciprocity.  Hence two
+such suppliers have `V_3=2`, stronger than the reciprocal allowance `V_3<=3`.
+If every supplier of `R` has exponent two, root capacity gives at most two
+suppliers and exact parity forces `a_R=2` when `R` is non-Euler and `a_R=1`
+when `R` is Euler.  This corollary is correct but belongs to the elementary
+order-three/size machinery already stopped in round 8; it is not new leverage
+from the reciprocal theorem.
 
 ### Infinite structural exclusion
 
@@ -304,6 +338,17 @@ residue*, *largest-prime supplier*, and *sigma graph*.
   The preprint is unrefereed and is used only as a priority check and a precise
   statement of the open edge
   ([record](https://doi.org/10.5281/zenodo.18446275)).
+- The third unrefereed Rodgers preprint states `v_R(N)<=R-2` as Lemma 3.1,
+  using the same Zsigmondy ceiling at the component `R`.  Its printed proof
+  invokes a primitive divisor also when `a_R+1=2`, where the standard
+  Zsigmondy exception must instead be handled trivially; the conclusion is
+  still correct.  Lemma 1 above overlaps that ceiling at `p=R` and extends
+  the row-length bound uniformly to every component
+  ([record](https://doi.org/10.5281/zenodo.18453978)).
+
+The phrase *Wieferich pair* usually denotes a different, symmetric condition
+between two prime moduli.  Here the precise object is a **reciprocal supplier
+pair at the common target `R`**; future searches should not conflate the two.
 
 This was a targeted, terminology-aware search, not proof that the observation
 has never appeared.  Until broader expert review, cite the classical inputs
@@ -318,11 +363,31 @@ python3 checks/maximal_prime_reciprocity.py --selftest
 python3 checks/maximal_prime_reciprocity.py --prime-limit 1000
 ```
 
-The self-test checks the motif, the positive Wieferich pair at 11, every
-nontrivial reciprocal residue pair for odd primes through 200, and the
-order-stratum capacity inequality.  The optional bounded control reports its
-scope explicitly.  Neither command proves the theorem or searches for an
-OPN; the proof above is the mathematical artifact.
+The self-test checks the motif, the positive high-weight pair at 11, an
+OPN-shaped odd-prime pair at target 653, named row-level multiplier controls,
+the order-three size boundary, a multiset counterexample to a naive
+three-factor extension, every nontrivial reciprocal residue pair for odd
+primes through 200, and the order-stratum capacity inequality.  The optional
+bounded control reports its scope explicitly.  Neither command proves the
+theorem or searches for an OPN; the proof above is the mathematical artifact.
+
+## Boundary of the binary mechanism
+
+The nonzero carry in (6) is intrinsically binary: `p*q<R^2` prevents
+`p*q=1 (mod R^2)`.  It cannot be extended merely by replacing an inverse pair
+with an arbitrary product-one tuple.  For example, modulo `11^2`, the
+order-five high residues `3,9,9` satisfy
+
+```text
+3*9*9 = 1 + 2*11^2.
+```
+
+This kills the naive multiset relation, but it repeats the composite residue
+9 and is not an OPN-shaped counterexample with three distinct supplier
+primes.  A small exact control found no distinct high-residue triple through
+target 700; that negative computation is not a theorem and does not justify
+a new search.  Accordingly, neither a generic tuple extension nor a claim
+that all prime-distinct higher relations are impossible is currently open.
 
 ## Stop and reopen criteria
 
@@ -332,7 +397,7 @@ Reopen for implementation inside a factor-chain branch only if one of these
 occurs:
 
 1. a live branch has two suppliers whose residues can be proved reciprocal;
-2. a branch forces more than half of one exact-order stratum to be occupied;
+2. a branch forces more than half of a higher odd-order stratum to be occupied;
 3. another theorem forces high-weight suppliers into reciprocal boxes; or
 4. expert/literature review confirms priority and suggests a quantitatively
    stronger use of (7).
@@ -341,6 +406,15 @@ Stop further development if the lemma is located in prior OPN literature, or
 if every relevant branch can spread suppliers among order strata so that
 `t_d=0` and (8) never activates.  Do not run a broad Wieferich search merely
 to collect examples.
+
+An independent hostile review proposed exponent-two/order-three suppliers as
+the next activation target.  The size argument above falsifies that proposal:
+those edges already have weight one individually.  Generic reciprocal-pair
+forcing is also quantitatively implausible because the OPN has very few
+suppliers relative to the available inverse-pair boxes.  No computational
+follow-up is currently justified.  A real reopen theorem must force an actual
+reciprocal pair in a higher odd-order stratum using OPN-specific information,
+not residue-box saturation alone.
 
 ## The failed route that led here
 

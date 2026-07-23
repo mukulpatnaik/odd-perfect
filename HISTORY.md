@@ -1225,6 +1225,37 @@ controls are in `checks/maximal_prime_reciprocity.py`.  Reopen computational
 integration only when a live branch forces reciprocal suppliers or fills
 more than half an order stratum.  Do not run a generic Wieferich census.
 
+An independent hostile review then confirmed every theorem quantifier and
+found three useful corrections.  First, the unrefereed Rodgers III preprint
+already states `v_R(N)<=R-2`, overlapping the `p=R` specialization of the
+uniform row-length lemma; its printed Zsigmondy proof needs the `a_R+1=2`
+exception handled trivially, but the ceiling is correct.  Second, only the
+Euler source can occupy an even-order stratum.  Third, two order-three
+suppliers are automatically reciprocal and satisfy `R=p+q+1`, but this does
+not activate the new bound: every exponent-two row already has
+`sigma(p^2)<R^2`, so its edge into `R` has weight one individually.  The
+resulting parity corollary is elementary root-capacity information already
+stopped in round 8.
+
+The same audit claimed that longer product-one relations were already dead,
+citing the exact multiset
+
+```text
+3*9*9 = 1 + 2*11^2
+```
+
+has all three residues of exact order five with vanishing Fermat quotient.
+This does prove that the binary carry argument does not extend naively to
+tuples.  Because the example
+uses a repeated composite residue, it is not a counterexample for three
+distinct OPN supplier primes; a bounded exact control found no distinct
+high-residue triple through target 700, but that is not a theorem.  Generic
+pair forcing is quantitatively implausible, and the suggested exponent-two
+target fails the elementary size gate.  Reciprocal rigidity is therefore
+landed but dormant.  Reopen only with an OPN-specific theorem forcing a
+reciprocal pair in a higher odd-order stratum, not by residue saturation or a
+generic Wieferich census.
+
 ### Other earlier directions
 
 - Raw quotient scanning: complete to a large bound but structurally sterile.

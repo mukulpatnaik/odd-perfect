@@ -254,6 +254,16 @@ priority here.
   the classical ingredients but not the OPN corollary; novelty is plausible,
   not established.  See `reports/MAXIMAL_PRIME_RECIPROCITY.md` and the exact
   controls in `checks/maximal_prime_reciprocity.py`.
+- A hostile post-commit review confirmed the theorem but sharply reduced its
+  strategic scope.  Non-Euler suppliers have odd order, so even-order pairing
+  is unavailable.  The only automatically full odd stratum is order three,
+  but every exponent-two supplier already has weight one from
+  `sigma(p^2)<R^2`; reciprocity adds nothing there.  Generic pair forcing is
+  hopeless by residue-box counts, and a naive extension to product-one
+  triples fails on the exact multiset `3*9*9=1+2*11^2`.  The review also found
+  prior overlap: Rodgers III states the ceiling `v_R(N)<=R-2`, the `p=R`
+  specialization of the uniform row-length lemma.  The OPN reciprocal-pair
+  coupling itself still was not found in the audited literature.
 
 See `HISTORY.md` for exact scopes, commands, sources, and lessons.
 
@@ -570,18 +580,17 @@ the falsifier back end. No further omega runs without a novel row.
 3. F2/F4/F6/F8 stay at their cheapest-falsifier stage; do not deepen
    them before F3 reports.
 
-**Portfolio status after round 9:** maximal-prime reciprocal rigidity is
-landed; broad computation is not open.  A factor-chain integration is justified
-only when a live branch forces an actual reciprocal supplier pair, occupies
-more than half an exact-order stratum, or supplies another theorem forcing
-high-weight rows into reciprocal boxes.  Do not run a generic Wieferich census.
-The lemma is the first unconditional anti-concentration statement obtained by
-this program, but suppliers can still evade it by spreading across order
-strata, so it does not yet improve a published numerical OPN bound.  The
-pure-row theorem and sparse-polynomial direction retain their prior stopped
-dispositions.  The next mathematical target is a forcing lemma that makes the
-new pair capacity activate, or a stronger common-field reciprocity/ramification
-constraint; either must pass the same primary-source gate.
+**Portfolio status after the round-9 hostile review:** maximal-prime
+reciprocal rigidity is landed but dormant; no computational direction is
+open.  Exponent-two/order-three suppliers do not activate it because the
+individual rows already have weight one.  Saturating a higher order stratum is
+  quantitatively unsupported, and the naive product-one tuple extension fails
+  on the three-factor multiset falsifier.  Reopen only if an
+OPN-specific theorem forces an actual reciprocal pair in a higher odd-order
+stratum; residue-box counting alone is not enough.  Do not run a generic
+Wieferich census or integrate another weak row into the omega engine.  The
+lemma remains the first unconditional anti-concentration statement obtained
+by this program, but it does not improve a published numerical OPN bound.
 
 ### Success criteria
 
@@ -690,10 +699,12 @@ non-Euler sources. See reports/MAXIMAL_PRIME_RECIPROCITY.md and
 checks/maximal_prime_reciprocity.py. The Fermat-quotient identity is classical;
 the OPN capacity corollary was not found in the targeted primary-source gate,
 so call it plausibly new, not established novelty. Do not run a generic
-Wieferich census. Reopen computation only if a live factor-chain branch forces
-a reciprocal pair or fills more than half an order stratum. The next theorem
-target is a forcing mechanism that activates this capacity, or a stronger
-common-field reciprocity/ramification constraint. Run any future heavy compute
-on dragon via uv, pair finite objects with exact checkers, use primary sources,
-and update PROGRAM.md/HISTORY.md.
+Wieferich census. A hostile review confirmed correctness but found that the
+automatic order-3 pair is dominated by sigma(p^2)<R^2, while generic higher
+order pair forcing is quantitatively hopeless; the product-one triple route
+also fails for multisets. Rodgers III already contains the p=R exponent
+ceiling. Treat reciprocal rigidity as landed but dormant. Reopen only for an
+OPN-specific theorem forcing an actual reciprocal pair in a higher odd-order
+stratum. Run any future heavy compute on dragon via uv, pair finite objects
+with exact checkers, use primary sources, and update PROGRAM.md/HISTORY.md.
 ```
