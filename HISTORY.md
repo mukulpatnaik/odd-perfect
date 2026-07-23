@@ -1256,6 +1256,62 @@ landed but dormant.  Reopen only with an OPN-specific theorem forcing a
 reciprocal pair in a higher odd-order stratum, not by residue saturation or a
 generic Wieferich census.
 
+### Round 10: sparse simultaneous-row mechanisms stopped (2026-07-22)
+
+Round 10 sought a coupling for a sparse collection of sigma rows, avoiding
+the impossible requirement that a maximal-prime order stratum be densely
+occupied.  Three different exact transfers were attacked before code.
+
+The **prime Teichmueller slice** puts every high supplier prime `p<R` in the
+kernel `Q_R(p)=0`.  If there are `h` such primes, their `h(h+1)/2` unordered
+pair products are distinct elements below `R^2` in the `R-1` element kernel,
+so
+
+```text
+h(h+1)/2 <= R-1.
+```
+
+This correct multi-row bound is the `O(sqrt(R))` Granville product argument.
+Shparlinski 2013, Theorem 7 proves a stronger interval form for prime zeros of
+the Fermat quotient.  At `R=653` the bound only gives `h<=35`, while the exact
+OPN-shaped control has one high prime supplier.  The scale is strategically
+useless and already known.
+
+The **cyclotomic cofactor** proposal observes that a high row with no other
+odd target solves `sigma(p^(n-1))=R^b`, `b>=2`.  Bennett--Levin implies the
+necessary condition `Omega(n)<=3`; hence `Omega(n)>=4` forces the row to
+branch.  This is precisely the previously audited Nagell--Ljunggren pure-row
+restriction.  The motif `sigma(3^4)=11^2` and the prime high control with
+minimal length 163 both lie in the allowed regime, and additional targets
+from several rows can coincide.  No distinct support cost results.
+
+The **primitive-order conflict graph** assigns each cyclotomic obligation
+`(p,d)` a primitive target in the OPN support and forbids two labels `d,e`
+from sharing a target when `lcm(d,e)>R-1`.  This gives a correct chromatic
+lower bound for distinct primitive targets and survives arbitrary external
+inflow.  The primary gate found its stronger exact form in the unrefereed
+Rodgers II congruence-debt lemma:
+
+```text
+lcm(Debt(r)) | r-1.
+```
+
+Rodgers immediately records the same fatal limitation: repeated labels with
+small prime support create no new lcm debt, so recycling is
+multiplicity-blind.  Nielsen 2007 supplies the published order/primitive
+lemmas, and Nielsen 2015 Theorem 2.6 goes further in its bounded branches by
+computing that two sigma rows cannot share a large prime divisor.  A Simon
+Davis 2000 research report is an additional priority warning for
+cross-repunit primitive-factor collisions.
+
+All three proposals are stopped and no code was written.  The durable lesson
+is that a future mechanism must force diversity that the OPN cannot choose to
+avoid—diverse row-length prime support, distinct cofactors, or another
+canonical cross-row datum.  Merely representing prime residues, row
+cofactors, or order labels reproduces known machinery.  Full transfers,
+falsifiers, literature, and reopen criteria are in
+`reports/SPARSE_ROW_R10.md`.
+
 ### Other earlier directions
 
 - Raw quotient scanning: complete to a large bound but structurally sterile.

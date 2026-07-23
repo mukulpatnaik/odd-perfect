@@ -264,6 +264,15 @@ priority here.
   prior overlap: Rodgers III states the ceiling `v_R(N)<=R-2`, the `p=R`
   specialization of the uniform row-length lemma.  The OPN reciprocal-pair
   coupling itself still was not found in the audited literature.
+- Round 10 tested three ways to couple sparse rows without residue saturation.
+  Prime high suppliers lie in the vanishing-Fermat-quotient slice, but the
+  natural `O(sqrt(R))` product bound is Granville--Shparlinski machinery and
+  far too weak.  A high row with `Omega(a+1)>=4` must branch, but this is the
+  known Bennett--Levin pure-row restriction and the extra targets can
+  concentrate.  The primitive-order conflict graph is exact, but Rodgers II's
+  congruence-debt lemma gives its stronger set-valued form and identifies the
+  same multiplicity-blind recycling loophole.  All three are stopped; no code
+  was opened.  See `reports/SPARSE_ROW_R10.md`.
 
 See `HISTORY.md` for exact scopes, commands, sources, and lessons.
 
@@ -592,6 +601,13 @@ Wieferich census or integrate another weak row into the omega engine.  The
 lemma remains the first unconditional anti-concentration statement obtained
 by this program, but it does not improve a published numerical OPN bound.
 
+**Round-10 disposition:** sparse maximal-prime representations based on
+Fermat-quotient zeros, row cofactors, and primitive-order conflicts are also
+closed.  A future proposal must force diversity that an OPN cannot evade:
+distinct cofactor support, diverse prime support among row lengths, or another
+canonical cross-row datum.  Encoding available residues or order labels is
+not enough.  No computational direction is open.
+
 ### Success criteria
 
 The round succeeds only if it produces one of:
@@ -705,6 +721,14 @@ order pair forcing is quantitatively hopeless; the product-one triple route
 also fails for multisets. Rodgers III already contains the p=R exponent
 ceiling. Treat reciprocal rigidity as landed but dormant. Reopen only for an
 OPN-specific theorem forcing an actual reciprocal pair in a higher odd-order
-stratum. Run any future heavy compute on dragon via uv, pair finite objects
-with exact checkers, use primary sources, and update PROGRAM.md/HISTORY.md.
+stratum. Round 10 then stopped three sparse-row variants: prime Teichmueller
+slice sparsity is known Granville--Shparlinski at O(sqrt(R)); cofactor
+branching is Bennett--Levin pure-row machinery without distinct support cost;
+and the primitive-order conflict graph is Rodgers II's stronger congruence
+debt lemma, with the same multiplicity-blind loophole. See
+reports/SPARSE_ROW_R10.md. No computational direction is open. A future
+proposal must force diversity an OPN cannot choose to avoid, not merely encode
+residues, cofactors, or order labels. Run any future heavy compute on dragon
+via uv, pair finite objects with exact checkers, use primary sources, and
+update PROGRAM.md/HISTORY.md.
 ```
